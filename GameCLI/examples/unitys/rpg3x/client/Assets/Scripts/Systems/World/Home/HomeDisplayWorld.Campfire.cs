@@ -667,7 +667,7 @@ public sealed partial class HomeDisplayWorld
     /// <summary>Reserve an independent arc for each customer.</summary>
     private ItemFlight LaunchItem(Vector3 start, Vector3 end, bool follow, int resource, bool toMenu = false)
     {
-        var flight = flights.Find(item => !item.active);
+        var flight = flights.Find(item => !item.active && item != mailboxFlight);
         if (flight == null)
         {
             flight = new ItemFlight(pickupHud);

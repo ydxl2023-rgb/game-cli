@@ -229,6 +229,11 @@ public sealed partial class DataBaseService : IDisposable
             var balance = SettleLumber(session, checkpoint, out bool delivered);
             var rewards = SettleKills(session, checkpoint);
             var clinic = SellMedicine(session, checkpoint);
+            long day = statistics.CalendarAt(checkpoint.elapsedRaw).totalMinutes / 1440;
+            if (clinic != null)
+                RecordTrade(session, day, products.clinic, clinic.patients.Count,
+                    (long)clinicSupply.medicineFee * clinic.patients.Count);
+
             var receipt = new SaveWorldResponse();
             SettlePortions(session, checkpoint, receipt.stock);
             var revival = SettleDeaths(session, checkpoint, receipt.stock);
@@ -238,6 +243,7 @@ public sealed partial class DataBaseService : IDisposable
             if (food != null)
             {
                 int currency = mealSupply.currencyId;
+                RecordTrade(session, day, products.inn, diners.Count, (long)mealSupply.mealFee * diners.Count);
                 mealIncome = new TaskResource
                 {
                     id = currency,
@@ -325,6 +331,7 @@ public sealed partial class DataBaseService : IDisposable
                 scheduledTasks = schedule,
                 customerStarted = receipt.customerStarted,
                 kitchenRequest = receipt.kitchenRequest,
+                accounts = ReadAccounts(session, day),
                 balance = balance,
                 rewards = rewards
             };
@@ -1641,7 +1648,7 @@ public sealed partial class DataBaseService : IDisposable
             const int mealSchemaVersion = 32;
             const int professionSchemaVersion = 33;
             const int taskRunSchemaVersion = 34;
-            const int schemaVersion = 50;
+            const int schemaVersion = 51;
 
             if (database.schemaVersion > schemaVersion)
                 throw new InvalidOperationException($"Local save version {database.schemaVersion} exceeds supported version {schemaVersion}.");
@@ -1789,9 +1796,16 @@ public sealed partial class DataBaseService : IDisposable
             database.Migrate(47, CreateDeathHistory);
             database.Migrate(48, UpgradeSpecialists);
             database.Migrate(49, RestoreRescueContract);
-            database.Migrate(schemaVersion, session =>
+
+            database.Migrate(50, session =>
             {
                 session.Execute("CREATE TABLE task_pending(task_id INTEGER PRIMARY KEY)");
+            });
+
+            database.Migrate(schemaVersion, session =>
+            {
+                session.Execute("CREATE TABLE town_accounts(day INTEGER,site INTEGER,units INTEGER NOT NULL,"
+                    + "income INTEGER NOT NULL,expenses INTEGER NOT NULL,PRIMARY KEY(day,site))");
             });
         }
         catch

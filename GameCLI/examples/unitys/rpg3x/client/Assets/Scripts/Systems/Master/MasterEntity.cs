@@ -12,6 +12,9 @@ public sealed class MasterEntity : XEntity
     /// <summary>Unposted shortage notice outside the foreground quest.</summary>
     internal bool kitchenRequest { get; set; }
 
+    /// <summary>Latest committed daily village accounts.</summary>
+    internal TownAccounts accounts { get; set; }
+
     /// <summary>Inventory shared by every owned hero.</summary>
     public BagEntity bag { get; } = new BagEntity();
 
@@ -288,6 +291,10 @@ public sealed class MasterEntity : XEntity
         }
 
         production = CopyOrders(response.production);
+
+        if (response.accounts != null)
+            accounts = response.accounts;
+
         tasks.Apply(response.tasks);
         if (response.bag != null)
             bag.Restore(response.bag);
@@ -550,6 +557,7 @@ public sealed class MasterEntity : XEntity
         vip = 0;
         mainHeroId = 0;
         kitchenRequest = false;
+        accounts = null;
         homeWorld = null;
         revision = 0;
         importedLegacy = false;

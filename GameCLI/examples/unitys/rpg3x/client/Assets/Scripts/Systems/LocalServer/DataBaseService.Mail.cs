@@ -131,10 +131,11 @@ public sealed partial class DataBaseService
                 foreach (var story in stories.Values)
                 {
                     if (story.mailType != VillageMailType.Approval)
-                        session.Execute("UPDATE village_mail SET stage=3 WHERE stage=0 AND id=?", story.letterId);
+                        result.collectedCount += session.Execute(
+                            "UPDATE village_mail SET stage=3 WHERE stage=0 AND id=?", story.letterId);
                 }
 
-                session.Execute("UPDATE village_mail SET stage=1 WHERE stage=0");
+                result.collectedCount += session.Execute("UPDATE village_mail SET stage=1 WHERE stage=0");
             }
             else if (trading && request.action == MailAction.Approve)
             {
@@ -223,6 +224,8 @@ public sealed partial class DataBaseService
                 });
             }
 
+            result.accounts = ReadAccounts(session, request.villageMinute / 1440);
+
             return result;
         });
     }
@@ -242,6 +245,7 @@ public sealed partial class DataBaseService
             session.Execute("UPDATE village_mail SET stage=3 WHERE id=?", id);
             session.Execute("INSERT INTO hero_wallet VALUES(?,?) ON CONFLICT(hero_id) DO UPDATE SET coins=coins+?",
                 -id, mealSupply.startingGold + amount, amount);
+            RecordTrade(session, request.villageMinute / 1440, 0, 0, -amount);
 
             return AddResource(session, mealSupply.currencyId, -amount);
         }

@@ -327,6 +327,7 @@ public sealed partial class HomeWorld : PlayWorld
 
         var ui = UISystem.GetSingleton();
         bool visible = presentation.officeOpen || presentation.formationOpen || productionSite != 0
+            || presentation.stock != null
             || (ui.TryGetWidget<UIHome>(out var hud) && hud.dialogueOpen)
             || ui.TryGetWidget<UICharacter>(out _);
         if (menuVisible != visible)

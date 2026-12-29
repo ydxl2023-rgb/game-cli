@@ -2477,6 +2477,466 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext60620 = 1296387327;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-929221-Context-613-2-0
+        /// 小镇库存
+        /// </summary>
+        public const int LGCommonTextContext61320 = 626016821;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929222-Context-614-2-0
+        /// 查看库存，准备季末防守
+        /// </summary>
+        public const int LGCommonTextContext61420 = 1429674325;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929223-Context-615-2-0
+        /// 查看
+        /// </summary>
+        public const int LGCommonTextContext61520 = 1864005897;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929224-Context-616-2-0
+        /// 旅店食物
+        /// </summary>
+        public const int LGCommonTextContext61620 = 181485057;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929225-Context-617-2-0
+        /// 医院药品
+        /// </summary>
+        public const int LGCommonTextContext61720 = 225920797;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929226-Context-618-2-0
+        /// 物品
+        /// </summary>
+        public const int LGCommonTextContext61820 = 1530550813;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929227-Context-619-2-0
+        /// 存放位置
+        /// </summary>
+        public const int LGCommonTextContext61920 = 601661465;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929228-Context-620-2-0
+        /// 数量
+        /// </summary>
+        public const int LGCommonTextContext62020 = 1056538060;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929229-Context-621-2-0
+        /// 食物和药品合计仅含旅店、医院库存
+        /// </summary>
+        public const int LGCommonTextContext62120 = 820544648;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929230-Context-622-2-0
+        /// 距季末首领来袭还有 {0} 天
+        /// </summary>
+        public const int LGCommonTextContext62220 = 644595703;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929231-Context-623-2-0
+        /// 今日 18:00 首领来袭
+        /// </summary>
+        public const int LGCommonTextContext62320 = 413303563;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929232-Context-624-2-0
+        /// 今日季末防守
+        /// </summary>
+        public const int LGCommonTextContext62420 = 1880697791;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929233-Context-625-2-0
+        /// 小镇
+        /// </summary>
+        public const int LGCommonTextContext62520 = 152936571;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929234-Context-626-2-0
+        /// 背包
+        /// </summary>
+        public const int LGCommonTextContext62620 = 1233917535;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929235-Context-627-2-0
+        /// 村庄总览
+        /// </summary>
+        public const int LGCommonTextContext62720 = 290168203;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929236-Context-628-2-0
+        /// 总览
+        /// </summary>
+        public const int LGCommonTextContext62820 = 1462314711;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929237-Context-629-2-0
+        /// 英雄
+        /// </summary>
+        public const int LGCommonTextContext62920 = 839965131;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929238-Context-630-2-0
+        /// 库存
+        /// </summary>
+        public const int LGCommonTextContext63020 = 343573992;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929239-Context-631-2-0
+        /// 经营
+        /// </summary>
+        public const int LGCommonTextContext63120 = 1664289608;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929240-Context-632-2-0
+        /// {0} · {1}月{2}日
+        /// </summary>
+        public const int LGCommonTextContext63220 = 122793821;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929241-Context-633-2-0
+        /// 今日 {0:00}:{1:00}
+        /// </summary>
+        public const int LGCommonTextContext63320 = 1965643677;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929242-Context-634-2-0
+        /// 英雄近况
+        /// </summary>
+        public const int LGCommonTextContext63420 = 1708967865;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929243-Context-635-2-0
+        /// 全员存活
+        /// </summary>
+        public const int LGCommonTextContext63520 = 1420991657;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929244-Context-636-2-0
+        /// 阵亡 {0} 人
+        /// </summary>
+        public const int LGCommonTextContext63620 = 1853518365;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929245-Context-637-2-0
+        /// 村庄库存
+        /// </summary>
+        public const int LGCommonTextContext63720 = 320732477;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929246-Context-638-2-0
+        /// 查看明细
+        /// </summary>
+        public const int LGCommonTextContext63820 = 871437169;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929247-Context-639-2-0
+        /// 食物
+        /// </summary>
+        public const int LGCommonTextContext63920 = 579656929;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929248-Context-640-2-0
+        /// 药剂
+        /// </summary>
+        public const int LGCommonTextContext64020 = 1979242764;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929249-Context-641-2-0
+        /// 经营情况
+        /// </summary>
+        public const int LGCommonTextContext64120 = 211294796;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929250-Context-642-2-0
+        /// 今日收入 {0} 金币
+        /// </summary>
+        public const int LGCommonTextContext64220 = 1299582999;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929251-Context-643-2-0
+        /// 火堆已点燃
+        /// </summary>
+        public const int LGCommonTextContext64320 = 862962327;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929252-Context-644-2-0
+        /// 火堆未点燃
+        /// </summary>
+        public const int LGCommonTextContext64420 = 1734812527;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929253-Context-645-2-0
+        /// 点燃需要 {0} 块木材
+        /// </summary>
+        public const int LGCommonTextContext64520 = 1397611423;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929254-Context-646-2-0
+        /// 剩余燃料可燃烧 {0} 小时，天亮熄灭
+        /// </summary>
+        public const int LGCommonTextContext64620 = 819642759;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929255-Context-647-2-0
+        /// 火堆已损毁，请先修复
+        /// </summary>
+        public const int LGCommonTextContext64720 = 646364839;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929256-Context-648-2-0
+        /// 待命
+        /// </summary>
+        public const int LGCommonTextContext64820 = 819770031;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929257-Context-649-2-0
+        /// 巡逻中
+        /// </summary>
+        public const int LGCommonTextContext64920 = 780248239;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929258-Context-650-2-0
+        /// 战斗中
+        /// </summary>
+        public const int LGCommonTextContext65020 = 328154744;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929259-Context-651-2-0
+        /// 饱食度 {0}%
+        /// </summary>
+        public const int LGCommonTextContext65120 = 2120688356;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929260-Context-652-2-0
+        /// 生命 {0}%
+        /// </summary>
+        public const int LGCommonTextContext65220 = 98904817;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929261-Context-653-2-0
+        /// 已阵亡
+        /// </summary>
+        public const int LGCommonTextContext65320 = 752981893;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929262-Context-654-2-0
+        /// 治疗中
+        /// </summary>
+        public const int LGCommonTextContext65420 = 299301701;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929263-Context-655-2-0
+        /// 赶来中
+        /// </summary>
+        public const int LGCommonTextContext65520 = 1520555985;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929264-Context-656-2-0
+        /// 复活中
+        /// </summary>
+        public const int LGCommonTextContext65620 = 531616865;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929265-Context-657-2-0
+        /// 用餐中
+        /// </summary>
+        public const int LGCommonTextContext65720 = 645740381;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929266-Context-658-2-0
+        /// 前往用餐
+        /// </summary>
+        public const int LGCommonTextContext65820 = 920035133;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929267-Context-659-2-0
+        /// 伐木中
+        /// </summary>
+        public const int LGCommonTextContext65920 = 1802365009;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929268-Context-660-2-0
+        /// {0} · {1}级{2}
+        /// </summary>
+        public const int LGCommonTextContext66020 = 1590565356;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929269-Context-661-2-0
+        /// 村庄金币 {0}
+        /// </summary>
+        public const int LGCommonTextContext66120 = 1428939976;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929270-Context-662-2-0
+        /// 随身金币 {0}
+        /// </summary>
+        public const int LGCommonTextContext66220 = 1880557055;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929271-Context-663-2-0
+        /// 村长与英雄
+        /// </summary>
+        public const int LGCommonTextContext66320 = 1613065403;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929272-Context-664-2-0
+        /// 共 {0} 人
+        /// </summary>
+        public const int LGCommonTextContext66420 = 94637647;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929273-Context-665-2-0
+        /// 村长背包
+        /// </summary>
+        public const int LGCommonTextContext66520 = 1703903435;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929274-Context-666-2-0
+        /// 暂无物资
+        /// </summary>
+        public const int LGCommonTextContext66620 = 1141331047;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929275-Context-667-2-0
+        /// 今日收支
+        /// </summary>
+        public const int LGCommonTextContext66720 = 555003179;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929276-Context-668-2-0
+        /// 销售收入
+        /// </summary>
+        public const int LGCommonTextContext66820 = 1950741975;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929277-Context-669-2-0
+        /// 采购与工资
+        /// </summary>
+        public const int LGCommonTextContext66920 = 1237322027;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929278-Context-670-2-0
+        /// 净收入
+        /// </summary>
+        public const int LGCommonTextContext67020 = 1671759936;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929279-Context-671-2-0
+        /// 店铺经营
+        /// </summary>
+        public const int LGCommonTextContext67120 = 487971752;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929280-Context-672-2-0
+        /// 村庄设施
+        /// </summary>
+        public const int LGCommonTextContext67220 = 238519205;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929281-Context-673-2-0
+        /// 营业中
+        /// </summary>
+        public const int LGCommonTextContext67320 = 178813549;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929282-Context-674-2-0
+        /// 休息中
+        /// </summary>
+        public const int LGCommonTextContext67420 = 390641153;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929283-Context-675-2-0
+        /// 待修复
+        /// </summary>
+        public const int LGCommonTextContext67520 = 1811908849;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929284-Context-676-2-0
+        /// 修复中
+        /// </summary>
+        public const int LGCommonTextContext67620 = 1497327989;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929285-Context-677-2-0
+        /// 可使用
+        /// </summary>
+        public const int LGCommonTextContext67720 = 958826797;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929286-Context-678-2-0
+        /// {0}生产中
+        /// </summary>
+        public const int LGCommonTextContext67820 = 618031321;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929287-Context-679-2-0
+        /// 缺少{0}
+        /// </summary>
+        public const int LGCommonTextContext67920 = 421485257;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929288-Context-680-2-0
+        /// 今日售出 {0} 份
+        /// </summary>
+        public const int LGCommonTextContext68020 = 1156076540;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929289-Context-681-2-0
+        /// 收入 {0} 金币
+        /// </summary>
+        public const int LGCommonTextContext68120 = 1870123444;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929290-Context-682-2-0
+        /// 剩余 {0} 秒
+        /// </summary>
+        public const int LGCommonTextContext68220 = 1490016159;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929291-Context-683-2-0
+        /// 库存 {0}
+        /// </summary>
+        public const int LGCommonTextContext68320 = 1680399695;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929292-Context-684-2-0
+        /// 尚未解锁店铺
+        /// </summary>
+        public const int LGCommonTextContext68420 = 1255017807;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929293-Context-685-2-0
+        /// 全天营业
+        /// </summary>
+        public const int LGCommonTextContext68520 = 1463766119;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929294-Context-686-2-0
+        /// 夜间休息
+        /// </summary>
+        public const int LGCommonTextContext68620 = 256472655;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929295-Context-687-2-0
+        /// {0} 种物资
+        /// </summary>
+        public const int LGCommonTextContext68720 = 1812937247;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929296-Context-688-2-0
+        /// 可雇佣英雄
+        /// </summary>
+        public const int LGCommonTextContext68820 = 1766816047;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929297-Context-689-2-0
+        /// 接待中
+        /// </summary>
+        public const int LGCommonTextContext68920 = 1240403911;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929298-Context-690-2-0
+        /// 已解锁 {0} 处
+        /// </summary>
+        public const int LGCommonTextContext69020 = 479808832;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929299-Context-691-2-0
+        /// 外出中
+        /// </summary>
+        public const int LGCommonTextContext69120 = 316268092;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929301-Context-693-2-0
+        /// 可售 {0} 份
+        /// </summary>
+        public const int LGCommonTextContext69320 = 986162832;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929302-Context-694-2-0
+        /// 今日售出 {0} 份　收入 {1} 金币
+        /// </summary>
+        public const int LGCommonTextContext69420 = 1165688816;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929303-Context-695-2-0
+        /// 个
+        /// </summary>
+        public const int LGCommonTextContext69520 = 372597332;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929304-Context-696-2-0
+        /// 销售、采购与工资按游戏日统计，不含任务和战斗奖励。
+        /// </summary>
+        public const int LGCommonTextContext69620 = 1154445860;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929305-Context-697-2-0
+        /// 缺货
+        /// </summary>
+        public const int LGCommonTextContext69720 = 1705153600;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929306-Context-698-2-0
+        /// 全员在村
+        /// </summary>
+        public const int LGCommonTextContext69820 = 192795888;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929307-Context-699-2-0
+        /// 未出战
+        /// </summary>
+        public const int LGCommonTextContext69920 = 278235036;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929308-Context-700-2-0
+        /// 点火需 {0} 块木材
+        /// </summary>
+        public const int LGCommonTextContext70020 = 250601956;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929309-Context-701-2-0
+        /// 工资申请中
+        /// </summary>
+        public const int LGCommonTextContext70120 = 154036108;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929310-Context-702-2-0
+        /// 可供英雄购买
+        /// </summary>
+        public const int LGCommonTextContext70220 = 409138075;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929311-Context-703-2-0
+        /// 等待治疗
+        /// </summary>
+        public const int LGCommonTextContext70320 = 1018293611;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929312-Context-704-2-0
+        /// 可营业
+        /// </summary>
+        public const int LGCommonTextContext70420 = 1061825499;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929313-Context-705-2-0
+        /// 救援中
+        /// </summary>
+        public const int LGCommonTextContext70520 = 1140215795;
+        /// <summary>
         /// LG-DeathConfig-Death-1-Title-3-3-0
         /// 战斗阵亡
         /// </summary>
@@ -8338,7 +8798,7 @@ namespace Config
         public const int LGTaskDescription2330 = 44454194;
         /// <summary>
         /// LG-TaskConfig-Task-62004-Description-24-3-0
-        /// 解锁狮鹫驿站，召集英雄
+        /// 解锁狮鹫驿站，寻找牧师
         /// </summary>
         public const int LGTaskDescription2430 = 626268568;
         /// <summary>
@@ -8383,7 +8843,7 @@ namespace Config
         public const int LGTaskDescription3230 = 1509253564;
         /// <summary>
         /// LG-TaskConfig-Task-59006-Description-33-3-0
-        /// 在狮鹫驿站雇佣加伦
+        /// 邀请加伦加入队伍
         /// </summary>
         public const int LGTaskDescription3330 = 1085755500;
         /// <summary>

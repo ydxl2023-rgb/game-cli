@@ -26,6 +26,27 @@ public abstract partial class PartyVirtualWorld
     private Dictionary<int, long> wallets = new();
     private HashSet<int> waitingForPay = new();
 
+    /// <summary>Read satiety without creating food state for undeployed recruits.</summary>
+    /// <param name="id">Roster identity.</param>
+    /// <param name="saved">Last saved satiety.</param>
+    /// <returns>Current whole satiety points.</returns>
+    internal int ReportSatiety(int id, int saved)
+    {
+        return nutrition.TryGetValue(id, out var state) ? state.units / 60 : saved;
+    }
+
+    /// <summary>Read the last settled wallet and current meal route between simulation steps.</summary>
+    /// <param name="id">Persistent hero identity.</param>
+    /// <param name="initial">Initial purse before the first sale.</param>
+    /// <param name="dining">Whether this defender is going to the inn.</param>
+    /// <returns>Available coins.</returns>
+    internal long ReportWallet(int id, long initial, out bool dining)
+    {
+        dining = TryGetDefender(id, out var unit) && monsterControls[unit.actorId].goingToMeal;
+
+        return wallets.TryGetValue(id, out long coins) ? coins : initial;
+    }
+
     /// <summary>Apply a detached server snapshot at a frame boundary.</summary>
     internal void SetWallets(Dictionary<int, long> balances, HashSet<int> pending)
     {
@@ -184,7 +205,7 @@ public abstract partial class PartyVirtualWorld
         private long diningUntil;
 
         /// <summary>Whether the active route belongs to a meal instead of a patrol.</summary>
-        private bool goingToMeal;
+        public bool goingToMeal;
 
         /// <summary>Only the idle guard branch requests a place in the next navigation step.</summary>
         public bool patrolRequested;

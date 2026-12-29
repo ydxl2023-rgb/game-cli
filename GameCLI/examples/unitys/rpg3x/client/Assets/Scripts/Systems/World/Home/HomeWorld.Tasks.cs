@@ -195,7 +195,7 @@ public sealed partial class HomeWorld
 
         if ((objective.guide == "Mailbox" || task.Condition == "CollectMail")
             && presentation.inbox && presentation.inbox.offer?.taskId == taskId)
-            return OpenMail();
+            return fromTaskBar && OpenMail();
 
         if (objective.guide == "Description")
             return ShowTaskFeedback(CommonText.GetConfigured(task.Description));

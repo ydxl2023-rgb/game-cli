@@ -61,6 +61,13 @@ public sealed class UIHome : UIWidget<VMHome>
     [SerializeField]
     internal UIMail mailTemplate;
 
+    /// <summary>Open the report at the village summary.</summary>
+    internal System.Func<bool> openVillage;
+
+    /// <summary>Shared illustrated header and service symbols for the village report.</summary>
+    [SerializeField]
+    private Sprite[] villageArt;
+
     /// <summary>Village controls hidden during combat.</summary>
     [SerializeField]
     private GameObject village;
@@ -184,6 +191,21 @@ public sealed class UIHome : UIWidget<VMHome>
 
     /// <summary>Browse the current expedition chapter from the exploration entry.</summary>
     internal System.Func<bool> openExpedition;
+
+    /// <summary>Use the chief's circular silhouette for the village roster.</summary>
+    /// <returns>Round mask from the Home portrait.</returns>
+    internal Sprite PortraitDisc()
+    {
+        return hungerMask.sprite;
+    }
+
+    /// <summary>Read an illustration in the order supplied by the village art preset.</summary>
+    /// <param name="index">Banner, inn, clinic, shop, or generic facility.</param>
+    /// <returns>Illustration for this part of the report.</returns>
+    internal Sprite VillageArt(int index)
+    {
+        return villageArt[index];
+    }
 
     /// <summary>Resolve a roster portrait from the shared Home icon collection.</summary>
     internal Sprite ExpeditionPortrait(HeroEntity hero)
@@ -639,9 +661,9 @@ public sealed class UIHome : UIWidget<VMHome>
         }
         else if (task == null)
         {
-            vm.TaskText = "查看库存，准备季末防守";
+            vm.TaskText = CommonText.Get(Config.Excel.HOME_STOCK_GUIDE);
             vm.TaskProgress = string.Empty;
-            vm.TaskAction = "查看";
+            vm.TaskAction = CommonText.Get(Config.Excel.HOME_STOCK_VIEW);
             vm.ChapterText = string.Empty;
         }
         else
@@ -747,8 +769,7 @@ public sealed class UIHome : UIWidget<VMHome>
         vm.SkillClick = Send<ReqOpenCharacter>;
         portrait.onClick.AddListener(() => Send<ReqOpenCharacter>(portrait));
 
-        var panel = facilities.transform.parent.gameObject;
-        overview.onClick.AddListener(() => panel.SetActive(!panel.activeSelf));
+        overview.onClick.AddListener(() => openVillage());
         more.onClick.AddListener(() => overflow.SetActive(!overflow.activeSelf));
 
         foreach (var button in pending)

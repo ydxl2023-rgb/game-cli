@@ -89,6 +89,7 @@ public sealed partial class DataBaseService
 
             long coins = order.units * MailTerms.unitPrice;
             gold = AddResource(session, 70001, coins);
+            RecordTrade(session, request.villageMinute / 1440, hearth.logging.facilityId, order.units, coins);
             session.Execute("UPDATE village_order SET stage=?", (int)CustomerStage.Paid);
             session.Execute("UPDATE village_mail SET stage=3,gold=?,wood=?,due=0 WHERE id=?",
                 coins, -order.units, (int)order.letter);

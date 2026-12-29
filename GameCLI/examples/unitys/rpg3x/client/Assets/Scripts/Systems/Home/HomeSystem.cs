@@ -82,7 +82,6 @@ public sealed partial class HomeSystem : RuntimeSystem
     {
         UnsubscribeAll();
         startingMailTask = 0;
-        storyLetter = default;
         mail = null;
         UninstallHome();
     }
@@ -219,6 +218,7 @@ public sealed partial class HomeSystem : RuntimeSystem
                 widget.cast = world.RequestSkillSlot;
                 widget.openMail = world.OpenMail;
                 widget.openExpedition = world.OpenExpedition;
+                widget.openVillage = () => world.ShowTownReport(master, UITownStock.Page.Overview);
                 InstallMail(widget, master);
                 world.InstallCampfire(widget);
                 widget.Invalidate(master);
@@ -416,7 +416,7 @@ public sealed partial class HomeSystem : RuntimeSystem
 
         if (task == null || Config.Excel.taskConfig[task.taskId].Condition == "ServeCustomers"
             && TaskParameters.Definition(task.taskId).senderRecruitId == 0)
-            return world.ShowTownReport(master);
+            return world.ShowTownReport(master, UITownStock.Page.Inventory);
 
         XPluginUtility.FireEvent(new TaskActionRequested());
 

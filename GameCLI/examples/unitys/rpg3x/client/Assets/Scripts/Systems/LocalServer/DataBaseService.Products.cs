@@ -129,6 +129,7 @@ public sealed partial class DataBaseService
                     return null;
 
                 AddResource(session, products.gold, -offer.price);
+                RecordTrade(session, statistics.calendarDay, site, 0, -offer.price);
                 if (purchaseTask != 0)
                 {
                     var task = Config.Excel.taskConfig[purchaseTask];
@@ -163,6 +164,7 @@ public sealed partial class DataBaseService
                     return null;
 
                 AddResource(session, products.gold, -product.price);
+                RecordTrade(session, statistics.calendarDay, site, 0, -product.price);
                 AddResource(session, product.bagId, 1);
                 AddResource(session, product.id, -1);
             }
@@ -171,6 +173,7 @@ public sealed partial class DataBaseService
             var response = ReadOrderResponse(session, request);
             response.productId = request.itemId;
             response.deliveredPortions = portions;
+            response.accounts = ReadAccounts(session, statistics.calendarDay);
             response.taskId = purchaseTask;
 
             return response;

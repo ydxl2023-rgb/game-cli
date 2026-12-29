@@ -1,5 +1,4 @@
 using System;
-using System.Linq;
 using Oathx.Core;
 using Oathx.Entity;
 using Oathx.Rpc;
@@ -16,12 +15,6 @@ public sealed partial class HomeSystem
 
     /// <summary>Mail objective awaiting confirmation before navigation.</summary>
     private int startingMailTask;
-
-    /// <summary>Letter waiting for its pickup flight to finish.</summary>
-    private VillageLetter storyLetter;
-
-    /// <summary>Remaining flight time before showing a story receipt.</summary>
-    private float storyDelay;
 
     /// <summary>Last synchronized timber available for village business.</summary>
     private long lastTimber;
@@ -49,6 +42,7 @@ public sealed partial class HomeSystem
             master.ApplyBalance(balance);
 
         world.ReceiveWallets(response);
+        master.accounts = response.accounts;
         world.ReceiveOrder(response.order);
         world.ReceiveShops(response);
         if (response.payment != null)
@@ -56,28 +50,19 @@ public sealed partial class HomeSystem
 
         lastTimber = master.GetResourceValue(Config.Excel.RESOURCE_WOOD);
         hud.RefreshCurrencies(master);
-        bool received = mail.awaitingPickup && !response.letters.Any(item => item.stage == MailStage.Delivered);
+        var display = (HomeDisplayWorld)world.displayWorld;
         var previous = mail.offer;
         mail.Refresh(response);
-        if (received)
-            ((HomeDisplayWorld)world.displayWorld).ReceiveLetters();
+        if (response.collectedCount > 0 && display.collectingMail)
+            display.ReceiveLetters();
 
         var task = master.tasks.GetCurrentTask();
         if (task != null && Config.Excel.taskConfig[task.taskId].Condition == "CollectMail")
         {
             var id = (VillageLetter)TaskParameters.Read(task.taskId).letterId;
             var letter = response.letters.Find(item => item.id == id && item.stage != MailStage.Delivered);
-            if (letter != null && previous == null)
-            {
-                storyLetter = id;
-                storyDelay = received || world.directDelivery ? HomeDisplayWorld.flightTime : 0f;
-                if (letter.type == VillageMailType.Notice)
-                    XPluginUtility.FireEvent(new TaskTalkFinished { taskId = task.taskId });
-            }
-        }
-        else if (received)
-        {
-            hud.ShowSkillFeedback("已收到来信，点击邮件查看。");
+            if (letter?.type == VillageMailType.Notice && previous == null)
+                XPluginUtility.FireEvent(new TaskTalkFinished { taskId = task.taskId });
         }
 
         return true;
@@ -103,7 +88,6 @@ public sealed partial class HomeSystem
     private void StartMailTask(int taskId)
     {
         startingMailTask = taskId;
-        storyLetter = default;
         XPluginUtility.FireEvent(new TaskTalkFinished { taskId = taskId });
     }
 
@@ -111,16 +95,6 @@ public sealed partial class HomeSystem
     /// <param name="deltaTime">Application time step.</param>
     private void UpdateMail(float deltaTime)
     {
-        if (mail && storyLetter != default)
-        {
-            storyDelay -= deltaTime;
-            if (storyDelay <= 0f)
-            {
-                mail.ShowStory(world.displayWorld.worldTime, storyLetter);
-                storyLetter = default;
-            }
-        }
-
         if (mail && world.TrySalaryPost(out int hero))
             SendMail(MailAction.RequestSalary, VillageMailData.SalaryLetter(hero));
 

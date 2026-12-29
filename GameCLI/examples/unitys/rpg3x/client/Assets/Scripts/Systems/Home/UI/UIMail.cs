@@ -366,6 +366,13 @@ public sealed class UIMail : MonoBehaviour
         var first = offer ?? letters.Where(item => item.stage != MailStage.Delivered)
             .OrderBy(item => item.stage).FirstOrDefault();
         Switch(first?.stage ?? MailStage.Pending);
+        if (offer != null)
+        {
+            int index = visible.IndexOf(offer);
+            float height = scroll.viewport.rect.height;
+            scroll.StopMovement();
+            scroll.content.anchoredPosition = Vector2.up * Mathf.Max(0f, (index + 1) * rowHeight - height);
+        }
     }
 
     /// <summary>Dismiss without submitting the selected option.</summary>
@@ -396,25 +403,6 @@ public sealed class UIMail : MonoBehaviour
     internal void Deliver(VillageLetter id, bool direct)
     {
         send(direct ? MailAction.HandOver : MailAction.PostLetter, id, 0, 0);
-    }
-
-    /// <summary>Open the newly collected request after the envelope reaches the chief.</summary>
-    /// <param name="time">Village calendar.</param>
-    /// <param name="letter">Story receipt.</param>
-    internal void ShowStory(WorldTime time, VillageLetter letter)
-    {
-        Show(time);
-        stage = offer?.stage ?? MailStage.Receipt;
-        selected = letter;
-        Draw();
-
-        int index = visible.FindIndex(item => item.id == selected);
-        if (index >= 0)
-        {
-            float height = scroll.viewport.rect.height;
-            scroll.StopMovement();
-            scroll.content.anchoredPosition = Vector2.up * Mathf.Max(0f, (index + 1) * rowHeight - height);
-        }
     }
 
     /// <summary>Reset selection and scrolling on page changes.</summary>

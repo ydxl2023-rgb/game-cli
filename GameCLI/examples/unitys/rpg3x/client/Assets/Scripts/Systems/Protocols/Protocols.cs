@@ -955,6 +955,12 @@ public sealed class VillageMailData
 /// <summary>Mailbox and resource snapshot from a single transaction.</summary>
 public sealed class VillageMailResponse
 {
+    /// <summary>Committed sales and expenses for the current calendar day.</summary>
+    public TownAccounts accounts { get; set; }
+
+    /// <summary>Letters taken from the physical mailbox by this request.</summary>
+    public long collectedCount { get; set; }
+
     /// <summary>Personal balances by recruit, independent of village currency.</summary>
     public Dictionary<int, long> wallets { get; set; } = new Dictionary<int, long>();
 
@@ -1127,6 +1133,9 @@ public sealed class ReqTaskReceive
 /// <summary>Committed task progress and resource balances without replacing hero entities.</summary>
 public sealed class TaskResponse
 {
+    /// <summary>Committed sales and expenses for the current calendar day.</summary>
+    public TownAccounts accounts { get; set; }
+
     /// <summary>Committed monster drops grouped by inventory ID for this room.</summary>
     public Dictionary<int, int> levelLoot { get; set; }
 
@@ -1248,6 +1257,9 @@ public sealed class ReqSaveWorld
 /// <summary>Acknowledgment identifying the committed world.</summary>
 public sealed class SaveWorldResponse
 {
+    /// <summary>Committed sales and expenses for the current calendar day.</summary>
+    public TownAccounts accounts { get; set; }
+
     /// <summary>The kitchen can send mail before the director offers the task.</summary>
     public bool kitchenRequest { get; set; }
 
@@ -1887,4 +1899,20 @@ public sealed class RevivalResult
     public HeroDeath death;
     public string error;
     public List<TaskResource> spent = new List<TaskResource>();
+}
+
+/// <summary>Daily trading totals indexed by the configured facility identity.</summary>
+public sealed class TownAccounts
+{
+    /// <summary>Absolute village day, including the initial season offset.</summary>
+    public long day { get; set; }
+
+    /// <summary>Gold spent at counters and paid to heroes.</summary>
+    public long expenses { get; set; }
+
+    /// <summary>Payments by visiting customers and heroes.</summary>
+    public Dictionary<int, long> income { get; set; } = new();
+
+    /// <summary>Number of delivered units by workplace.</summary>
+    public Dictionary<int, long> units { get; set; } = new();
 }
