@@ -238,6 +238,7 @@ public abstract partial class PartyVirtualWorld
             if (execution.skillId == chargeSkillId)
             {
                 ChargeArrived(caster);
+                ShowTalent(25003, caster, target);
                 if (caster == actor)
                     ChangePower(caster, BattlePower.Rage, f64.FromInt(15));
             }
@@ -309,6 +310,7 @@ public abstract partial class PartyVirtualWorld
             if (count == 0)
                 return SkillCastResult.NoTarget;
 
+            ShowTalent(25007, actor, actor);
             skill.remainingCooldown = skill.cooldown;
         }
 
@@ -424,7 +426,7 @@ public abstract partial class PartyVirtualWorld
     {
         if (!actor.TryGetSkill(id, out var owned) || owned is not ActorSkill skill || !skill.isEnabled
             || skill.isPassive || skill.remainingCooldown > f64.Zero || distance < skill.minDistance
-            || distance > skill.maxDistance || SpellLocked(actor, id))
+            || distance > AttackRange(actor, skill) || SpellLocked(actor, id))
             return false;
 
         var definition = GetCombatSkill(actor, id);
@@ -482,7 +484,7 @@ public abstract partial class PartyVirtualWorld
             statistics?.Cast(tauntId, true);
 
         ClaimTarget(guard, enemy, definition);
-        guardVisual?.Invoke(guard.actorId, enemy.actorId, tauntId);
+        ShowTalent(25001, guard, enemy);
 
         return true;
     }

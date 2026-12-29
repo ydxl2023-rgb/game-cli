@@ -1,0 +1,42 @@
+html[data-skin]{--wood:url(../../../../client/Assets/Data/Widgets/Character/Art/common_head_back.png);--edge:url(../../../../client/Assets/Data/Widgets/Character/Art/common_head_edge.png);--gild:url(legacy/common_head_high.png)}
+[data-skin] .portrait{background:var(--wood) center/125%;border:0;box-shadow:none;padding:5px}
+[data-skin] .portrait:before{content:'';position:absolute;inset:-2px;background:var(--edge) center/contain no-repeat}
+[data-skin] .money b{font-size:0;border:none;background:url(legacy/common_button_add.png) center/contain no-repeat}
+[data-skin] nav button{isolation:isolate}
+[data-skin] nav button:after{content:'';position:absolute;z-index:-1;pointer-events:none}
+[data-skin=a] .portrait:before{inset:0;border-radius:50%;background:linear-gradient(#edab69,#b46b3e);mask:radial-gradient(closest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px));box-shadow:none}
+[data-skin=a] .portrait{background:#241b16;box-shadow:0 0 0 1px #382010aa}
+[data-skin=a] .portrait img{border-color:transparent}
+[data-skin=a] .round{border-width:1px;box-shadow:0 0 0 1px #07273f,0 2px 3px #0006}
+[data-skin=a] .money{border:solid transparent;border-width:4px 8px;border-image:url(legacy/common_res_box_back.png) 10 20 fill stretch;background:none;box-shadow:none;border-radius:0}
+[data-skin=a] .money img{left:-13px;top:-6px}
+[data-skin=a] .money b{right:-6px;top:-1px}
+[data-skin=a] nav{background:none;border:0;box-shadow:none;isolation:isolate;height:50px;filter:drop-shadow(0 -1px .65px #27150780)}
+[data-skin=a] nav:before{inset:auto 0 0;transform:none;width:100%;height:66px;border:0;border-radius:0;box-shadow:none;z-index:-1;clip-path:path("M0 17 H179 C196 -2 236 -2 253 17 H432 V66 H0 Z");background:linear-gradient(#bd9064,#ac7c51 50%,#966441)}
+[data-skin=a] nav:after{display:none}
+[data-skin=a] nav button{padding-bottom:3px;gap:1px;color:#fff3da;text-shadow:0 1px #59351f;--s:29px}
+[data-skin=a] nav button+button:before{height:31px;bottom:8px;background:linear-gradient(transparent,#c49962aa,transparent);box-shadow:none}
+[data-skin=a] nav button:nth-child(3){background:none;color:#fff1c8;--s:41px}
+[data-skin=a] .more{background:#ac7c51;border:1px solid #fff0cb;color:#fff1d4;text-shadow:none;box-shadow:0 1px 3px #3b24185c}
+[data-skin=b] .money{background:#402313cc;border-color:#eab568;border-radius:6px}
+[data-skin=b] .level{background:#ffd376;color:#582606;text-shadow:none}
+[data-skin=b] nav{background:url(legacy/common_box01_back.png) center/100% 100%;border-top:2px solid #64351d;box-shadow:0 -2px #ecbd75,0 -4px 6px #35150566}
+[data-skin=b] nav:after,[data-skin=b] nav:before{display:none}
+[data-skin=b] nav button{color:#60351d;text-shadow:0 1px #fff7d6}
+[data-skin=b] nav button:nth-child(3){background:url(../../../../client/Assets/Data/Widgets/Character/Art/common_title_pacg_heigh.png) center/100% 100% no-repeat;filter:drop-shadow(0 -2px #8a4d27);color:#572609}
+[data-skin=b] nav button+button:before{background:linear-gradient(transparent,#b08356,transparent);box-shadow:none}
+[data-skin=b] .more{background:#ffd073;color:#784020;border-color:#fff1be;text-shadow:none}
+[data-skin=b] .portrait:before{background-image:var(--gild);inset:-4px}
+[data-skin=c] .portrait:before{background-image:var(--gild);inset:-5px}
+[data-skin=c] .money{background:#201f28da;border-color:#c8a779;border-radius:13px}
+[data-skin=c] nav,[data-skin=c] .more{background:linear-gradient(#22202a70,#14131bd9),url(legacy/common_box03_back.png) center/100% 100%;border-color:#e4bc72;box-shadow:0 -2px #362314,inset 0 2px #824c27,inset 0 -2px #b28949}
+[data-skin=c] nav:after{top:4px;background:#b68c58;clip-path:none}
+[data-skin=c] nav:before{display:none}
+[data-skin=c] nav button:after{height:43px;width:43px;bottom:19px;background:radial-gradient(#614530,#2e2021 66%,#ab8250 67%,#f9d58c 70%,transparent 71%);filter:drop-shadow(0 1px 2px #140d08)}
+[data-skin=c] nav button:nth-child(3):after{width:66px;height:66px;bottom:13px;background:var(--gild) center/contain no-repeat,radial-gradient(#c3802a,#6a321a 60%,transparent 61%)}
+[data-skin=c] nav button:nth-child(3){background:none}
+[data-skin=c] nav button+button:before{display:none}
+[data-skin=c] nav button{gap:6px}
+[data-skin=c] nav:after{z-index:-1}
+[data-skin=c] .level{background:#2a2736}
+

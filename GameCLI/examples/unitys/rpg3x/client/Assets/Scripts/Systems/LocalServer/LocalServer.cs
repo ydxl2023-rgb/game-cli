@@ -446,7 +446,8 @@ public sealed partial class LocalServer : IDisposable
             revision = 1
         };
 
-        foreach (var character in Config.Excel.characterConfig.Values.Where(value => value.Type == 1)
+        foreach (var character in Config.Excel.characterConfig.Values.Where(value => value.Type == 1
+            && TalentRules.Appearance(value.ID) == value.ID)
             .OrderBy(value => value.ID))
         {
             var hero = CreateHero(data.heros.Count + 1, character.ID, character.ID == starter ? level : 1);

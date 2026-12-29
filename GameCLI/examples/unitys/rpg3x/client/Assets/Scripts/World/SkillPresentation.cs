@@ -95,6 +95,10 @@ namespace Oathx.Battle.Render
         public int follow
         { get; set; }
 
+        /// <summary>World-space clearance for upright effects above a target's head.</summary>
+        public float overheadOffset
+        { get; set; }
+
         /// <summary>Authored duration value.</summary>
         public float duration
         { get; set; }

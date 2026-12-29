@@ -252,6 +252,9 @@ public sealed partial class HomeDisplayWorld
         {
             foreach (var step in TaskParameters.Definition(id).Actions())
             {
+                if (step.action == "FlyTo" && step.target == "Master")
+                    stationRoutes[step.stationId] = step;
+
                 if (string.IsNullOrEmpty(step.prefab) || taskTemplates.ContainsKey(step.prefab))
                     continue;
 

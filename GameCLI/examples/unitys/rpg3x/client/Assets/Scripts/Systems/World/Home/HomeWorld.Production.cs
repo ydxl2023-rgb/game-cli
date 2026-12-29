@@ -32,6 +32,7 @@ public sealed partial class HomeWorld
 
     /// <summary>Last inventory revision displayed.</summary>
     private long productionRevision;
+    private int productionTasks;
 
     /// <summary>Remaining time shown on the next delivery.</summary>
     private int productionSeconds;
@@ -86,7 +87,7 @@ public sealed partial class HomeWorld
         productionSite = facilityId;
         productionRevision = -1;
         presentation.ShowRecipes(Config.Excel.facilityConfig[facilityId], Recipes(master, facilityId).ToArray(),
-            OrderRecipe, CloseProduction, TradeAtCounter);
+            OrderRecipe, CloseProduction, TradeAtCounter, SubmitRevival, FindMaterial);
         UpdateProduction();
 
         return true;
@@ -117,6 +118,7 @@ public sealed partial class HomeWorld
         {
             operation = operation,
             itemId = item,
+            taskId = operation == TaskOperation.HireHero ? item : 0,
             facilityId = productionSite,
             xRaw = ToFixed(chiefGround.x).Raw,
             zRaw = ToFixed(chiefGround.z).Raw
@@ -156,11 +158,23 @@ public sealed partial class HomeWorld
         return true;
     }
 
+    /// <summary>Configured meal request, independent of the tracked objective.</summary>
+    private int mealTaskId;
+
+    /// <summary>Background requests can change without switching the tracked task.</summary>
+    private int diningRevision = -1;
+
+    /// <summary>Keep the delivery queued while another courier is away.</summary>
+    private bool kitchenLetterPending;
+
     /// <summary>Invite the first diner only when a portion can actually be sold.</summary>
     internal void RefreshDining(MasterEntity master)
     {
         bool open = mealOffer.openAfter == 0 || master.tasks.GetStatus(mealOffer.openAfter) == TaskStatus.Claimed;
-        var sale = DirectorSystem.MealOrder(master.tasks.Capture(), mealOffer);
+        var tasks = master.tasks.Capture();
+        diningRevision = master.tasks.snapshotRevision;
+        kitchenLetterPending = master.kitchenRequest || open && tasks.Any(task => task.taskId == mealTaskId && !task.claimed && !task.failed);
+        var sale = DirectorSystem.MealOrder(tasks, mealOffer);
         int reserve = mealOffer.reserveTaskId > 0 && master.tasks.GetStatus(mealOffer.reserveTaskId) != TaskStatus.Claimed
             ? mealOffer.reservedQuantity : 0;
         bool ready = sale != null && master.GetResourceValue(mealOffer.materialId) > reserve;
@@ -185,12 +199,25 @@ public sealed partial class HomeWorld
     private void UpdateProduction()
     {
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+        if (master.kitchenRequest)
+            kitchenLetterPending = true;
+
+        if (diningRevision != master.tasks.snapshotRevision)
+            RefreshDining(master);
+
         int kitchen = mealOffer.facilityId;
         bool cooking = activeTaskId != 0 && activity.facilityId == kitchen && IsMealRecipe(activeTaskId);
         presentation.SetCooking(kitchen, cooking || IsMealRecipe(master.GetProductionRecipe(kitchen)));
 
         if (productionSite == 0)
             return;
+
+        if (presentation.revival != null)
+        {
+            presentation.revival.Refresh(master);
+
+            return;
+        }
 
         var facility = Config.Excel.facilityConfig[productionSite];
         if (!IsNearFacility(facility) || (facility.NpcCharacterId != 0 && !presentation.CanVisit(facility))
@@ -206,11 +233,13 @@ public sealed partial class HomeWorld
             ? 0 : master.GetProductionSeconds(productionSite);
         int satiety = master.GetHero(master.mainHeroId).satiety;
         long gold = master.GetResourceValue(TownProducts.current.gold);
-        if (productionRevision == master.revision && productionSeconds == seconds
+        if (productionRevision == master.revision && productionTasks == master.tasks.snapshotRevision
+            && productionSeconds == seconds
             && shownSatiety == satiety && shownGold == gold)
             return;
 
         productionRevision = master.revision;
+        productionTasks = master.tasks.snapshotRevision;
         shownGold = gold;
         shownSatiety = satiety;
         productionSeconds = seconds;
@@ -223,8 +252,9 @@ public sealed partial class HomeWorld
         IEnumerable<TaskResource> costs = receipt.operation == TaskOperation.MakeProduct
             ? TownProducts.current.products[receipt.productId].costs
             : TaskParameters.Definition(receipt.taskId).costs;
+        long portions = receipt.operation == TaskOperation.MakeProduct ? receipt.deliveredPortions : 1;
         foreach (var cost in costs)
-            presentation.QueueDelivery(receipt.facilityId, cost.id);
+            presentation.QueueDelivery(receipt.facilityId, cost.id, cost.number * portions);
 
         if (productionSite == receipt.facilityId)
             CloseProduction();

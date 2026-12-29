@@ -88,6 +88,12 @@ public sealed partial class DataBaseService
                 }
             }
 
+            // An innkeeper may reach the mailbox while another objective is tracked.
+            if (request.action == MailAction.PostLetter && (int)request.id == mealSupply.letterId
+                && (tasks.Any(task => task.taskId == mealTaskId && !task.claimed && !task.failed)
+                    || (long)session.Scalar("SELECT COUNT(*) FROM task_pending WHERE task_id=?", mealTaskId) > 0))
+                Deliver(request.id);
+
             bool staffed = tasks.Any(t => t.taskId == lumber.id && t.claimed);
             var shop = stories.Values.First(item => item.binding == "TimberMarket");
             bool timberSale = request.action == MailAction.PayOrder && ReadOrder(session).stage == CustomerStage.Carrying;
@@ -95,8 +101,10 @@ public sealed partial class DataBaseService
             bool trading = DirectorSystem.IsOpen(shop, progress);
             if (trading)
             {
-                Trade(session, request, result, stories, shop, offer, staffed, wood - locked, ref gold);
-                ServeShops(session, request, result, shop.businesses, ref gold);
+                Trade(session, request, result, stories, shop, staffed, wood - locked, ref gold);
+
+                if (shop.businessAfter == 0 || progress.TryGetValue(shop.businessAfter, out var gate) && gate.claimed)
+                    ServeShops(session, request, result, shop.businesses, ref gold);
             }
 
             if (trading && staffed && wood - locked >= 8)
@@ -106,7 +114,19 @@ public sealed partial class DataBaseService
                 Deliver(VillageLetter.Furnace);
 
             session.Execute("UPDATE village_mail SET stage=3 WHERE stage=2 AND due>0 AND due<=?", now);
-            if (request.action == MailAction.Collect)
+            if (request.action == MailAction.RequestSalary)
+            {
+                session.Execute("INSERT OR REPLACE INTO village_mail(id,stage,sent,gold)"
+                    + " SELECT -h.id,0,?,? FROM server_hero h LEFT JOIN hero_wallet w ON w.hero_id=h.id"
+                    + " WHERE h.id=? AND h.unlocked=1 AND h.recruit_task_id>0 AND COALESCE(w.coins,?)<?"
+                    + " AND NOT EXISTS(SELECT 1 FROM village_mail WHERE id=-h.id AND stage<>3)",
+                    request.villageMinute, -mealSupply.salary, -(int)request.id, mealSupply.startingGold, mealSupply.mealFee);
+            }
+            else if (request.action == MailAction.PaySalary)
+            {
+                gold = PaySalary(session, request, result, gold);
+            }
+            else if (request.action == MailAction.Collect)
             {
                 foreach (var story in stories.Values)
                 {
@@ -158,10 +178,34 @@ public sealed partial class DataBaseService
             result.order = trading ? ReadOrder(session) : new VillageOrder { stage = CustomerStage.Away };
             result.balances.Add(new TaskResource { id = 70001, number = gold });
             result.balances.Add(new TaskResource { id = woodId, number = wood });
+            var recruits = session.Query("SELECT h.id,h.recruit_task_id,COALESCE(w.coins,?) AS coins"
+                + " FROM server_hero h LEFT JOIN hero_wallet w ON w.hero_id=h.id WHERE h.unlocked=1 AND h.recruit_task_id>0",
+                mealSupply.startingGold).ToDictionary(row => Int(row, "id"));
+            foreach (var pair in recruits)
+                result.wallets.Add(pair.Key, pair.Value.GetInt64("coins"));
+
             foreach (var row in session.Query("SELECT * FROM village_mail ORDER BY sent DESC,id"))
             {
                 int id = Int(row, "id");
                 var stage = (MailStage)Int(row, "stage");
+                if (id < 0)
+                {
+                    if (recruits.TryGetValue(-id, out var hero))
+                    {
+                        result.letters.Add(new VillageMailData
+                        {
+                            id = (VillageLetter)id,
+                            type = VillageMailType.Salary,
+                            sender = TaskParameters.Definition(Int(hero, "recruit_task_id")).heroName,
+                            stage = stage,
+                            sent = row.GetInt64("sent"),
+                            gold = row.GetInt64("gold")
+                        });
+                    }
+
+                    continue;
+                }
+
                 if (stories.TryGetValue(id, out var definition) ? !DirectorSystem.IsOpen(definition, progress) : !trading)
                     continue;
 
@@ -181,6 +225,28 @@ public sealed partial class DataBaseService
 
             return result;
         });
+    }
+
+    /// <summary>Transfer only the amount recorded on the collected request, once.</summary>
+    private long PaySalary(ISqlSession session, ReqVillageMail request, VillageMailResponse result, long gold)
+    {
+        int id = (int)request.id;
+        long amount = (long)session.Scalar("SELECT COALESCE(MAX(-gold),0) FROM village_mail"
+            + " WHERE id=? AND id<0 AND stage=1 AND sent=?", id, request.quantity);
+        if (amount <= 0)
+            result.error = "工资申请已处理或尚未领取。";
+        else if (gold < amount)
+            result.error = "小镇金币不足，暂时无法发放工资。";
+        else
+        {
+            session.Execute("UPDATE village_mail SET stage=3 WHERE id=?", id);
+            session.Execute("INSERT INTO hero_wallet VALUES(?,?) ON CONFLICT(hero_id) DO UPDATE SET coins=coins+?",
+                -id, mealSupply.startingGold + amount, amount);
+
+            return AddResource(session, mealSupply.currencyId, -amount);
+        }
+
+        return gold;
     }
 
     /// <summary>Install a durable inbox for new and existing villages.</summary>

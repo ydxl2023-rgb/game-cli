@@ -87,21 +87,7 @@ public sealed partial class DataBaseService
                 shares[id] = total + rule.Experience / participants.Length;
             }
 
-            if (rule.Gold > 0)
-                ground.Add(RollStack(previous, kill, rule, 70001, rule.Gold));
-
-            var random = new BattleDamageRandom(seed);
-            if (random.Next(1, 10000) <= rule.Chance)
-            {
-                int itemId = rule.Items[random.Next(0, rule.Items.Count - 1)];
-                ground.Add(RollStack(previous, kill, rule, itemId, 1));
-            }
-
-            foreach (var entry in rule.Drops)
-            {
-                if (random.Next(1, 10000) <= entry.Chance)
-                    ground.Add(RollStack(previous, kill, rule, entry.ItemId, entry.Count));
-            }
+            MonsterLoot.Roll(ground, rule, seed, previous, kill);
         }
 
         AssignPickupIds(ground);
@@ -169,21 +155,6 @@ public sealed partial class DataBaseService
         }
     }
 
-    /// <summary>Defer inventory changes until the flight has completed.</summary>
-    private static HomeLoot RollStack(long sequence, HomeKill kill, MonsterDrop rule, int id, int count)
-    {
-        return new HomeLoot
-        {
-            kill = sequence,
-            xRaw = kill.xRaw,
-            zRaw = kill.zRaw,
-            itemId = id,
-            count = count,
-            power = rule.Power,
-            overflowGold = rule.OverflowGold
-        };
-    }
-
     /// <summary>Equipment and loose items use the shared bag. Resources use the same balances as tasks.</summary>
     private static void GrantDrop(ISqlSession session, KillRewards result, HomeLoot loot)
     {
@@ -210,6 +181,54 @@ public sealed partial class DataBaseService
 
         result.items.TryGetValue(id, out int received);
         result.items[id] = checked(received + quantity);
+    }
+
+    /// <summary>Settle one equipment pool per room and outing in the checkpoint transaction.</summary>
+    private static void GrantLevelDrops(ISqlSession session, ReqTaskInteract request, LevelMap stage, TaskResponse result)
+    {
+        session.Execute("CREATE TABLE IF NOT EXISTS level_rewards(visit TEXT, chapter INTEGER, room INTEGER,"
+            + "PRIMARY KEY(visit,chapter,room))");
+        if (session.Execute("INSERT OR IGNORE INTO level_rewards VALUES(?,?,?)",
+            request.expeditionId, stage.chapter, stage.number) == 0)
+            return;
+
+        var pool = stage.encounter;
+        var random = new System.Random(Guid.NewGuid().GetHashCode());
+        var choices = pool.equipment.ToList();
+        var spoils = new KillRewards { bag = ReadBag(session) };
+        foreach (var stack in pool.RollLoot(request.expeditionId, stage.number))
+            GrantDrop(session, spoils, stack);
+
+        foreach (var balance in spoils.lootBalances)
+            result.resources[balance.id] = balance.number;
+
+        result.levelLoot = spoils.items;
+        result.levelOverflow = spoils.overflow;
+        result.bag = spoils.bag;
+        result.levelDrops = new System.Collections.Generic.List<int>();
+
+        foreach (var weights in pool.weights)
+        {
+            int roll = random.Next(weights.Sum());
+            int quality = 0;
+            while (roll >= weights[quality])
+            {
+                roll -= weights[quality];
+                quality++;
+            }
+
+            int index = random.Next(choices.Count);
+            int item = choices[index][quality];
+            choices.RemoveAt(index);
+
+            if (StoreItems(session, result.bag, item, 1, pool.power + quality * 3))
+                result.levelDrops.Add(item);
+            else
+                result.levelOverflow += pool.overflowGold;
+        }
+
+        if (result.levelOverflow > 0)
+            result.resources[pool.currency] = AddResource(session, pool.currency, result.levelOverflow);
     }
 
     /// <summary>Create a normal wearable item with an independent identity.</summary>

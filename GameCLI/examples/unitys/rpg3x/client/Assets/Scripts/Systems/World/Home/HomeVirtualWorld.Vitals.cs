@@ -5,6 +5,8 @@ using Oathx.Battle.Maths;
 /// <summary>Class resources and detached combat samples shared by village and chapter fights.</summary>
 public abstract partial class PartyVirtualWorld
 {
+    internal LevelReport report;
+
     /// <summary>Only changes visible on a gauge need a frame command.</summary>
     private readonly Dictionary<int, CombatReadout> gauges = new Dictionary<int, CombatReadout>();
 
@@ -81,6 +83,7 @@ public abstract partial class PartyVirtualWorld
         if (target is BuildingActor)
             return;
 
+        report?.Impact(source, target, change);
         statistics?.Impact(actor, source, target, change, starvation);
         if (change < f64.Zero && source.campId != target.campId)
         {

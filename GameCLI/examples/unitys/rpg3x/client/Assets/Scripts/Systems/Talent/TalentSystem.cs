@@ -182,7 +182,9 @@ public sealed class TalentSystem : RuntimeSystem
 
         return UISystem.GetSingleton().OpenWidget<UITalent>(widget =>
         {
-            if (widget)
+            if (widget && request.previewId != 0)
+                widget.Preview(request.previewId);
+            else if (widget)
             {
                 var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
                 widget.Show(master.GetHero(request.heroId));
@@ -233,6 +235,9 @@ public sealed class TalentSystem : RuntimeSystem
 /// <summary>Selected roster entry.</summary>
 public sealed class ReqOpenTalent : UIRequestEvent
 {
+    /// <summary>Station offer to inspect without allocating ranks.</summary>
+    public int previewId;
+
     /// <summary>Persistent identity.</summary>
     public int heroId;
 }

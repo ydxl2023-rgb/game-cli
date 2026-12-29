@@ -6,8 +6,10 @@ using Oathx.Sql;
 public sealed partial class DataBaseService
 {
     /// <summary>Settle each hero once per slot without consuming reserved expedition supplies.</summary>
-    private TaskResource ServeMeals(ISqlSession session, HomeWorldCheckpoint checkpoint, SaveWorldResponse receipt, out List<int> diners)
+    private TaskResource ServeMeals(ISqlSession session, HomeWorldCheckpoint checkpoint, SaveWorldResponse receipt,
+        out List<int> diners, out bool soldOut)
     {
+        soldOut = false;
         diners = null;
         if (checkpoint.meals.Count == 0)
             return null;
@@ -21,6 +23,9 @@ public sealed partial class DataBaseService
                 continue;
 
             session.Execute("INSERT OR REPLACE INTO world_meals VALUES(?,?,?)", checkpoint.worldId, meal.Key, meal.Value);
+            if (!checkpoint.nutrition.TryGetValue(meal.Key, out var state) || !mealSupply.NeedsMeal(state))
+                continue;
+
             arrivals ??= new List<int>();
             arrivals.Add(meal.Key);
         }
@@ -31,7 +36,7 @@ public sealed partial class DataBaseService
         int id = mealSupply.materialId;
         int task = mealSupply.reserveTaskId;
         long reserve = 0;
-        if (task > 0 && (long)session.Scalar("SELECT COUNT(*) FROM master_tasks WHERE task_id=? AND claimed=0", task) > 0)
+        if (task > 0 && (long)session.Scalar("SELECT COUNT(*) FROM master_tasks WHERE task_id=? AND claimed=1", task) == 0)
             reserve = mealSupply.reservedQuantity;
 
         var order = DirectorSystem.MealOrder(ReadTasks(session), mealSupply);
@@ -46,16 +51,31 @@ public sealed partial class DataBaseService
                 .OrderByDescending(value => value.satiety)
                 .FirstOrDefault(value => ProductBalance(session, value.id) > (value.id == id ? reserve : 0));
             if (meal == null)
+            {
+                soldOut = true;
+                continue;
+            }
+
+            if (!SpendMealFee(session, hero))
                 continue;
 
             balance = ServeProduct(session, meal, receipt.stock);
             receipt.servings.Add(hero, meal.id);
             diners.Add(hero);
-            if (checkpoint.nutrition.TryGetValue(hero, out var nutrition))
-                nutrition.Eat(meal);
+            checkpoint.nutrition[hero].Eat(meal);
         }
 
         return balance;
+    }
+
+    /// <summary>Open a recruit wallet on first use and debit only a confirmed serving.</summary>
+    private bool SpendMealFee(ISqlSession session, int hero)
+    {
+        session.Execute("INSERT OR IGNORE INTO hero_wallet SELECT id,? FROM server_hero"
+            + " WHERE id=? AND unlocked=1 AND recruit_task_id>0", mealSupply.startingGold, hero);
+
+        return session.Execute("UPDATE hero_wallet SET coins=coins-? WHERE hero_id=? AND coins>=?",
+            mealSupply.mealFee, hero, mealSupply.mealFee) == 1;
     }
 
     /// <summary>Only the specified hero buying the specified product can complete a directed sale.</summary>

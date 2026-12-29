@@ -309,8 +309,10 @@ namespace Oathx.Widget
                 }
                 else if (value is string path)
                 {
-                    UIResourceManager.GetSingleton().LoadAsync<Sprite>(path, (sprite) => {
-                        c.sprite = sprite as Sprite;
+                    UIResourceManager.GetSingleton().LoadAsync<Sprite>(path, sprite =>
+                    {
+                        if (c)
+                            c.sprite = sprite as Sprite;
                     });
                 }
                 else

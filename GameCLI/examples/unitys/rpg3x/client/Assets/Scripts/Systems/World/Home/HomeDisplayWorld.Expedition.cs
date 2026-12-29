@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using Oathx.Widget;
 using UnityEngine;
 using UnityEngine.UI;
@@ -8,11 +7,35 @@ using UnityEngine.UI;
 /// <summary>Party selection and remaining enemies on the Home HUD.</summary>
 public sealed partial class HomeDisplayWorld
 {
+    /// <summary>Village actors share a parent separate from the expedition joystick.</summary>
+    internal GameObject actorRoot
+    {
+        get { return root; }
+    }
+
     /// <summary>Selection or retreat controls for the current visit.</summary>
     private GameObject formation;
+    private Texture2D overview;
+    private string overviewPath;
 
-    /// <summary>Enemy counter on the retreat control.</summary>
-    private Text retreatLabel;
+    /// <summary>Keep progress separate from clickable actions.</summary>
+    private Text encounterStatus;
+    private Button retreatButton;
+    private Button marchButton;
+
+    /// <summary>One shared action for all nearby chapter plants.</summary>
+    private Button plantButton;
+
+    /// <summary>Plant shown when the player pressed the button.</summary>
+    private LevelPlant plantTarget;
+
+    /// <summary>Pressed target consumed at the next level update.</summary>
+    private LevelPlant plantClick;
+
+    /// <summary>Keep short pickup feedback separate from the encounter counter.</summary>
+    private Text plantFeedback;
+    private int roomNumber;
+    private bool trialRun;
     private Transform villageHud;
     private UIWorldTime villageTime;
     private UIHome partyHud;
@@ -26,79 +49,84 @@ public sealed partial class HomeDisplayWorld
         get { return formation; }
     }
 
-    /// <summary>Preselect a party and allow replacements before deployment.</summary>
-    /// <param name="heroes">Available defenders.</param>
-    /// <param name="minimum">Fewest companions allowed to depart.</param>
-    /// <param name="size">Maximum companions in the formation.</param>
-    /// <param name="depart">Submit a snapshot of the selection.</param>
-    public void ShowFormation(HeroEntity[] heroes, int minimum, int size, Func<int[], bool> depart)
+    /// <summary>Task supplying the current chapter and team rules.</summary>
+    internal int formationTask { get; private set; }
+
+    /// <summary>Show the chapter map and eligible companions.</summary>
+    internal void ShowFormation(MasterEntity master, int mission, HeroEntity[] heroes,
+        Func<int, int[], bool> depart)
     {
         CloseFormation();
-        formation = CreateVisit("ExpeditionFormation", 0.43f);
-        var selected = heroes.Take(size).Select(value => value.heroId).ToList();
-        var labels = new Dictionary<int, Text>();
-        var buttons = new Dictionary<int, Button>();
-        var launch = VisitButton(formation, "Depart", new Vector2(160, -146), "Expedition");
-        var cancel = VisitButton(formation, "CancelFormation", new Vector2(-160, -146), "Dismiss");
-        ActionLabel(cancel).text = "取消";
-        cancel.onClick.AddListener(CloseFormation);
-        launch.onClick.AddListener(() => depart(selected.ToArray()));
+        UISystem.GetSingleton().TryGetWidget<UIHome>(out var hud);
+        formationTask = mission;
+        formation = hud.CreateNpcVisit("Expedition", "关卡远征", CloseFormation, string.Empty);
+        if (UISystem.GetSingleton().TryGetWidget(out villageTime))
+            villageTime.gameObject.SetActive(false);
 
-        int columns = heroes.Length == 4 ? 2 : 3;
-        for (int i = 0; i < heroes.Length; i++)
+        int chapter = TaskParameters.Definition(mission).levelChapter;
+        var route = LevelRoute.Load(chapter);
+        string path = route.thumbnail == null ? LevelGround.TexturePath(chapter) : LevelGround.OverviewPath(chapter);
+        var panel = formation;
+
+        void Show(Texture2D image)
         {
-            int id = heroes[i].heroId;
-            int rowSize = Math.Min(columns, heroes.Length - i / columns * columns);
-            float x = (i % columns - (rowSize - 1) * 0.5f) * 306;
-            var position = new Vector2(x, 65 + i / columns * 210);
-            var button = VisitButton(formation, "Companion_" + id, position, "Companion");
-            buttons.Add(id, button);
-            labels.Add(id, ActionLabel(button));
-
-            button.onClick.AddListener(() =>
-            {
-                if (!selected.Remove(id))
-                {
-                    if (selected.Count == size)
-                        selected.RemoveAt(0);
-
-                    selected.Add(id);
-                }
-
-                RefreshSelection();
-            });
+            new UILevelExpedition(hud, panel, master, mission, heroes, tradeRoute.businesses,
+                route, image, depart, CloseFormation);
         }
 
-        RefreshSelection();
-
-        void RefreshSelection()
+        if (overview && path == overviewPath)
+            Show(overview);
+        else
         {
-            foreach (var hero in heroes)
+            var group = panel.AddComponent<CanvasGroup>();
+            group.alpha = 0;
+            Oathx.Bundle.Assets.XRes.LoadAsync<Texture2D>(path, asset =>
             {
-                int slot = selected.IndexOf(hero.heroId);
-                string name = TaskParameters.Read(hero.recruitTaskId).heroName;
-                buttons[hero.heroId].image.color = slot < 0 ? new Color(0.65f, 0.65f, 0.65f) : Color.white;
-                labels[hero.heroId].color = slot < 0 ? Color.white : new Color(1f, 0.9f, 0.45f);
-                labels[hero.heroId].text = name + (slot < 0 ? "\n留守" : "\n出战 " + (slot + 1));
-            }
-
-            launch.interactable = selected.Count >= minimum;
-            ActionLabel(launch).text = CommonText.Get(Config.Excel.HOME_HERO_DEPLOY, selected.Count, size);
+                if (panel && panel == formation)
+                {
+                    overview = (Texture2D)asset;
+                    overviewPath = path;
+                    Show(overview);
+                    group.alpha = 1;
+                }
+            });
         }
     }
 
     /// <summary>Replace the party selector with one compact retreat control.</summary>
-    /// <param name="count">Initial wave size.</param>
+    /// <param name="count">Initial guard count.</param>
     /// <param name="retreat">Leave without claiming the task.</param>
-    public void ShowRetreat(int count, Action retreat, Action march)
+    public void ShowRetreat(int count, int number, Action retreat, Action march, bool trial)
     {
         CloseFormation();
         formation = CreateVisit("ExpeditionCombat", 0.91f);
-        var button = VisitButton(formation, "Retreat", new Vector2(-298, 0), "Dismiss");
-        var advance = VisitButton(formation, "March", new Vector2(298, 0), "Expedition");
-        ActionLabel(advance).text = "前往营地";
+        retreatButton = VisitButton(formation, "Retreat", new Vector2(-365, 0), "Dismiss");
+        var advance = VisitButton(formation, "March", new Vector2(365, 0), "Expedition");
+        marchButton = advance;
+        ActionLabel(advance).text = "前往";
+        advance.gameObject.SetActive(false);
+        plantButton = VisitButton(formation, "Gather", Vector2.zero, "GatherHerb");
+        plantButton.onClick.AddListener(() => plantClick = plantTarget);
+        plantButton.gameObject.SetActive(false);
+        roomNumber = number;
+        trialRun = trial;
+        ActionLabel(retreatButton).text = "返村";
+        encounterStatus = UnityEngine.Object.Instantiate(ActionLabel(retreatButton), formation.transform, false);
+        encounterStatus.name = "EncounterStatus";
+        encounterStatus.rectTransform.anchorMin = encounterStatus.rectTransform.anchorMax = Vector2.one * .5f;
+        encounterStatus.rectTransform.anchoredPosition = Vector2.zero;
+        encounterStatus.rectTransform.sizeDelta = new Vector2(470, 120);
+        encounterStatus.alignment = TextAnchor.MiddleCenter;
+        encounterStatus.resizeTextForBestFit = true;
+        encounterStatus.resizeTextMinSize = 22;
+        encounterStatus.resizeTextMaxSize = 32;
+        encounterStatus.raycastTarget = false;
+        plantFeedback = UnityEngine.Object.Instantiate(encounterStatus, formation.transform, false);
+        plantFeedback.name = "HarvestFeedback";
+        plantFeedback.rectTransform.anchoredPosition = Vector2.down * 205;
+        plantFeedback.text = string.Empty;
         advance.onClick.AddListener(() => march());
-        button.onClick.AddListener(() => retreat());
+        retreatButton.onClick.AddListener(() => retreat());
         villageHud = formation.transform.parent;
         formation.transform.SetParent(villageHud.parent, false);
         partyHud = villageHud.GetComponent<UIHome>();
@@ -107,9 +135,55 @@ public sealed partial class HomeDisplayWorld
         if (UISystem.GetSingleton().TryGetWidget(out villageTime))
             villageTime.gameObject.SetActive(false);
 
-        retreatLabel = ActionLabel(button);
+        ShowJoystick();
         remaining = -1;
         UpdateRemaining(count);
+    }
+
+    /// <summary>Offer a single round collection button in the active expedition canvas.</summary>
+    /// <param name="plant">Nearest accessible plant.</param>
+    /// <returns>Whether the offered plant was clicked.</returns>
+    internal bool OfferPlant(LevelPlant plant)
+    {
+        bool pressed = plant && plantClick == plant;
+        plantClick = null;
+        if (plantTarget != plant)
+        {
+            plantTarget = plant;
+            if (plant)
+                ActionLabel(plantButton).text = "采集" + plant.title;
+        }
+
+        if (!plant)
+        {
+            plantButton.gameObject.SetActive(false);
+
+            return false;
+        }
+
+        var parent = (RectTransform)formation.transform;
+        var canvas = parent.GetComponentInParent<Canvas>();
+        var point = npcCamera.WorldToScreenPoint(plant.transform.position + Vector3.up);
+        var camera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, point, camera, out var local);
+        plantButton.transform.localPosition = new Vector3(local.x, local.y + 90, 0);
+        plantButton.gameObject.SetActive(!pressed && point.z > 0 && npcCamera.pixelRect.Contains(point));
+
+        return pressed;
+    }
+
+    /// <summary>Show the result in the visible expedition canvas.</summary>
+    /// <param name="message">Localized collection result.</param>
+    internal void ShowFieldResult(string message)
+    {
+        plantFeedback.text = message;
+        plantFeedback.canvasRenderer.SetAlpha(1);
+        plantFeedback.CrossFadeAlpha(0, 2f, true);
+    }
+
+    internal void AttachExpeditionHud(Oathx.Battle.Render.CombatHud overlay)
+    {
+        overlay.Attach(partyHud, formation.transform.parent);
     }
 
     /// <summary>Share the chief's taunt control while the village HUD is hidden.</summary>
@@ -118,20 +192,86 @@ public sealed partial class HomeDisplayWorld
         partyHud.ShowChallenge(chief, true);
     }
 
-    /// <summary>Refresh the counter only on enemy deaths.</summary>
-    /// <param name="count">Living enemies in this wave.</param>
+    /// <summary>Show the total number of guards still alive in the area.</summary>
     public void UpdateRemaining(int count)
     {
         if (remaining != count)
         {
             remaining = count;
-            retreatLabel.text = $"撤退 · 剩余 {count}";
+            string mode = trialRun ? "试炼" : "远征";
+            encounterStatus.text = $"{mode} · 第{roomNumber}关  剩余{count}";
+            marchButton.gameObject.SetActive(false);
         }
+    }
+
+    /// <summary>Keep the party in the scene while the server records the clear.</summary>
+    internal void SavingRoom()
+    {
+        retreatButton.interactable = false;
+        marchButton.gameObject.SetActive(false);
+        encounterStatus.text = $"第{roomNumber}关  保存中";
+    }
+
+    private GameObject settlement;
+
+    internal bool showingSettlement => settlement;
+
+    /// <summary>Block field controls until the player chooses how to leave the cleared area.</summary>
+    internal void ShowSettlement(LevelMap map, LevelMap next, TaskResponse result, string cargo,
+        LevelReport report, Dictionary<int, int> gathered, MasterEntity master, Action leave, Action proceed)
+    {
+        formation.SetActive(false);
+        joystickRoot.SetActive(false);
+        FrameRateDisplay.settlementVisible = true;
+        settlement = partyHud.CreateNpcVisit("LevelClear", "", null, string.Empty);
+        settlement.transform.SetParent(formation.transform.parent, false);
+        settlement.GetComponent<Image>().color = new Color(0, 0, 0, .58f);
+        var emblem = marchButton.transform.Find("ActivityIcon").GetComponent<RawImage>();
+        new UILevelExpedition(partyHud, settlement, emblem, map, next, result, cargo, report, gathered, master, leave, () =>
+        {
+            CloseSettlement();
+            formation.SetActive(true);
+            proceed();
+        });
+    }
+
+    private void CloseSettlement()
+    {
+        FrameRateDisplay.settlementVisible = false;
+        if (!settlement)
+            return;
+
+        settlement.SetActive(false);
+        UnityEngine.Object.Destroy(settlement);
+        settlement = null;
+        ShowJoystick();
+    }
+
+    /// <summary>Show both places until combat changes the new area's remaining count.</summary>
+    internal void OpenNextRoom(LevelMap completed, LevelMap next, int count)
+    {
+        roomNumber = next.number;
+        remaining = count;
+        retreatButton.interactable = true;
+        marchButton.gameObject.SetActive(true);
+        string mode = trialRun ? "试炼" : "远征";
+        encounterStatus.text = $"第{completed.number}关 {completed.roomName} · 已通\n"
+            + $"{mode} · 第{next.number}关 {next.roomName}  剩余{count}";
+    }
+
+    /// <summary>Leave the last area open for harvesting until the player chooses to return.</summary>
+    internal void FinishChapter(LevelMap completed)
+    {
+        retreatButton.interactable = true;
+        marchButton.gameObject.SetActive(false);
+        string result = trialRun ? "试炼结束" : "章节通关";
+        encounterStatus.text = $"第{completed.number}关 {completed.roomName} · 已通\n{result}";
     }
 
     /// <summary>Remove the current controls immediately on return or cancellation.</summary>
     public void CloseFormation()
     {
+        CloseSettlement();
         if (formation)
         {
             if (villageHud)
@@ -148,8 +288,15 @@ public sealed partial class HomeDisplayWorld
             villageHud = null;
             formation.SetActive(false);
             UnityEngine.Object.Destroy(formation);
+            formationTask = 0;
             formation = null;
-            retreatLabel = null;
+            encounterStatus = null;
+            retreatButton = null;
+            marchButton = null;
+            plantButton = null;
+            plantTarget = null;
+            plantClick = null;
+            plantFeedback = null;
         }
     }
 }

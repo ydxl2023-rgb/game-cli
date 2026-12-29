@@ -1,376 +1,204 @@
 using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using Oathx.MapGen;
+using Newtonsoft.Json;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
-/// <summary>Chapter authoring, navigation inspection and explicit export.</summary>
+/// <summary>Preview and publish a complete region plan from the project's chapter sources.</summary>
 public sealed class LevelMapGenWindow : EditorWindow
 {
-    private static readonly string[] layouts = { "林间直道", "曲折山路", "宝箱支路", "环形岔道", "首领要塞" };
-    private static readonly string[] ranks = { "普通", "精英", "首领" };
-    private LevelChapter chapter;
-    private int selected;
-    private int target = 1;
-    private int batch = 1;
-    private bool routes = true;
-    private bool advanced;
-    private bool dirty;
+    private int chapter = 1;
+    private LevelRoute route;
     private Vector2 scroll;
-    private Vector2 listScroll;
-    private Texture2D image;
     private string message;
-    private MessageType severity;
+    private bool markers = true;
 
     [MenuItem("Rpg3x/MapGen")]
     public static void Open()
     {
-        var window = GetWindow<LevelMapGenWindow>("MapGen · 章节生成");
-        window.minSize = new Vector2(770, 510);
-        window.Show();
+        GetWindow<LevelMapGenWindow>("章节地图");
     }
 
     private void OnEnable()
     {
-        SceneView.duringSceneGui += Overlay;
-        chapter = File.Exists(LevelChapter.Folder(target) + "/Chapter.json") ? LevelChapter.Load(target) : new LevelChapter();
-        Select(0);
+        SceneView.duringSceneGui += Draw;
+        Reload(previewOnly: true);
     }
 
     private void OnDisable()
     {
-        SceneView.duringSceneGui -= Overlay;
-        if (image)
-            DestroyImmediate(image);
-
-        ClosePreview();
+        SceneView.duringSceneGui -= Draw;
     }
 
-    private void Overlay(SceneView view)
+    private void Draw(SceneView view)
     {
-        if (routes && StageUtility.GetCurrentStage() is LevelPreviewStage stage)
+        if (markers && StageUtility.GetCurrentStage() is LevelPreviewStage stage)
             stage.DrawRoutes();
+        else if (markers)
+            LevelSceneAuthoring.DrawPoints(chapter);
     }
 
-    private static void ClosePreview()
+    /// <summary>Restore the published preview without opening scenes during editor layout restoration.</summary>
+    /// <param name="previewOnly">Read only the exported route when Unity restores this window.</param>
+    private void Reload(bool previewOnly = false)
     {
-        if (StageUtility.GetCurrentStage() is LevelPreviewStage)
-            StageUtility.GoToMainStage();
+        route = null;
+        message = null;
+        try
+        {
+            if (previewOnly)
+            {
+                if (File.Exists(LevelRoute.PathFor(chapter)))
+                    route = LevelRoute.Load(chapter);
+            }
+            else
+                route = LevelSceneAuthoring.Read(LevelRegionPlan.Load(chapter));
+        }
+        catch (Exception error)
+        {
+            message = error.Message;
+        }
     }
 
     private void OnGUI()
     {
-        if (chapter == null)
-            return;
+        EditorGUI.BeginChangeCheck();
+        chapter = EditorGUILayout.DelayedIntField("章节", chapter);
+        if (EditorGUI.EndChangeCheck())
+            Reload();
 
+        EditorGUILayout.LabelField(LevelRegionPlan.Source(chapter));
+        using (new EditorGUILayout.HorizontalScope())
+        {
+            if (GUILayout.Button("定位源文件"))
+                EditorUtility.RevealInFinder(Path.GetFullPath(LevelRegionPlan.Source(chapter)));
+
+            if (GUILayout.Button("刷新布局"))
+                Reload();
+
+            if (GUILayout.Button("返回场景") && StageUtility.GetCurrentStage() is LevelPreviewStage)
+                StageUtility.GoToMainStage();
+        }
+
+        bool exists = File.Exists(LevelGround.ScenePath(chapter));
         using (new EditorGUI.DisabledScope(EditorApplication.isPlayingOrWillChangePlaymode))
         {
-            using (new EditorGUILayout.HorizontalScope(EditorStyles.toolbar))
+            if (GUILayout.Button(exists ? "打开章节场景" : "生成章节场景"))
             {
-                GUILayout.Label("MAPGEN", EditorStyles.boldLabel, GUILayout.Width(80));
-                GUILayout.Label("章节", GUILayout.Width(34));
-                target = Mathf.Clamp(EditorGUILayout.DelayedIntField(target, GUILayout.Width(55)), 1, 999);
-                if (GUILayout.Button("打开 / 新建", EditorStyles.toolbarButton))
-                    Run(Load);
-
-                GUILayout.FlexibleSpace();
-                if (GUILayout.Button("生成整章", EditorStyles.toolbarButton))
-                    Run(Generate);
-                if (GUILayout.Button("验证寻路", EditorStyles.toolbarButton))
-                    Run(() => message = $"验证通过，{chapter.Validate()} 个目标可达");
-                if (GUILayout.Button("导出章节", EditorStyles.toolbarButton))
-                    Run(Export);
-                if (GUILayout.Button("退出预览", EditorStyles.toolbarButton))
-                    ClosePreview();
-            }
-
-            using (new EditorGUILayout.HorizontalScope())
-            {
-                using (new EditorGUILayout.VerticalScope(GUILayout.Width(248)))
-                    Settings();
-
-                using (new EditorGUILayout.VerticalScope(GUILayout.Width(202)))
-                    Slots();
-
-                using (new EditorGUILayout.VerticalScope(GUILayout.ExpandWidth(true)))
-                    Preview();
-            }
-
-            EditorGUILayout.HelpBox(message ?? "生成后选择关卡，在隔离的 Scene 视图预览。导出后保留锁定设置。", severity);
-        }
-    }
-
-    private void Settings()
-    {
-        var s = chapter.settings;
-        scroll = EditorGUILayout.BeginScrollView(scroll);
-        float old = EditorGUIUtility.labelWidth;
-        EditorGUIUtility.labelWidth = 93;
-        EditorGUI.BeginChangeCheck();
-        GUILayout.Label($"第 {s.chapter} 章", EditorStyles.boldLabel);
-        s.chapterName = EditorGUILayout.TextField("章节名称", s.chapterName);
-        s.theme = EditorGUILayout.Popup("地貌", s.theme, new[] { "林地", "秋原" });
-        s.seed = EditorGUILayout.IntField("随机种子", s.seed);
-        if (GUILayout.Button("随机种子"))
-            s.seed = Guid.NewGuid().GetHashCode();
-
-        s.count = EditorGUILayout.IntSlider("每章关数", s.count, 2, 30);
-        s.interval = EditorGUILayout.IntSlider("卡点间隔", s.interval, 1, s.count);
-        s.campCount = EditorGUILayout.IntSlider("基础营地", s.campCount, 2, 6);
-        GUILayout.Space(8);
-        GUILayout.Label("地图 · Unity 单位", EditorStyles.boldLabel);
-        s.minWidth = EditorGUILayout.IntField("最小宽度", s.minWidth);
-        s.maxWidth = EditorGUILayout.IntField("最大宽度", s.maxWidth);
-        s.minLength = EditorGUILayout.IntField("最小长度", s.minLength);
-        s.maxLength = EditorGUILayout.IntField("最大长度", s.maxLength);
-        s.trees = EditorGUILayout.IntSlider("树木密度", s.trees, 0, 100);
-        s.rocks = EditorGUILayout.IntSlider("岩石密度", s.rocks, 0, 100);
-        s.structures = EditorGUILayout.IntSlider("营帐概率", s.structures, 0, 100);
-        s.curvature = EditorGUILayout.IntSlider("弯曲幅度", s.curvature, 0, 48);
-        GUILayout.Space(8);
-        GUILayout.Label("怪物成长", EditorStyles.boldLabel);
-        s.startLevel = Mathf.Max(1, EditorGUILayout.IntField("起始等级", s.startLevel));
-        s.growth = EditorGUILayout.IntSlider("每关增幅 %", s.growth, 0, 30);
-        s.elitePercent = EditorGUILayout.IntField("精英强度 %", s.elitePercent);
-        s.bossPercent = EditorGUILayout.IntField("首领强度 %", s.bossPercent);
-        advanced = EditorGUILayout.Foldout(advanced, "角色表编号");
-        if (advanced)
-        {
-            s.guards = Pool("守卫", s.guards);
-            s.elites = Pool("精英", s.elites);
-            s.boss = EditorGUILayout.IntField("最终首领", s.boss);
-        }
-
-        if (EditorGUI.EndChangeCheck())
-        {
-            dirty = true;
-            message = "参数已修改，请重新生成整章。锁定关卡保持原样。";
-            severity = MessageType.Info;
-        }
-
-        EditorGUIUtility.labelWidth = old;
-        GUILayout.Space(10);
-        if (GUILayout.Button("生成整章", GUILayout.Height(30)))
-            Run(Generate);
-
-        GUILayout.Space(10);
-        batch = EditorGUILayout.IntSlider("连续章节", batch, 1, 10);
-        if (GUILayout.Button("生成并导出连续章节"))
-            Run(Batch);
-
-        EditorGUILayout.EndScrollView();
-    }
-
-    private static int[] Pool(string label, int[] values)
-    {
-        string raw = EditorGUILayout.DelayedTextField(label, string.Join(",", values));
-        var parts = raw.Split(',');
-        if (parts.All(value => int.TryParse(value, out int id) && id > 0))
-            return parts.Select(int.Parse).ToArray();
-
-        return values;
-    }
-
-    private void Slots()
-    {
-        GUILayout.Label("关卡                  营地       锁定", EditorStyles.boldLabel);
-        listScroll = EditorGUILayout.BeginScrollView(listScroll);
-        for (int i = 0; i < chapter.maps.Count; i++)
-        {
-            var map = chapter.maps[i];
-            using (new EditorGUILayout.HorizontalScope())
-            {
-                string text = $"{map.chapter}-{map.number:00}   {ranks[map.rank]}       {map.camps.Count}";
-                if (GUILayout.Toggle(selected == i, text, "Button", GUILayout.Height(27)) && i != selected)
+                try
                 {
-                    Select(i);
-                    if (StageUtility.GetCurrentStage() is LevelPreviewStage)
-                        Run(() => LevelPreviewStage.Show(map));
+                    if (!exists)
+                        LevelSceneAuthoring.Create(chapter);
+
+                    LevelSceneAuthoring.Open(chapter);
+                    Reload();
                 }
-
-                bool locked = chapter.locked.Contains(map.number);
-                if (GUILayout.Toggle(locked, "", GUILayout.Width(22)) != locked)
+                catch (Exception error)
                 {
-                    if (locked)
-                        chapter.locked.Remove(map.number);
-                    else
-                        chapter.locked.Add(map.number);
+                    message = error.Message;
+                }
+            }
+
+            if (exists && GUILayout.Button("保存场景、烘焙寻路并导出整章"))
+            {
+                try
+                {
+                    var scene = UnityEngine.SceneManagement.SceneManager.GetSceneByPath(LevelGround.ScenePath(chapter));
+                    if (scene.isLoaded && scene.isDirty && !EditorSceneManager.SaveScene(scene))
+                        throw new IOException("无法保存章节场景。");
+
+                    route = Export(chapter);
+                    LevelSceneAuthoring.Register(chapter);
+                    message = "已导出 " + LevelRoute.PathFor(chapter);
+                }
+                catch (Exception error)
+                {
+                    message = error.Message;
                 }
             }
         }
 
-        EditorGUILayout.EndScrollView();
-        using (new EditorGUI.DisabledScope(chapter.maps.Count == 0 || chapter.locked.Contains(selected + 1) || dirty))
+        if (!string.IsNullOrEmpty(message))
+            EditorGUILayout.HelpBox(message, MessageType.Info);
+
+        if (route != null)
         {
-            if (GUILayout.Button("仅重抽当前关卡"))
-                Run(Reroll);
-        }
-    }
-
-    private void Preview()
-    {
-        if (chapter.maps.Count == 0)
-        {
-            EditorGUILayout.HelpBox("设置营地和难度后点击生成整章。", MessageType.Info);
-            return;
-        }
-
-        var map = chapter.maps[selected];
-        var data = map.terrain;
-        GUILayout.Label($"{map.chapterName}   {map.chapter}-{map.number:00}   ·   {layouts[data.layout]}", EditorStyles.boldLabel);
-        GUILayout.Label($"{data.width / 2} × {data.height / 2}   ·   Lv.{map.monsterLevel}   ·   强度 {map.difficultyPercent}%");
-        GUILayout.Label($"怪物 {map.camps.Sum(c => c.monsters.Count)}    场景物件 {data.objects.Count}    种子 {data.seed}");
-        var rect = GUILayoutUtility.GetRect(100, 100, GUILayout.ExpandWidth(true), GUILayout.ExpandHeight(true));
-        EditorGUI.DrawRect(rect, new Color(0.08f, 0.11f, 0.13f));
-        GUI.DrawTexture(rect, image, ScaleMode.ScaleToFit);
-
-        using (new EditorGUILayout.HorizontalScope())
-        {
-            if (GUILayout.Button("Scene 全图", GUILayout.Height(26)))
-                Run(() => LevelPreviewStage.Show(map));
-
-            routes = GUILayout.Toggle(routes, "警戒圈 / 巡逻线");
-        }
-
-        using (new EditorGUILayout.HorizontalScope())
-        {
-            for (int i = 0; i < map.camps.Count; i++)
+            EditorGUILayout.LabelField($"{route.stages[0].chapterName} · 128 × 128 · {route.stages.Sum(x => x.EnemyCount())} 个刷怪点");
+            markers = EditorGUILayout.Toggle("显示点位", markers);
+            if (GUILayout.Button(exists ? "定位整章" : "预览整章"))
             {
-                int index = i;
-                if (GUILayout.Button($"营地 {i + 1}"))
-                    Run(() =>
-                    {
-                        var stage = StageUtility.GetCurrentStage() as LevelPreviewStage;
-                        if (!stage)
-                            stage = LevelPreviewStage.Show(map);
-
-                        stage.Frame(index);
-                    });
+                if (exists && !EditorApplication.isPlayingOrWillChangePlaymode)
+                    LevelSceneAuthoring.Open(chapter);
+                else if (!EditorApplication.isPlayingOrWillChangePlaymode)
+                    LevelPreviewStage.Show(route.Preview());
             }
-        }
-    }
 
-    private void Select(int index)
-    {
-        selected = index;
-        if (image)
-            DestroyImmediate(image);
-        if (chapter.maps.Count == 0)
-            return;
-
-        var data = chapter.maps[index].terrain;
-        image = new Texture2D(data.width, data.height, TextureFormat.RGBA32, false);
-        var cells = Convert.FromBase64String(data.cells);
-        var colors = new Color32[] { new Color32(0, 0, 0, 0), new Color32(80, 144, 92, 255),
-            new Color32(228, 202, 149, 255), new Color32(196, 154, 93, 255) };
-        image.SetPixels32(cells.Select(value => value >= 128 ? new Color32(36, 76, 60, 255) : colors[value]).ToArray());
-        void Dot(MapPoint point, Color color)
-        {
-            for (int i = -3; i <= 3; i++)
+            scroll = EditorGUILayout.BeginScrollView(scroll);
+            foreach (var stage in route.stages)
             {
-                for (int j = -3; j <= 3; j++)
+                if (GUILayout.Button($"{stage.number:00}   {stage.regionName} · {stage.roomName}   × {stage.EnemyCount()}"))
                 {
-                    if (i * i + j * j <= 10)
-                        image.SetPixel(point.x + i, point.z + j, color);
+                    if (exists && !EditorApplication.isPlayingOrWillChangePlaymode)
+                        LevelSceneAuthoring.Open(chapter, stage.number);
+                    else if (!EditorApplication.isPlayingOrWillChangePlaymode)
+                        LevelPreviewStage.Show(route.Preview()).Frame(stage.number - 1);
                 }
             }
+
+            EditorGUILayout.EndScrollView();
         }
-
-        Dot(data.start, Color.cyan);
-        foreach (var camp in data.camps)
-            Dot(camp, new Color(0.92f, 0.24f, 0.15f));
-        image.Apply();
     }
 
-    private void Load()
+    public static LevelRoute Export(int id)
     {
-        ClosePreview();
-        chapter = LevelChapter.Load(target);
-        dirty = false;
-        Select(0);
-        message = $"当前章节 {target}";
-    }
-
-    private void Generate()
-    {
-        chapter.Generate();
-        dirty = false;
-        Select(Math.Min(selected, chapter.maps.Count - 1));
-        if (StageUtility.GetCurrentStage() is LevelPreviewStage)
-            LevelPreviewStage.Show(chapter.maps[selected]);
-
-        message = $"已生成 {chapter.maps.Count} 关，寻路验证通过。点击导出写入项目。";
-    }
-
-    private void Reroll()
-    {
-        var old = chapter.maps[selected];
-        chapter.maps[selected] = LevelGenerator.Generate(chapter.settings, old.number, old.revision + 1);
-        Select(selected);
-        if (StageUtility.GetCurrentStage() is LevelPreviewStage)
-            LevelPreviewStage.Show(chapter.maps[selected]);
-
-        message = $"第 {old.number} 关已重新生成。";
-    }
-
-    private void Export()
-    {
-        if (dirty)
-            throw new InvalidOperationException("参数已变更，请重新生成整章后导出。");
-
-        chapter.Export();
-        message = "已保存到 " + LevelChapter.Folder(chapter.settings.chapter);
-    }
-
-    private void Batch()
-    {
-        int first = chapter.settings.chapter;
-        if (first + batch > 1000)
-            throw new InvalidOperationException("章节编号不能超过 999。");
-
-        if (!EditorUtility.DisplayDialog("批量导出", $"生成第 {first} 至 {first + batch - 1} 章，替换未锁定的关卡。", "生成", "取消"))
-            return;
-
-        var chapters = new List<LevelChapter>();
-        for (int i = 0; i < batch; i++)
+        var plan = LevelRegionPlan.Load(id);
+        var data = LevelSceneAuthoring.Read(plan);
+        if (data.thumbnail != null)
         {
-            var item = i == 0 ? chapter : LevelChapter.Load(first + i);
-            if (i != 0)
-            {
-                item.settings = JsonUtility.FromJson<LevelSettings>(JsonUtility.ToJson(chapter.settings));
-                item.settings.chapter += i;
-                item.settings.chapterName += " · " + (i + 1);
-                item.settings.startLevel += i * item.settings.count;
-            }
+            var importer = AssetImporter.GetAtPath(LevelGround.OverviewPath(id)) as TextureImporter;
+            if (!importer)
+                throw new InvalidDataException("缺少章节设计图 Overview.png");
 
-            item.Generate();
-            item.Validate();
-            chapters.Add(item);
+            importer.GetSourceTextureWidthAndHeight(out data.thumbnail.width, out data.thumbnail.height);
+            var frame = data.thumbnail.frame;
+            if (frame.Length != 4 || frame[2] <= 0 || frame[2] != frame[3]
+                || frame[0] + frame[2] > data.thumbnail.width || frame[1] + frame[3] > data.thumbnail.height
+                || data.thumbnail.labels.Length != data.stages.Count
+                || data.thumbnail.labels.Any(pair => pair.Length != 2 || pair.Any(v => v < 0 || v > 1280)))
+                throw new InvalidDataException("请核对章节缩略图、地图裁切范围和关卡标签。");
         }
 
-        foreach (var item in chapters)
-            item.Export();
+        var tasks = JsonConvert.DeserializeObject<Config.TaskConfig>(
+            File.ReadAllText("Assets/Data/Jsons/Excels/TaskConfig.bytes")).data;
+        var rules = tasks.Values.Where(item => item.Condition == "Expedition")
+            .Select(item => JsonConvert.DeserializeObject<TaskParameters>(item.Parameters))
+            .Where(rule => rule.levelChapter == id);
+        if (rules.Any(rule => rule.levelNumber > data.stages.Count))
+            throw new InvalidDataException("已有远征任务引用了更高关卡，请先调整任务表。");
 
-        dirty = false;
-        Select(0);
-        ClosePreview();
-        message = $"已导出 {batch} 章，共 {batch * chapter.settings.count} 关。";
-    }
-
-    private void Run(Action action)
-    {
-        try
+        foreach (string key in data.terrain.objects.Select(LevelEnvironment.Key).Distinct())
         {
-            severity = MessageType.Info;
-            action();
+            if (!AssetDatabase.LoadAssetAtPath<Mesh>(LevelEnvironment.Path(key)) ||
+                !AssetDatabase.LoadAssetAtPath<Material>(LevelEnvironment.MaterialPath(key)))
+                throw new InvalidDataException("缺少模型或材质 " + key);
         }
-        catch (Exception exception)
+
+        var characters = JsonConvert.DeserializeObject<Config.CharacterConfig>(
+            File.ReadAllText("Assets/Data/Jsons/Excels/CharacterConfig.bytes")).data;
+        foreach (int monster in data.Preview().camps.SelectMany(x => x.monsters).Select(x => x.characterId).Distinct())
         {
-            severity = MessageType.Error;
-            message = exception.Message;
+            if (!AssetDatabase.LoadAssetAtPath<GameObject>(characters[monster].Skeleton))
+                throw new InvalidDataException("缺少角色预制 " + monster);
         }
+
+        string path = LevelRoute.PathFor(id);
+        Directory.CreateDirectory(Path.GetDirectoryName(path));
+        new LevelLandscape().Export(plan, data.Preview());
+        File.WriteAllText(path, JsonConvert.SerializeObject(data));
+        AssetDatabase.ImportAsset(path);
+
+        return data;
     }
 }

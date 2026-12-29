@@ -769,6 +769,9 @@ public sealed class BagResponse
 /// </summary>
 public sealed class ChapterData
 {
+    /// <summary>Seed of the exported route that owns the checkpoint.</summary>
+    public int routeSeed { get; set; }
+
     /// <summary>
     /// Chapter configuration identity.
     /// </summary>
@@ -809,7 +812,8 @@ public enum VillageMailType
     Notice,
     Business,
     Task,
-    Approval
+    Approval,
+    Salary
 }
 
 /// <summary>Mailbox lifecycle controlled by the server.</summary>
@@ -833,7 +837,9 @@ public enum MailAction
     TakeOrder,
     PayOrder,
     LeaveVillage,
-    ShopPayment
+    ShopPayment,
+    RequestSalary,
+    PaySalary
 }
 
 /// <summary>Committed checkpoints for a single visiting buyer.</summary>
@@ -904,6 +910,11 @@ public sealed class ReqVillageMail
 /// <summary>Committed request and settlement record.</summary>
 public sealed class VillageMailData
 {
+    /// <summary>Recruit name for a personal wage request.</summary>
+    public string sender { get; set; }
+
+    /// <summary>Negative mail identities belong to individual recruits.</summary>
+    public static VillageLetter SalaryLetter(int heroId) => (VillageLetter)(-heroId);
     /// <summary>Letter category assigned by the sender.</summary>
     public VillageMailType type
     { get; set; }
@@ -944,6 +955,9 @@ public sealed class VillageMailData
 /// <summary>Mailbox and resource snapshot from a single transaction.</summary>
 public sealed class VillageMailResponse
 {
+    /// <summary>Personal balances by recruit, independent of village currency.</summary>
+    public Dictionary<int, long> wallets { get; set; } = new Dictionary<int, long>();
+
     /// <summary>Game minute when each shop can serve its next customer.</summary>
     public List<TaskResource> openings { get; set; } = new List<TaskResource>();
 
@@ -956,7 +970,7 @@ public sealed class VillageMailResponse
     /// <summary>Shop floor visible at the time of this transaction.</summary>
     public VillageOrder order { get; set; }
 
-    /// <summary>First successful customer payment.</summary>
+    /// <summary>Task snapshot after a customer posts a request or makes a payment.</summary>
     public TaskResponse payment { get; set; }
 
     /// <summary>Correspondence in delivery order.</summary>
@@ -1113,6 +1127,21 @@ public sealed class ReqTaskReceive
 /// <summary>Committed task progress and resource balances without replacing hero entities.</summary>
 public sealed class TaskResponse
 {
+    /// <summary>Committed monster drops grouped by inventory ID for this room.</summary>
+    public Dictionary<int, int> levelLoot { get; set; }
+
+    /// <summary>Equipment deposited by this room clear, in roll order.</summary>
+    public List<int> levelDrops { get; set; }
+
+    /// <summary>Gold credited for equipment that did not fit.</summary>
+    public int levelOverflow { get; set; }
+
+    /// <summary>Committed chapter checkpoint for a room clear.</summary>
+    public ChapterData chapter { get; set; }
+
+    /// <summary>Complete recipes paid for by this interaction.</summary>
+    public long deliveredPortions { get; set; }
+
     /// <summary>Committed counter product or ingredient.</summary>
     public int productId { get; set; }
 
@@ -1219,6 +1248,15 @@ public sealed class ReqSaveWorld
 /// <summary>Acknowledgment identifying the committed world.</summary>
 public sealed class SaveWorldResponse
 {
+    /// <summary>The kitchen can send mail before the director offers the task.</summary>
+    public bool kitchenRequest { get; set; }
+
+    /// <summary>Synchronize the buyer even when the active task stays unchanged.</summary>
+    public bool customerStarted { get; set; }
+
+    /// <summary>Settlement for one confirmed spirit healer transaction.</summary>
+    public RevivalResult revival { get; set; }
+
     /// <summary>Durability of worn items affected by revival, indexed by item GUID.</summary>
     public Dictionary<string, int> durability { get; set; } = new Dictionary<string, int>();
 
@@ -1271,6 +1309,9 @@ public sealed class HeroNutrition
 
     /// <summary>Hysteresis between hunger onset and recovery.</summary>
     public bool starving;
+
+    /// <summary>Fruit put aside for reviving fallen companions instead of eating it.</summary>
+    public long fruitSaved;
 
     /// <summary>Sequence of paid portions opened by this hero.</summary>
     public long portions;
@@ -1357,6 +1398,12 @@ public sealed class HeroRecovery
 /// <summary>Atomic snapshot of world time, event progress and surviving monsters.</summary>
 public sealed class HomeWorldCheckpoint
 {
+    /// <summary>Unresolved casualties and recent completed revivals.</summary>
+    public List<HeroDeath> deaths { get; set; } = new List<HeroDeath>();
+
+    /// <summary>Explicit choice made in the spirit healer window.</summary>
+    public HeroDeath revive { get; set; }
+
     /// <summary>Passive measurements, never consumed by the task scheduler.</summary>
     public PlayerStatistics statistics { get; set; }
 
@@ -1548,7 +1595,16 @@ public enum TaskOperation
     BuyProduct = 12,
 
     /// <summary>Gather a remaining plant without claiming the quest again.</summary>
-    GatherHerb = 13
+    GatherHerb = 13,
+
+    /// <summary>Record a cleared room without changing story progression.</summary>
+    LevelClear = 14,
+
+    /// <summary>Pick one herb without advancing the expedition checkpoint.</summary>
+    LevelGather = 15,
+
+    /// <summary>Hire a station companion outside the story queue.</summary>
+    HireHero = 16
 }
 
 /// <summary>Pending production order.</summary>
@@ -1570,6 +1626,18 @@ public sealed class ProductionData
 /// <summary>Authenticated facility task interaction.</summary>
 public sealed class ReqTaskInteract
 {
+    /// <summary>Mission material collected during this sortie, or zero.</summary>
+    public int collectedMaterialId { get; set; }
+
+    /// <summary>Identity shared by all rooms of one expedition.</summary>
+
+    public string expeditionId { get; set; }
+
+    /// <summary>Room and route identity for the expedition checkpoint.</summary>
+    public int levelNumber { get; set; }
+
+    public int routeSeed { get; set; }
+
     /// <summary>One-based crop bed selected in Home.</summary>
     public int plotId { get; set; }
 
@@ -1791,4 +1859,32 @@ public sealed class ResourceStatistics
     public long spent;
 
     public ResourceStatistics Copy() => (ResourceStatistics)MemberwiseClone();
+}
+
+/// <summary>Immutable facts captured on the lethal simulation step.</summary>
+public sealed class HeroDeath
+{
+    public int heroId;
+    public long stamp;
+    public string cause;
+    public int killer;
+    public int skill;
+    public int damage;
+    public long minute;
+    public int day;
+    public int month;
+    public long year;
+    public float x;
+    public float z;
+    public bool revived;
+
+    public HeroDeath Copy() => (HeroDeath)MemberwiseClone();
+}
+
+/// <summary>Committed revival and exact bag deductions.</summary>
+public sealed class RevivalResult
+{
+    public HeroDeath death;
+    public string error;
+    public List<TaskResource> spent = new List<TaskResource>();
 }

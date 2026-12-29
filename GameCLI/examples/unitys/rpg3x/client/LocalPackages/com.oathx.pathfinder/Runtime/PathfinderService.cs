@@ -59,6 +59,9 @@ namespace Oathx.Pathfinder
         public F64Vector3D position
         { get; }
 
+        /// <summary>Last step included a resting separation.</summary>
+        public bool separated { get; }
+
         /// <summary>Last reached cell column.</summary>
         public int cellX
         { get; }
@@ -79,6 +82,7 @@ namespace Oathx.Pathfinder
         /// <param name="agent">Internal follower being sampled.</param>
         internal PathfinderAgentState(GridAIAgent agent)
         {
+            separated = agent.separated;
             position = agent.position;
             cellX = agent.cellX;
             cellZ = agent.cellZ;
@@ -616,6 +620,15 @@ namespace Oathx.Pathfinder
         public void SetAgentSpeed(int id, f64 speed)
         {
             agents[id].SetSpeed(speed);
+        }
+
+        /// <summary>Enable yielding for a mobile unit. Zero keeps hard reservations.</summary>
+        public void SetCrowdWeight(int id, int weight)
+        {
+            if (weight < 0)
+                throw new ArgumentOutOfRangeException(nameof(weight));
+
+            crowd?.SetCrowdWeight(id, weight);
         }
 
         /// <summary>Allow faster agents to pass slower members of the same group.</summary>

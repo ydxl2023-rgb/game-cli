@@ -14,6 +14,39 @@ public enum TalentAction
 /// <summary>Shared allocation rules for the UI and local server.</summary>
 public static class TalentRules
 {
+    private static IReadOnlyDictionary<int, Config.Task> source;
+    private static Dictionary<int, TaskParameters> contracts;
+
+    /// <summary>One character template per specialization, including story companions.</summary>
+    public static IReadOnlyDictionary<int, TaskParameters> Contracts
+    {
+        get
+        {
+            if (source != Excel.taskConfig)
+            {
+                contracts = Excel.taskConfig.Values.Where(task => task.Condition == "ReceiveFreeHero")
+                    .Select(task => TaskParameters.Definition(task.ID))
+                    .Where(rule => !string.IsNullOrEmpty(rule.specialization))
+                    .ToDictionary(rule => rule.heroConfigId);
+                source = Excel.taskConfig;
+            }
+
+            return contracts;
+        }
+    }
+
+    /// <summary>Rescue companions belong to the roster but never to a service counter.</summary>
+    public static IEnumerable<TaskParameters> StationOffers(int facilityId)
+    {
+        return Contracts.Values.Where(rule => !rule.joinAtRescue && rule.facilityId == facilityId);
+    }
+
+    /// <summary>Share an existing rig without sharing talents or roster identity.</summary>
+    public static int Appearance(int character)
+    {
+        return Contracts.TryGetValue(character, out var rule) ? rule.appearanceId : character;
+    }
+
     /// <summary>Price of one rank.</summary>
     public static int cost
     {
@@ -146,11 +179,14 @@ public static class TalentRules
 
     public static bool CompanionTree(int character)
     {
-        return character == Excel.CHAR_ROBBERS || character == Excel.CHAR_PASTOR;
+        return Contracts.ContainsKey(character);
     }
 
     private static int[] Plan(int character)
     {
+        if (Contracts.TryGetValue(character, out var rule) && rule.plan != null)
+            return rule.plan;
+
         int key = character switch
         {
             Excel.CHAR_ROBBERS => Excel.CONST_ROGUE_PLAN,
@@ -161,10 +197,11 @@ public static class TalentRules
         return Newtonsoft.Json.JsonConvert.DeserializeObject<int[]>(Excel.propConstById(key).Value);
     }
 
-    /// <summary>The healer spends the first available point on the recommended opening spell.</summary>
+    /// <summary>Specialists with an opening plan begin with its first rank.</summary>
     public static void LearnStarter(HeroData hero)
     {
-        if (hero.configurationId == Config.Excel.CHAR_PASTOR && Remaining(hero) >= cost)
+        if ((hero.configurationId == Excel.CHAR_PASTOR || Contracts.TryGetValue(hero.configurationId, out var rule)
+            && rule.plan != null) && Remaining(hero) >= cost)
         {
             hero.talents[Next(hero)]++;
             foreach (int grant in Grants(hero))

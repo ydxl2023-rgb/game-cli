@@ -6,6 +6,10 @@ Unity 工程目录为 `client/`，版本 **2022.3.62f2**，入口场景 `Assets/
 
 UIStudio 工程：[rpg3x](http://localhost:18091/studio/projects/p-5ad999ec-60a7-4ffe-865d-68eee8a5c6c9)。工程已验证绑定到本目录，身份文件为 `client/ProjectSettings/GameCLIProject.json`。设计版本 9，Launch 保留 SvStart v7；Login 已按最新要求调整为1080×1920竖屏界面，保留 Launch 完成后显示 Login 的连接。
 
+## 经济系统
+
+[经济循环设计](ECONOMY.md) · [产出数值](ECONOMY_BALANCE.md) · [开发计划与验收清单](ECONOMY_PLAN.md)
+
 ## 当前功能
 
 - 保留 development 标准的 XApp → GamePlugin 启动机制、UISystem、独立本地框架包和 CLI 桥接。

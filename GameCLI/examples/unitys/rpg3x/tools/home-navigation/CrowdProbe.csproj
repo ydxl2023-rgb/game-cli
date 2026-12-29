@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="CrowdProbe.cs" />
+    <Compile Include="../../client/LocalPackages/com.oathx.pathfinder/Runtime/*.cs" />
+    <Reference Include="oathx.maths">
+      <HintPath>../../client/Library/ScriptAssemblies/oathx.maths.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

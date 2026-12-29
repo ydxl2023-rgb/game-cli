@@ -100,7 +100,8 @@ public abstract partial class PartyVirtualWorld
             ClearTalents(owner.actorId, true);
         }
 
-        if (state.ranks.Count > 0)
+        if (state.ranks.Count > 0 || owner.TryGetSkill(quickHeal, out _)
+            || owner.TryGetSkill(healingChain, out _))
             training[owner.actorId] = state;
     }
 
@@ -204,6 +205,9 @@ public abstract partial class PartyVirtualWorld
             };
             target.AddBuff(value);
             talentBuffs.Add(value);
+
+            if (HasTalentAura(id))
+                EmitCommand(new RenderCommand(value));
         }
         else
         {
@@ -249,9 +253,25 @@ public abstract partial class PartyVirtualWorld
         });
     }
 
+    /// <summary>Effects that must also end early on shield break or removal.</summary>
+    private static bool HasTalentAura(int id)
+    {
+        return id == 25012 || id == 26012 || id == 27004;
+    }
+
     private void EndTalent(TalentBuff value)
     {
         talentBuffs.Remove(value);
+
+        if (HasTalentAura(value.buffId))
+        {
+            EmitCommand(RenderCommand.CreateBattleVisual(new BattleVisualCommand
+            {
+                kind = BattleVisualKind.Stop,
+                visualId = value.instanceId
+            }));
+        }
+
         if (TryFindActor(value.ownerActorId, out var unit))
         {
             unit.RemoveBuffEffects(value.instanceId);
@@ -266,7 +286,7 @@ public abstract partial class PartyVirtualWorld
 
     private static bool IsBarrier(int id)
     {
-        return id == 27004 || id == 24011 || id == 20211 || id == 21009 || id == 21205 || id == 21214 || id == 22007 || id == 22014 || id == 22110;
+        return id == 29101 || id == 27004 || id == 24011 || id == 20211 || id == 21009 || id == 21205 || id == 21214 || id == 22007 || id == 22014 || id == 22110;
     }
 
     private void Barrier(IActor caster, IActor unit, int id, int seconds, f64 amount)
@@ -309,7 +329,7 @@ public abstract partial class PartyVirtualWorld
         {
             unit.AddProperty((int)UnitProperty.Murderer, f64.Zero);
             unit.SetPropertyBaseValue((int)UnitProperty.Murderer, f64.FromInt(caster.actorId));
-            PublishDeath(unit);
+            PublishDeath(unit, source: caster.actorId, damage: f64.CeilToInt(hp - next), starvation: starvation);
         }
         else if (next < hp && monsters.ContainsKey(unit.actorId) && caster is MasterActor)
             monsterControls[unit.actorId].AddHatred(caster, hp - next);
@@ -662,6 +682,12 @@ public abstract partial class PartyVirtualWorld
             RestoreMana(owner, rate * time);
     }
 
+    /// <summary>Publish a visual only after the simulation accepts the talent.</summary>
+    private void ShowTalent(int talent, IActor source, IActor target)
+    {
+        EmitCommand(new RenderCommand(talent, source.actorId, target.actorId));
+    }
+
     /// <summary>Evaluate defensive reactions on the simulation clock, including while repositioning.</summary>
     private void UpdateGuard(Training state)
     {
@@ -676,6 +702,7 @@ public abstract partial class PartyVirtualWorld
         {
             int hp = f64.FloorToInt(Percent(actor, 30, UnitProperty.MaxHp));
             Modify(actor, actor, 25010, 10, UnitProperty.MaxHp, hp);
+            ShowTalent(25010, actor, actor);
             Pulse(actor, actor, f64.FromInt(hp));
         }
 
@@ -684,14 +711,19 @@ public abstract partial class PartyVirtualWorld
         {
             Pulse(actor, actor, -Percent(actor, 3, UnitProperty.MaxHp));
             ChangePower(actor, BattlePower.Rage, f64.FromInt(8 + state[25013] * 2));
+            ShowTalent(25013, actor, actor);
         }
 
         if (SpendGuard(state, 25002, 10, 5))
+        {
             Give(actor, actor, 25002, 5);
+            ShowTalent(25002, actor, actor);
+        }
 
         if (state[25014] > 0 && Nearby(actor.enemies, position, f64.FromInt(6)).Where(unit =>
                 monsters.ContainsKey(unit.actorId)).Skip(1).Any() && Ready(state, 25014, 12))
         {
+            ShowTalent(25014, actor, actor);
             foreach (var enemy in Nearby(actor.enemies, position, f64.FromInt(6)))
             {
                 if (!monsters.ContainsKey(enemy.actorId))
@@ -727,6 +759,7 @@ public abstract partial class PartyVirtualWorld
                 duration = f64.FromInt(3)
             };
             BattleEffect.Execute(effects, target, actor, effects.AllocateSourceId(), 25018, new[] { stun });
+            ShowTalent(25018, actor, target);
             target.InterruptSkill();
             monsterControls[target.actorId].Stop();
         }
@@ -734,10 +767,12 @@ public abstract partial class PartyVirtualWorld
         if (Aura(actor, 25009) is TalentBuff revenge && SpendGuard(state, 25009, 5, 1))
         {
             EndTalent(revenge);
+            ShowTalent(25009, actor, target);
             GuardHit(target, Percent(actor, 100), guardPolicy.revengeThreat + 10 * state[25009]);
         }
         else if (SpendGuard(state, 25020, 20, 6))
         {
+            ShowTalent(25020, actor, target);
             GuardHit(target, Percent(actor, 180) + Stat(actor, UnitProperty.BlockRate), guardPolicy.slamThreat);
         }
         else if (actor.GetPropertyValue((int)BattlePower.Rage) >= f64.FromInt(45) && state[25019] > 0)
@@ -745,11 +780,15 @@ public abstract partial class PartyVirtualWorld
             var other = GuardTargets(guardPolicy.sweepRadius).FirstOrDefault(unit =>
                 unit != target && monsters.ContainsKey(unit.actorId) && !effects.HasStatus(unit, stunStatus));
             if (other != null && SpendGuard(state, 25019, 20, 1))
+            {
+                ShowTalent(25019, actor, other);
                 GuardHit(other, Percent(actor, 100), 80 + 20 * state[25019]);
+            }
         }
         else if (state[25016] > 0 && Nearby(actor.enemies, position, f64.FromInt(4)).Skip(1).Any()
             && SpendGuard(state, 25016, 22 - 2 * state[25016], 8))
         {
+            ShowTalent(25016, actor, actor);
             foreach (var enemy in GuardTargets(4).Take(4).ToArray())
             {
                 Modify(actor, enemy, 25016, 8, UnitProperty.AttackSpeed, -10, true);
@@ -759,6 +798,7 @@ public abstract partial class PartyVirtualWorld
         else if (SpendGuard(state, 25005, 16 - state[25005], 5))
         {
             Modify(actor, target, 25005, 15, UnitProperty.Defense, -10, true);
+            ShowTalent(25005, actor, target);
             monsterControls[target.actorId].AddHatred(actor, Percent(actor, 180));
         }
     }
@@ -1148,7 +1188,11 @@ public abstract partial class PartyVirtualWorld
                 Give(target, target, 23204, 4);
 
             if (hit.hpChange < f64.Zero)
+            {
                 Wounded(source, target, victim, hit, skill);
+                if (Ready(victim, 29101, 8))
+                    Barrier(target, target, 29101, 5, Percent(target, 2 * victim[29101], UnitProperty.MaxHp));
+            }
         }
 
         if ((hit.flags & (BattleDamageFlags.Dodge | BattleDamageFlags.NoHit)) != 0)
@@ -1183,6 +1227,22 @@ public abstract partial class PartyVirtualWorld
 
         if (!training.TryGetValue(source.actorId, out var state))
             return;
+
+        if (hit.hpChange < f64.Zero && source.campId != target.campId)
+        {
+            if (Ready(state, 28001, 3))
+                Splash(source, target, Percent(source, 8 * state[28001]), 4, 2);
+
+            if (state[28101] > 0 && state.Count(28101, 3) == 3)
+            {
+                var damage = Percent(source, 10 * state[28101]);
+                Pulse(source, target, -damage);
+                Pulse(source, target, -damage);
+            }
+
+            if (state[29201] > 0 && !hit.dead && Below(target, 35) && Ready(state, 29201, 3))
+                Pulse(source, target, -Percent(source, 16 * state[29201]));
+        }
 
         if (execution < 0 && state.executions.TryGetValue(-skill, out var cast))
             execution = cast;
@@ -1618,7 +1678,10 @@ public abstract partial class PartyVirtualWorld
         {
             t.focused = FocusReady(owner, id);
             if (t.focused && owner.TryGetSkill(innerFocus, out var focus) && focus is ActorSkill reaction)
+            {
                 reaction.remainingCooldown = reaction.cooldown;
+                ShowTalent(27015, owner, owner);
+            }
 
             if (id == quickHeal && Aura(owner, 27016) is TalentBuff haste)
                 EndTalent(haste);
@@ -1778,7 +1841,10 @@ public abstract partial class PartyVirtualWorld
         int id = t.beast.actorId;
         t.beast = null;
         beastOwners.Remove(id);
-        DestroyActor(id);
+
+        // Shutdown already owns the full actor list, including summoned beasts.
+        if (state != VirtualWorldState.Stopped)
+            DestroyActor(id);
     }
 
     private void PackStrike(IActor owner, Training t, IActor target)

@@ -3,28 +3,38 @@ using System.Collections.Generic;
 using System.Linq;
 using Oathx.Battle;
 using Oathx.Battle.Render;
-using Oathx.Bundle.Assets;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using Object = UnityEngine.Object;
 
-/// <summary>Generated stage with a borrowed camera and separate party views.</summary>
+/// <summary>Additive chapter with a borrowed camera and separate party views.</summary>
 public sealed class LevelDisplayWorld : DisplayWorld
 {
     private readonly HomeDisplayWorld home;
     private readonly HomeCamera controller;
     private readonly Camera camera;
-    private readonly List<Renderer> hidden = new List<Renderer>();
-    private readonly List<Behaviour> disabled = new List<Behaviour>();
-    private readonly Dictionary<int, int> scales = new Dictionary<int, int>();
+    /// <summary>Only restore village objects that were active at departure.</summary>
+    private readonly List<GameObject> suspended = new List<GameObject>();
+
+    /// <summary>Scene owning the shared camera and village controls.</summary>
+    private Scene village;
     private Scene scene;
     private GameObject root;
-    private Mesh ground;
-    private Material material;
-    private Texture2D palette;
+    internal Transform fieldRoot => root.transform;
     private Vector3 previousPosition;
     private Quaternion previousRotation;
     private Transform chief;
+
+    /// <summary>Chief rig used by field gathering.</summary>
+    internal Transform chiefView
+    {
+        get
+        {
+            return chief;
+        }
+    }
+
+    /// <summary>Cached once per additive chapter, including later encounters.</summary>
+    internal LevelPlant[] plants { get; private set; }
     private bool entered;
     private CameraClearFlags flags;
     private Color background;
@@ -41,24 +51,43 @@ public sealed class LevelDisplayWorld : DisplayWorld
     {
         var data = (LevelWorldConfigure)configure;
         var map = data.level;
-        var keys = map.terrain.objects.Select(LevelEnvironment.Key).Distinct().ToArray();
-        var paths = keys.Select(LevelEnvironment.Path).Append(LevelEnvironment.shared).ToArray();
-        XRes.LoadMultiAsync<Object>(paths, assets =>
+        string path = LevelGround.ScenePath(map.chapter);
+        if (!Application.CanStreamedLevelBeLoaded(path) || SceneManager.GetSceneByPath(path).isLoaded)
         {
+            Fail(new InvalidOperationException($"Chapter is missing from Build Settings or already loaded: {path}"));
+
+            return;
+        }
+
+        var loading = SceneManager.LoadSceneAsync(path, LoadSceneMode.Additive);
+        loading.completed += operation =>
+        {
+            var loaded = SceneManager.GetSceneByPath(path);
             if (state != DisplayWorldState.Loading)
+            {
+                if (loaded.isLoaded)
+                    SceneManager.UnloadSceneAsync(loaded);
+
                 return;
+            }
 
             try
             {
-                scene = SceneManager.CreateScene($"Level{map.chapter:000}{map.number:00}");
-                root = new GameObject("LevelMap");
-                SceneManager.MoveGameObjectToScene(root, scene);
+                scene = loaded;
+                root = scene.GetRootGameObjects().Single(item => item.name == scene.name);
+                plants = root.GetComponentsInChildren<LevelPlant>();
+                var spark = home.pickupSpark;
+                foreach (var plant in plants)
+                {
+                    if (plant.isActiveAndEnabled)
+                        plant.ShowSpark(spark);
+                }
+
                 var shape = home.CloneShape(data.actorId, root.transform);
                 AddShape(data.actorId, shape);
                 chief = shape.transform;
-                chief.position = LevelGround.Position(map.terrain.start);
+                chief.position = LevelGround.Position(map.SpawnPoint());
                 InstallBattlePresentation(shape.battlePresentation, shape.battleResources);
-                Build(map, keys, assets);
                 Enter();
                 SetState(DisplayWorldState.Ready);
             }
@@ -66,37 +95,7 @@ public sealed class LevelDisplayWorld : DisplayWorld
             {
                 Fail(error);
             }
-        });
-    }
-
-    private void Build(LevelMap map, string[] keys, Object[] assets)
-    {
-        ground = LevelGround.Build(map, out palette);
-        LevelGround.PreviewShadows(map, palette, false);
-        material = new Material(Shader.Find("Universal Render Pipeline/Simple Lit"));
-        material.SetTexture("_BaseMap", palette);
-        material.SetFloat("_Smoothness", 0);
-        material.SetColor("_BaseColor", new Color(0.81f, 0.81f, 0.81f));
-        root.AddComponent<MeshFilter>().sharedMesh = ground;
-        root.AddComponent<MeshRenderer>().sharedMaterial = material;
-        var shared = (Material)assets[keys.Length];
-        var meshes = keys.Select((key, i) => (key, mesh: (Mesh)assets[i])).ToDictionary(x => x.key, x => x.mesh);
-        foreach (var item in map.terrain.objects)
-        {
-            string key = LevelEnvironment.Key(item);
-            var mesh = meshes[key];
-            var node = new GameObject(key);
-            node.transform.SetParent(root.transform, false);
-            node.AddComponent<MeshFilter>().sharedMesh = mesh;
-            node.AddComponent<MeshRenderer>().sharedMaterial = shared;
-            LevelEnvironment.Place(node, mesh, item);
-        }
-
-        var sun = new GameObject("LevelSun").AddComponent<Light>();
-        sun.transform.SetParent(root.transform, false);
-        sun.type = LightType.Directional;
-        sun.transform.rotation = Quaternion.Euler(52, -30, 0);
-        sun.intensity = 1.15f;
+        };
     }
 
     private void Enter()
@@ -109,35 +108,38 @@ public sealed class LevelDisplayWorld : DisplayWorld
         previousRotation = camera.transform.rotation;
         entered = true;
         home.combatHud.SetVisible(false);
+        home.AttachExpeditionHud(combatHud);
         controller.enabled = false;
-        foreach (var item in controller.gameObject.scene.GetRootGameObjects())
+        village = controller.gameObject.scene;
+        SceneManager.SetActiveScene(scene);
+        Suspend(home.actorRoot);
+        foreach (var item in village.GetRootGameObjects())
         {
-            foreach (var terrain in item.GetComponentsInChildren<Terrain>())
-                Disable(terrain);
-
-            foreach (var light in item.GetComponentsInChildren<Light>())
-                Disable(light);
-
-            foreach (var view in item.GetComponentsInChildren<Renderer>())
+            if (item == camera.transform.root.gameObject)
             {
-                if (view.forceRenderingOff)
-                    continue;
-
-                view.forceRenderingOff = true;
-                hidden.Add(view);
+                foreach (var view in item.GetComponentsInChildren<Renderer>())
+                {
+                    if (view.transform != camera.transform)
+                        Suspend(view.gameObject);
+                }
             }
+            else if (!item.GetComponent<HomeSceneBindings>() && (item.GetComponent<Terrain>()
+                || item.GetComponent<Light>() || item.GetComponentInChildren<Renderer>()))
+                Suspend(item);
         }
 
         camera.transform.rotation = Quaternion.Euler(48, 0, 0);
         Follow();
     }
 
-    private void Disable(Behaviour view)
+    /// <summary>Stop animation, particles and rendering together while away.</summary>
+    /// <param name="item">Village presentation subtree.</param>
+    private void Suspend(GameObject item)
     {
-        if (view.enabled)
+        if (item.activeSelf)
         {
-            disabled.Add(view);
-            view.enabled = false;
+            suspended.Add(item);
+            item.SetActive(false);
         }
     }
 
@@ -162,25 +164,19 @@ public sealed class LevelDisplayWorld : DisplayWorld
         Follow();
     }
 
-    public void SetScales(Dictionary<int, int> sizes)
+    internal void Activate(Dictionary<int, LevelMonster> roster)
     {
-        foreach (var pair in sizes)
-            scales.Add(pair.Key, pair.Value);
-    }
-
-    public override void Apply(FightFrame frame)
-    {
-        base.Apply(frame);
-        if (scales.Count == 0)
-            return;
-
-        foreach (var pair in scales.ToArray())
+        foreach (var pair in roster)
         {
-            if (TryGetView(pair.Key, out var view))
-            {
-                view.localScale *= pair.Value * 0.01f;
-                scales.Remove(pair.Key);
-            }
+            var unit = pair.Value;
+            var shape = CreateShape(unit.characterId);
+            shape.transform.localScale *= unit.scalePercent * 0.01f;
+            var position = LevelGround.Position(unit.point);
+            var heading = LevelGround.Position(unit.watchPoint) - position;
+            shape.SetPosition(position);
+            if (heading != Vector3.zero)
+                shape.SetEulerAngles(Quaternion.LookRotation(heading).eulerAngles);
+            BindShape(pair.Key, shape);
         }
     }
 
@@ -191,20 +187,18 @@ public sealed class LevelDisplayWorld : DisplayWorld
 
     protected override void OnShutdown()
     {
-        foreach (var view in hidden)
-        {
-            if (view)
-                view.forceRenderingOff = false;
-        }
-
-        foreach (var view in disabled)
-        {
-            if (view)
-                view.enabled = true;
-        }
-
         if (entered)
         {
+            if (village.isLoaded)
+                SceneManager.SetActiveScene(village);
+
+            foreach (var item in suspended)
+            {
+                if (item)
+                    item.SetActive(true);
+            }
+
+            suspended.Clear();
             home.combatHud.SetVisible(true);
             camera.transform.SetPositionAndRotation(previousPosition, previousRotation);
             camera.clearFlags = flags;
@@ -218,9 +212,6 @@ public sealed class LevelDisplayWorld : DisplayWorld
         if (scene.IsValid())
             SceneManager.UnloadSceneAsync(scene);
 
-        Object.Destroy(ground);
-        Object.Destroy(material);
-        Object.Destroy(palette);
         base.OnShutdown();
     }
 }

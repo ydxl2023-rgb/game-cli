@@ -20,22 +20,17 @@ public abstract partial class PartyVirtualWorld
         recruitedActors.TryGetValue(recruitId, out invitedDiner);
     }
 
-    /// <summary>Latest active meal slot. Level worlds have no village schedule.</summary>
-    private long mealTime;
+    /// <summary>Only the simulation writes arrivals. The main thread posts them through the mail RPC.</summary>
+    internal readonly System.Collections.Concurrent.ConcurrentQueue<int> salaryPosts = new();
 
-    private void RefreshMealTime(WorldTime time)
+    private Dictionary<int, long> wallets = new();
+    private HashSet<int> waitingForPay = new();
+
+    /// <summary>Apply a detached server snapshot at a frame boundary.</summary>
+    internal void SetWallets(Dictionary<int, long> balances, HashSet<int> pending)
     {
-        mealTime = -1;
-        var setting = (PartyVirtualWorldConfigure)configure;
-        if (setting.mealMinutes == null)
-            return;
-
-        foreach (int minute in setting.mealMinutes)
-        {
-            long elapsed = (time.totalMinutes - minute + 1440) % 1440;
-            if (elapsed < setting.mealWindow)
-                mealTime = System.Math.Max(mealTime, time.totalMinutes - elapsed);
-        }
+        wallets = balances;
+        waitingForPay = pending;
     }
 
     /// <summary>Leave the shared formation on the next patrol step without interrupting combat.</summary>
@@ -382,19 +377,22 @@ public abstract partial class PartyVirtualWorld
             get
             {
                 return isDefender && !world.deadActors.Contains(world.actorId)
-                    && world.InCombat(world.actor);
+                    && (!onDuty || world.InCombat(world.actor));
             }
         }
 
-        /// <summary>Use the original outer leash and the profession's inner follow radius.</summary>
-        private bool BeyondLeash()
+        /// <summary>Allow movement in any direction inside the chief's configured detection radius.</summary>
+        /// <param name="unit">Companion or prospective pursuit target.</param>
+        /// <returns>Whether following this unit would leave the party area.</returns>
+        public bool BeyondLeash(IActor unit)
         {
             if (!withLeader)
                 return false;
 
-            var radius = ((PartyVirtualWorldConfigure)world.configure).detectionRadius * f64.FromInt(2);
+            var radius = ((PartyVirtualWorldConfigure)world.configure).detectionRadius;
+            var delta = world.GetActorPosition(unit.actorId) - world.position;
 
-            return Distance(world.actor) > radius * radius;
+            return delta.X * delta.X + delta.Z * delta.Z > radius * radius;
         }
 
         /// <summary>Refresh a moving destination without restarting an unchanged route every tick.</summary>
@@ -416,23 +414,68 @@ public abstract partial class PartyVirtualWorld
                 entryTarget = destination;
         }
 
-        /// <summary>Reserve separate approach directions around the leader without using random offsets.</summary>
-        private void FollowLeader(F64Vector3D position)
+        /// <summary>Keep a free lane ahead of the moving chief without pulling idle guards.</summary>
+        private bool ScoutAhead(f64 step)
         {
-            if (entryRetry > f64.Zero)
-                return;
+            if (!isDefender || onDuty || candidate.power != BattlePower.Energy || candidate.followRadius <= f64.Zero)
+                return false;
 
-            var center = world.position;
-            var offset = f64.Min(world.map.cellSize, candidate.followRadius / f64.FromInt(2));
-            var point = center + new F64Vector3D((owner.actorId & 1) == 0 ? offset : -offset,
-                f64.Zero, (owner.actorId & 2) == 0 ? offset : -offset);
-            ApproachPoint(position, world.navigation.IsBlocked(point) ? center : point);
+            if (!withLeader || world.locomotionGrace <= f64.Zero || world.facing == F64Vector3D.Zero
+                || owner.enemies.Any(enemy => Stat(enemy, UnitProperty.Hp) > f64.Zero))
+            {
+                if (scouting)
+                {
+                    Stop();
+                    scouting = false;
+                    entryRetry = f64.Zero;
+                    goal = null;
+                }
+
+                return false;
+            }
+
+            if (regrouping || BeyondLeash(owner))
+            {
+                scouting = false;
+
+                return false;
+            }
+
+            entryRetry -= step;
+            if (entryRetry > f64.Zero)
+                return scouting;
+
+            var forward = F64Vector3D.Normalize(world.facing);
+            var side = new F64Vector3D(forward.Z, f64.Zero, -forward.X);
+            var offset = world.GetActorPosition(owner.actorId) - world.position;
+            if (F64Vector3D.Dot(side, offset) < f64.Zero)
+                side *= -f64.One;
+
+            var lane = world.map.cellSize * f64.FromInt(2);
+            var lead = f64.Min(candidate.followRadius,
+                ((PartyVirtualWorldConfigure)world.configure).detectionRadius * f64.Ratio(1, 2));
+            var ahead = world.position + forward * lead;
+            var points = world.entryCandidates;
+            points.Clear();
+            points.Add(ahead + side * lane);
+            points.Add(ahead - side * lane);
+            entryRetry = f64.Ratio(1, 4);
+            if (F64Vector3D.Dot(forward, offset) >= lead)
+                return scouting;
+
+            if (world.navigation.TryApproach(owner.actorId, points))
+                scouting = true;
+
+            return scouting;
         }
+
+        /// <summary>Whether the current route belongs to the forward scout.</summary>
+        private bool scouting;
 
         /// <summary>Rejoin the leader before selecting another skill or resuming patrol.</summary>
         private bool Regroup(f64 deltaTime)
         {
-            if (!regrouping && !BeyondLeash())
+            if (!regrouping && !BeyondLeash(owner))
                 return false;
 
             if (!regrouping)
@@ -444,7 +487,7 @@ public abstract partial class PartyVirtualWorld
             }
 
             var radius = f64.Max(candidate.followRadius, world.map.cellSize);
-            if (world.deadActors.Contains(world.actorId) || Distance(world.actor) <= radius * radius)
+            if (!withLeader || Distance(world.actor) <= radius * radius)
             {
                 Stop();
                 ResetGuard();
@@ -453,7 +496,7 @@ public abstract partial class PartyVirtualWorld
             }
 
             entryRetry -= deltaTime;
-            FollowLeader(world.GetActorPosition(owner.actorId));
+            ApproachPoint(world.GetActorPosition(owner.actorId), world.position);
 
             return true;
         }
@@ -651,9 +694,7 @@ public abstract partial class PartyVirtualWorld
 
             if (engaged)
             {
-                if (Distance(world.actor) > candidate.followRadius * candidate.followRadius)
-                    FollowLeader(position);
-                else if (entryTarget.HasValue)
+                if (entryTarget.HasValue || world.navigation.HasDestination(owner.actorId))
                 {
                     Stop();
                     entryTarget = null;
@@ -676,23 +717,26 @@ public abstract partial class PartyVirtualWorld
             var post = setting.diningPost;
             bool invited = world.invitedDiner == owner.actorId;
             long now = world.clock.time.totalMinutes;
-            var kitchen = world.kitchen;
-            bool scheduled = false;
-            if (world.diningOpen && kitchen != null)
-            {
-                int units = world.Nutrition(rosterId, now).units;
-                scheduled = (lastMeal < 0 || now - lastMeal >= kitchen.retry)
-                    && (units < kitchen.hungry * 60 || units < kitchen.initial * 60 && world.mealTime > lastMeal);
-            }
-            if (world.EatingDish(rosterId) != 0)
+            var rules = setting.diningRules;
+            if (rules == null)
+                return false;
+
+            long coins = world.wallets.TryGetValue(rosterId, out long balance) ? balance : rules.startingGold;
+            bool unpaid = coins < rules.mealFee;
+            bool posting = unpaid && !world.waitingForPay.Contains(rosterId);
+            bool hungry = !unpaid && (world.diningOpen || invited)
+                && rules.NeedsMeal(world.Nutrition(rosterId, now))
+                && (lastMeal < 0 || now - lastMeal >= world.kitchen.retry);
+
+            if (world.currentTick < diningUntil || world.EatingDish(rosterId) != 0)
             {
                 Stop();
 
                 return true;
             }
 
-            if ((!invited && !scheduled) || !world.IsFacilityUnlocked(post.facilityId)
-                || world.deadActors.Contains(post.buildingId))
+            if (!posting && (!hungry || !world.IsFacilityUnlocked(post.facilityId)
+                || world.deadActors.Contains(post.buildingId)))
             {
                 if (goingToMeal)
                 {
@@ -702,23 +746,28 @@ public abstract partial class PartyVirtualWorld
                     entryRetry = f64.Zero;
                 }
 
-                return world.currentTick < diningUntil;
+                return false;
             }
 
-            if (F64Vector3D.Distance(position, post.point) <= setting.mealRadius)
+            var destination = posting ? setting.salaryPost : post.point;
+            if (F64Vector3D.Distance(position, destination) <= setting.mealRadius)
             {
                 Stop();
                 entryTarget = null;
                 entryRetry = f64.Zero;
                 goingToMeal = false;
-                if (invited)
+                if (posting)
                 {
-                    world.invitedDiner = 0;
-                    lastMeal = world.clock.time.totalMinutes;
-                }
-                else
-                    lastMeal = now;
+                    world.waitingForPay.Add(rosterId);
+                    world.salaryPosts.Enqueue(rosterId);
 
+                    return true;
+                }
+
+                if (invited)
+                    world.invitedDiner = 0;
+
+                lastMeal = now;
                 diningUntil = world.currentTick + setting.mealTicks;
                 world.eventRevision++;
 
@@ -739,7 +788,7 @@ public abstract partial class PartyVirtualWorld
                 bool stalled = F64Vector3D.Distance(position, entryPosition) <= f64.Ratio(1, 4);
                 entryPosition = position;
                 if ((stalled || !world.navigation.HasDestination(owner.actorId))
-                    && TryFindEntry(position, post.point, out var spot, 1)
+                    && TryFindEntry(position, destination, out var spot, 1)
                     && world.navigation.TrySetDestination(owner.actorId, spot))
                     entryTarget = spot;
             }

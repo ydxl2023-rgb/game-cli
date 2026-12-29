@@ -53,6 +53,7 @@ public sealed class MasterSystem : RuntimeSystem
 
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
         master.homeWorld = response.checkpoint;
+        master.kitchenRequest = response.kitchenRequest;
 
         if (response.scheduledTasks != null)
         {
@@ -61,7 +62,7 @@ public sealed class MasterSystem : RuntimeSystem
             master.tasks.Apply(response.scheduledTasks);
 
             var task = master.tasks.GetCurrentTask();
-            if (previous?.taskId != task?.taskId || resting != master.tasks.restingFacility)
+            if (response.customerStarted || previous?.taskId != task?.taskId || resting != master.tasks.restingFacility)
             {
                 XPluginUtility.FireEvent(new TaskChanged
                 {
@@ -111,6 +112,9 @@ public sealed class MasterSystem : RuntimeSystem
 
         foreach (var balance in response.stock)
             master.ApplyBalance(balance);
+
+        if (response.revival != null)
+            XPluginUtility.FireEvent(new HomeRevivalSettled { receipt = response.revival });
 
         if (response.food != null)
         {
@@ -324,4 +328,10 @@ public sealed class HomeKillsSettled : IEvent
 
     /// <summary>Progress to publish to deployed heroes.</summary>
     public KillRewards rewards;
+}
+
+/// <summary>Server receipt for a single resurrection.</summary>
+public sealed class HomeRevivalSettled : IEvent
+{
+    public RevivalResult receipt;
 }

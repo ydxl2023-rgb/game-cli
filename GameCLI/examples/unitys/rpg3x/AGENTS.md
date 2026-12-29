@@ -1,5 +1,7 @@
 # Rpg3x
 
+所有关卡地图的规划、制作、替换、刷怪点标注与导出统一执行 [章节地图制作](../../../skills/oathx/rpg3x-level-map/SKILL.md)。
+
 新增或调整任务时先执行 [任务开发工作流](../../../skills/oathx/rpg3x-tasks/SKILL.md)。优先组合已有配置，只有核实存在能力缺口后才扩展通用机制。
 
 涉及派发、抢占或空闲补位时执行 [任务导演](../../../skills/oathx/rpg3x-director/SKILL.md)。涉及玩家表现、耗时或弱项分析时执行 [玩家统计](../../../skills/oathx/rpg3x-statistics/SKILL.md)。统计分析不得改变主线剧情。

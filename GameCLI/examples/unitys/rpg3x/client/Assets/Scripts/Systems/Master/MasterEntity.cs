@@ -9,6 +9,9 @@ using Oathx.Entity;
 [Initialize]
 public sealed class MasterEntity : XEntity
 {
+    /// <summary>Unposted shortage notice outside the foreground quest.</summary>
+    internal bool kitchenRequest { get; set; }
+
     /// <summary>Inventory shared by every owned hero.</summary>
     public BagEntity bag { get; } = new BagEntity();
 
@@ -89,6 +92,9 @@ public sealed class MasterEntity : XEntity
         return worldCheckpoint?.defenseTaskId == taskId && !worldCheckpoint.monsters.Any(enemy => enemy.defenseMember);
     }
 
+    /// <summary>Read committed casualties without cloning the whole village.</summary>
+    internal IReadOnlyList<HeroDeath> casualties => worldCheckpoint?.deaths;
+
     /// <summary>Independent copy of the latest committed Home checkpoint.</summary>
     public HomeWorldCheckpoint homeWorld
     {
@@ -145,6 +151,12 @@ public sealed class MasterEntity : XEntity
     /// Independent chapter progress records.
     /// </summary>
     private Dictionary<int, ChapterData> chapters = new Dictionary<int, ChapterData>();
+
+    /// <summary>Apply the committed room checkpoint separately from the story reward.</summary>
+    internal void UpdateChapter(ChapterData chapter)
+    {
+        chapters[chapter.chapterId] = CopyChapter(chapter);
+    }
 
     /// <summary>
     /// Persistent player identity.
@@ -537,6 +549,7 @@ public sealed class MasterEntity : XEntity
         pid = 0;
         vip = 0;
         mainHeroId = 0;
+        kitchenRequest = false;
         homeWorld = null;
         revision = 0;
         importedLegacy = false;
@@ -575,6 +588,7 @@ public sealed class MasterEntity : XEntity
             harvestMinutes = (long[])source.harvestMinutes.Clone(),
             nutrition = source.nutrition.ToDictionary(pair => pair.Key, pair => pair.Value.Copy()),
             meals = new System.Collections.Generic.Dictionary<int, long>(source.meals),
+            deaths = source.deaths.ConvertAll(item => item.Copy()),
             fallenHeroes = new System.Collections.Generic.List<int>(source.fallenHeroes),
             elapsedRaw = source.elapsedRaw,
             lumberWorkRaw = source.lumberWorkRaw,
@@ -671,6 +685,7 @@ public sealed class MasterEntity : XEntity
         return new ChapterData
         {
             chapterId = chapter.chapterId,
+            routeSeed = chapter.routeSeed,
             curLayer = chapter.curLayer,
             maxLayer = chapter.maxLayer,
             curLevel = chapter.curLevel

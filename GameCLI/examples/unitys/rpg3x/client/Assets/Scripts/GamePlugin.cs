@@ -12,6 +12,9 @@ using Oathx.Rpc;
 /// <summary>Installs configured product modules after local data is ready.</summary>
 public partial class GamePlugin : XPlugin
 {
+    /// <summary>Frame timing shared by the village and expedition.</summary>
+    private readonly FrameRateDisplay frameRate = Debug.isDebugBuild ? new FrameRateDisplay() : null;
+
     /// <summary>Application-owned local protocol implementation.</summary>
     private LocalServer localServer;
 
@@ -71,6 +74,8 @@ public partial class GamePlugin : XPlugin
     /// <summary>Release UI infrastructure.</summary>
     public override void Shutdown()
     {
+        frameRate?.Shutdown();
+
         try
         {
             UninstallSystems();
@@ -93,6 +98,8 @@ public partial class GamePlugin : XPlugin
     /// <param name="deltaTime">Frame duration.</param>
     public override void Update(float deltaTime)
     {
+        frameRate?.Update();
+
         XNetRpc.Update(deltaTime);
         XEntityManager.GetSingleton().Update(deltaTime);
         base.Update(deltaTime);
