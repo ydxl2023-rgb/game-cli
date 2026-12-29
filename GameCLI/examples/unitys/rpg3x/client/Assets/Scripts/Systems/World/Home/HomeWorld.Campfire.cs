@@ -301,7 +301,8 @@ public sealed partial class HomeWorld
         int fuel = (fireRules.Remaining(hearth, minute) + 59) / 60;
         bool lit = alive && fireRules.Burning(hearth, minute);
         ignitionBlocked = !lit && logic.chiefInRange;
-        bool interact = available && enabled && alive && NearFire() && !ignitionBlocked;
+        bool canFuel = !lit || fuel + fireRules.refill * fireRules.perWood <= fireRules.capacity;
+        bool interact = available && enabled && alive && canFuel && NearFire() && !ignitionBlocked;
         bool collecting = objective != null && (objective.guide == "Board" || objective.shortageGuide == "Board")
             && TaskGuideKind() == "Board";
         if (!collecting && woodBalance < fireRules.repairWood)
@@ -311,7 +312,7 @@ public sealed partial class HomeWorld
             && weaponLoading == null && logic.actor.currentSkillExecution == null, minute);
         if (lit && previousFuel > fireRules.warning && fuel <= fireRules.warning)
             ShowTaskFeedback("火堆燃料不足，请及时添柴。");
-        else if (alive && previousFuel > 0 && fuel == 0)
+        else if (alive && previousFuel > 0 && fuel == 0 && logic.clock.time.phase != WorldDayPhase.Day)
             ShowTaskFeedback("火堆已熄灭，投入木材重新点燃。");
 
         if (previousFuel > fireRules.warning && fuel <= fireRules.warning || previousFuel > 0 && fuel == 0)
