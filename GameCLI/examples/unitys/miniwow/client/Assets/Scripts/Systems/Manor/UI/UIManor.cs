@@ -849,7 +849,14 @@ public sealed partial class UIManor : UIWidget<VMManor>
     {
         var list = bag ? vm.Roster : vm.Workers;
         list.Clear();
-        foreach (var worker in Sorted())
+
+        // The bag guide targets the strongest worker, independent of the current dispatch selection.
+        var rows = bag
+            ? state.workers.OrderByDescending(worker => worker.power)
+                .ThenByDescending(worker => Excel.manorWorkerConfig[worker.defId].Quality)
+                .ThenByDescending(worker => worker.id)
+            : Sorted();
+        foreach (var worker in rows)
         {
             var cfg = Excel.manorWorkerConfig[worker.defId];
 

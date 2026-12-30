@@ -551,6 +551,7 @@ public static partial class MiniwowArenaSetup
         StatueInventory(equip);
         StatueGrowth(strengthen, false);
         StatueGrowth(promote, true);
+        StatuePromotionTargets(root.gameObject);
         StatueCard(At(strengthen, "Header/SelectedStatueCom"));
         StatueCard(At(promote, "Header/SelectedStatueCom"));
         StatueCompare(StatuePage(safe, "StatueChangePage", true, "DismissCompare"));
@@ -570,6 +571,17 @@ public static partial class MiniwowArenaSetup
         Add("notice", Notice(safe));
         StatueCatalog(root);
         StatueRewardDetails(viewport);
+    }
+
+    /// <summary>Preserve the source promotion tokens on the visible tab and its action across rebuilds.</summary>
+    /// <param name="root">Generated or previously installed seal page.</param>
+    internal static void StatuePromotionTargets(GameObject root)
+    {
+        var buttons = root.GetComponentsInChildren<Button>(true);
+        Guide(buttons.Single(button => button.name == "Upgrade"),
+            "Lord/LordMainPage/StatueMainCom/ComponentTabs/3");
+        Guide(buttons.Single(button => button.name == "Promote"),
+            "Lord/LordMainPage/StatueMainCom/StatueUpgradeCom/UpgradeBtn");
     }
 
     /// <summary>Reuse only the original chapter item bubble for the material return.</summary>

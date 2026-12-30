@@ -37,7 +37,9 @@ public static class MiniwowPageGuideTargetsSetup
             MiniwowAndroidBuildSetup.RequireIdentity();
             bool preview = (bool)input["dryRun"];
             var pages = new JArray();
-            if (input.Value<bool>("activityTargets"))
+            if (input.Value<bool>("statueOnly"))
+                Edit("Statue/UIStatue", preview, pages, MiniwowArenaSetup.StatuePromotionTargets);
+            else if (input.Value<bool>("activityTargets"))
                 ActivityTargets(preview, pages);
             else
                 ChapterTargets(preview, pages);
@@ -73,11 +75,7 @@ public static class MiniwowPageGuideTargetsSetup
             Attach(root, "sweepBtn", "ManorDungeon/ManorDungeonStartPage/sweepBtn"));
         Edit("ManorDungeon/UIManorDungeonDialogs", preview, pages, root =>
             Attach(root, "sweepBtn", "ManorDungeon/ManorDungeonSweepPage/sweepBtn"));
-        Edit("Statue/UIStatue", preview, pages, root =>
-        {
-            Attach(root, "Upgrade", "Lord/LordMainPage/StatueMainCom/ComponentTabs/3");
-            Attach(root, "Promote", "Lord/LordMainPage/StatueMainCom/StatueUpgradeCom/UpgradeBtn");
-        });
+        Edit("Statue/UIStatue", preview, pages, MiniwowArenaSetup.StatuePromotionTargets);
         Edit("Hero/UIHero", preview, pages, root =>
         {
             // The source roster tab is already selected. Clicking it only acknowledges the finger.
