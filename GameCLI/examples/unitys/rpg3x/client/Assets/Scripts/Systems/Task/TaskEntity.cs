@@ -54,6 +54,14 @@ public sealed class TaskEntity : XEntity
         return current == null ? null : Copy(current);
     }
 
+    /// <summary>Read one saved task including a pending pickup outside the foreground chain.</summary>
+    /// <param name="taskId">Configured task identity.</param>
+    /// <returns>Detached progress or null before the first receipt.</returns>
+    public TaskData GetTask(int taskId)
+    {
+        return tasks.TryGetValue(taskId, out var task) ? Copy(task) : null;
+    }
+
     /// <summary>Resume the first unfinished step of an accepted mail chain.</summary>
     public TaskData PendingStep(TaskParameters letter)
     {
@@ -118,6 +126,11 @@ public sealed class TaskEntity : XEntity
             claimed = task.claimed,
             failed = task.failed,
             harvestedSlots = task.harvestedSlots,
+            cargoOnly = task.cargoOnly,
+            cargoVisit = task.cargoVisit,
+            cargoSeed = task.cargoSeed,
+            cargoXRaw = task.cargoXRaw,
+            cargoZRaw = task.cargoZRaw,
             interrupted = task.interrupted,
             waitingForNpc = task.waitingForNpc
         };

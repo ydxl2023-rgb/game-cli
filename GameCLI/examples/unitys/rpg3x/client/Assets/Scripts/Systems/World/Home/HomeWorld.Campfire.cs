@@ -220,6 +220,10 @@ public sealed partial class HomeWorld
     /// <param name="message">Notice after successful deployment.</param>
     private void StartRaid(int group, string message, int taskId = 0)
     {
+        // Active story defenses are rechecked by AdvanceStory after the party returns.
+        if (departure != null)
+            return;
+
         var world = inputWorld;
         var runner = battleThread;
 

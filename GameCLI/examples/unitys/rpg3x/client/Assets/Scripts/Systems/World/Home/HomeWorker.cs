@@ -30,7 +30,7 @@ public sealed class HomeWorker
         internal Sample(HomeWorker worker)
         {
             site = worker.site;
-            phase = worker.phase == Phase.Walk && worker.grove?.worker == -1 ? Phase.Hidden : worker.phase;
+            phase = worker.phase == Phase.Walk && worker.grove?.worker == -1 ? Phase.Waiting : worker.phase;
             previous = worker.previous;
             position = worker.position;
             unloadProgress = worker.unloadProgress;
@@ -56,7 +56,11 @@ public sealed class HomeWorker
         /// <summary>Approach the resource.</summary>
         Walk,
         /// <summary>Report to the depot before the first shift.</summary>
-        Arriving
+        Arriving,
+        /// <summary>Greet the chief at the depot before leaving for work.</summary>
+        Reporting,
+        /// <summary>Stay visible until a harvest point becomes available.</summary>
+        Waiting
     }
 
     /// <summary>Reserved noncombat navigation identity.</summary>
@@ -66,7 +70,10 @@ public sealed class HomeWorker
     private readonly bool fromDepot;
 
     /// <summary>Optional spawn point used only on first hire.</summary>
-    public F64Vector3D? entrance { get; set; }
+    private F64Vector3D? entrance;
+
+    /// <summary>Length of the first greeting, in simulation seconds.</summary>
+    private int reportSeconds;
 
     /// <summary>Current resource site.</summary>
     private int site;
@@ -128,15 +135,13 @@ public sealed class HomeWorker
         fromDepot = startAtDepot;
     }
 
-    /// <summary>
-    /// Match the arrival check to the cell center used by grid movement.
-    /// </summary>
-    private F64Vector3D CellCenter(F64Vector3D point)
+    /// <summary>Start the first shift at a configured entrance or directly at the depot.</summary>
+    /// <param name="start">Initial navigation position.</param>
+    /// <param name="seconds">Greeting time at the depot.</param>
+    public void ReportForDuty(F64Vector3D start, int seconds)
     {
-        if (navigation.TryWorldToCell(point, out var cell))
-            return navigation.GetCellCenter(cell);
-
-        return point;
+        entrance = CellCenter(start);
+        reportSeconds = seconds;
     }
 
     /// <summary>Capture a completed simulation sample.</summary>
@@ -172,7 +177,7 @@ public sealed class HomeWorker
                 if (entrance.HasValue)
                 {
                     Begin(Phase.Arriving, 0);
-                    Travel(depot, Phase.Arriving);
+                    Advance();
                 }
                 else if (fromDepot)
                     WalkToSite();
@@ -190,6 +195,17 @@ public sealed class HomeWorker
             if (remaining <= f64.Zero && (phase != Phase.Unload || canDeliver))
                 Advance();
         }
+    }
+
+    /// <summary>
+    /// Match the arrival check to the cell center used by grid movement.
+    /// </summary>
+    private F64Vector3D CellCenter(F64Vector3D point)
+    {
+        if (navigation.TryWorldToCell(point, out var cell))
+            return navigation.GetCellCenter(cell);
+
+        return point;
     }
 
     /// <summary>Work and pickup timing follow the source clips at thirty frames per second.</summary>
@@ -257,11 +273,18 @@ public sealed class HomeWorker
                 if (F64Vector3D.Distance(position, depot) <= f64.Ratio(1, 10))
                 {
                     entrance = null;
-                    WalkToSite();
+                    if (reportSeconds > 0)
+                        Begin(Phase.Reporting, reportSeconds * 30);
+                    else
+                        WalkToSite();
                 }
                 else if (!navigation.HasDestination(workerId))
                     Travel(depot, Phase.Arriving);
 
+                break;
+
+            case Phase.Reporting:
+                WalkToSite();
                 break;
 
             case Phase.Carry:

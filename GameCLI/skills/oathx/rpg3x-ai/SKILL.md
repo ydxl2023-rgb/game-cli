@@ -19,6 +19,8 @@ Home 入侵先检查任务和刷怪组。DefendVillage 的 raidBuildingId 优先
 
 ## 验收
 
+2026-12-29 用户确认的战士坦约定覆盖原先仅按伤害积累仇恨的限制：持盾首领/同伴在当前可攻击的参战目标中，优先让所有未被自己有效命中过的敌人各命中一次。使用现有 TalentBuff 同源标记（GuardPolicy.markBuff，当前 30101）记录覆盖，并按 markIntervalMs 周期通过怪物原 TakeLead 跨过正常转火门槛，再加 markLeadAttack 倍攻击力的仇恨；合法战斗中刷新 markSeconds。不得将选中或未命中当作命中，也不得扩展到未参战路过怪。脱战、死亡、超距、武器切换等沿用原清理规则；不绕过强制目标或 Boss 规则。数据来自 propAI/propBuff 源 Excel，不能只改生成 bytes。实现与隔离测试见 migration/modules/tank-threat/README.md。
+
 用存档副本重登，记录实际技能开始、Hit 帧和目标 HP。对比新刷怪、死亡移除、目标丢失和跨建筑追击。可参考 tools/facility-repair/MonsterResumeProbe.cs，其三怪断言只适用于对应样本。
 
 按需查阅 [monster-ai](../../../examples/unitys/rpg3x/migration/modules/monster-ai/README.md)、[auto-combat](../../../examples/unitys/rpg3x/migration/modules/auto-combat/README.md)、[chase-stability](../../../examples/unitys/rpg3x/migration/modules/chase-stability/README.md)、[death-navigation](../../../examples/unitys/rpg3x/migration/modules/death-navigation/README.md)。

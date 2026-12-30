@@ -81,13 +81,6 @@ public sealed partial class HomeWorld
         var world = logic;
         sampleHeight = world.position.Y.Float;
         minerSample = world.miner.Capture();
-        if (lumberSample.phase == HomeWorker.Phase.Arriving && world.lumberjack.phase == HomeWorker.Phase.Walk)
-        {
-            var mill = TaskParameters.Worker("LumberMill").job;
-            if (!string.IsNullOrEmpty(mill.speech))
-                presentation.ShowRecoverySpeech(-mill.facilityId, mill.speech, presentation.lumberMill.worker);
-        }
-
         lumberSample = world.lumberjack.Capture();
         sampleTime = Math.Max(0, sampleTime - steps * setting.deltaTime.Double);
         if (guideRequested)
@@ -117,7 +110,7 @@ public sealed partial class HomeWorld
 
             hud.canGuide = departure == null && world.canGuideChief && target == null
                 && !presentation.officeOpen && !presentation.formationOpen && productionSite == 0;
-            hud.ShowSatiety(world.chiefSatiety, world.chiefStarving);
+            hud.ShowSatiety(world.chiefSatiety, world.chiefCapacity, world.chiefStarving);
             hud.ShowCombat(world.actor, target, hero.configurationId, enemyId);
             hud.ShowChallenge(world.actor, world.chiefInRange && weaponIndex != 0 && !menuVisible);
         }

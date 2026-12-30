@@ -58,6 +58,7 @@ public sealed partial class HomeDisplayWorld
     {
         CloseFormation();
         UISystem.GetSingleton().TryGetWidget<UIHome>(out var hud);
+        FrameRateDisplay.settlementVisible = true;
         formationTask = mission;
         formation = hud.CreateNpcVisit("Expedition", "关卡远征", CloseFormation, string.Empty);
         if (UISystem.GetSingleton().TryGetWidget(out villageTime))

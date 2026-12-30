@@ -37,6 +37,11 @@ public static class HomeTerrainSetup
     /// <summary>Common original ground level, including attached and partially buried geometry.</summary>
     private const float sourceGround = 0.1613922f;
 
+    /// <summary>
+    /// World bounds shared by the initial town surface and the first navigation bake.
+    /// </summary>
+    private static readonly Bounds townBounds = new Bounds(new Vector3(-30f, 8f, 6f), new Vector3(192f, 32f, 192f));
+
     /// <summary>Dedicated terrain physics layer.</summary>
     private const int groundLayer = 8;
 
@@ -98,11 +103,11 @@ public static class HomeTerrainSetup
         if (!data || data.terrainLayers.Length != 1)
             throw new InvalidOperationException("Create the TerrainData and grass layer through UnityCLI first.");
 
-        data.heightmapResolution = 129;
-        data.size = new Vector3(1024f, 32f, 1024f);
-        data.SetHeights(0, 0, new float[129, 129]);
+        data.heightmapResolution = 33;
+        data.size = townBounds.size;
+        data.SetHeights(0, 0, new float[33, 33]);
         data.alphamapResolution = 512;
-        data.baseMapResolution = 512;
+        data.baseMapResolution = 256;
         var paint = new float[512, 512, 1];
         for (int z = 0; z < 512; z++)
         {
@@ -119,7 +124,7 @@ public static class HomeTerrainSetup
         var terrainObject = Terrain.CreateTerrainGameObject(data);
         terrainObject.name = "HomeTerrain";
         terrainObject.layer = groundLayer;
-        terrainObject.transform.position = new Vector3(-542f, 0f, -506f);
+        terrainObject.transform.position = new Vector3(townBounds.min.x, 0f, townBounds.min.z);
         var terrain = terrainObject.GetComponent<Terrain>();
         terrain.drawInstanced = true;
         terrain.heightmapPixelError = 5f;
@@ -143,7 +148,7 @@ public static class HomeTerrainSetup
         var profile = ScriptableObject.CreateInstance<GridBakeProfile>();
         profile.Capture(new GridBakeSettings
         {
-            bounds = new Bounds(new Vector3(-30f, 8f, 6f), new Vector3(1024f, 32f, 1024f)),
+            bounds = townBounds,
             cellSize = 1f,
             agentRadius = 0.3f,
             agentHeight = 1.8f,
@@ -286,7 +291,8 @@ public static class HomeTerrainSetup
             {
                 var point = previous.GetCenter(x, z);
                 if (!current.TryWorldToCell(point, out int nx, out int nz))
-                    throw new InvalidOperationException("Full navigation lost an existing world position.");
+                    continue;
+
                 if (previous.IsWalkable(x, z) != current.IsWalkable(nx, nz)
                     || previous.GetHeight(x, z) != current.GetHeight(nx, nz))
                     changed++;

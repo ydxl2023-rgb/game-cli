@@ -1,0 +1,828 @@
+{
+  "sourceRoot": "Assets/Data/Monster",
+  "destinationRoot": "Assets/Data/Monsters",
+  "moves": [
+    {
+      "source": "Assets/Data/Monster/Animations/Band Wagon",
+      "destination": "Assets/Data/Monsters/Bandwagon/Animations/Default"
+    },
+    {
+      "source": "Assets/Data/Monster/Meshes/BandWagon.fbx",
+      "destination": "Assets/Data/Monsters/Bandwagon/BandWagon.fbx"
+    },
+    {
+      "source": "Assets/Data/Monster/Prefabs/Bandwagon Standard.prefab",
+      "destination": "Assets/Data/Monsters/Bandwagon/Prefabs/Bandwagon Standard.prefab"
+    },
+    {
+      "source": "Assets/Data/Monster/Battle/Bandwagon.prefab",
+      "destination": "Assets/Data/Monsters/Bandwagon/Bandwagon.prefab"
+    },
+    {
+      "source": "Assets/Data/Monster/Battle/Bandwagon.OverrideController",
+      "destination": "Assets/Data/Monsters/Bandwagon/Bandwagon.OverrideController"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Berserker",
+      "destination": "Assets/Data/Monsters/Berserker/Animations/Default"
+    },
+    {
+      "source": "Assets/Data/Monster/Meshes/Berserker.fbx",
+      "destination": "Assets/Data/Monsters/Berserker/Berserker.fbx"
+    },
+    {
+      "source": "Assets/Data/Monster/Prefabs/Berserker Standard.prefab",
+      "destination": "Assets/Data/Monsters/Berserker/Prefabs/Berserker Standard.prefab"
+    },
+    {
+      "source": "Assets/Data/Monster/Battle/Berserker.prefab",
+      "destination": "Assets/Data/Monsters/Berserker/Berserker.prefab"
+    },
+    {
+      "source": "Assets/Data/Monster/Battle/Berserker.OverrideController",
+      "destination": "Assets/Data/Monsters/Berserker/Berserker.OverrideController"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Drake",
+      "destination": "Assets/Data/Monsters/Drake/Animations/Default"
+    },
+    {
+      "source": "Assets/Data/Monster/Meshes/Drake.fbx",
+      "destination": "Assets/Data/Monsters/Drake/Drake.fbx"
+    },
+    {
+      "source": "Assets/Data/Monster/Prefabs/Drake Standard.prefab",
+      "destination": "Assets/Data/Monsters/Drake/Prefabs/Drake Standard.prefab"
+    },
+    {
+      "source": "Assets/Data/Monster/Battle/Drake.prefab",
+      "destination": "Assets/Data/Monsters/Drake/Drake.prefab"
+    },
+    {
+      "source": "Assets/Data/Monster/Battle/Drake.OverrideController",
+      "destination": "Assets/Data/Monsters/Drake/Drake.OverrideController"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Grunt",
+      "destination": "Assets/Data/Monsters/Grunt/Animations/Default"
+    },
+    {
+      "source": "Assets/Data/Monster/Meshes/Grunt.fbx",
+      "destination": "Assets/Data/Monsters/Grunt/Grunt.fbx"
+    },
+    {
+      "source": "Assets/Data/Monster/Prefabs/Grunt Standard.prefab",
+      "destination": "Assets/Data/Monsters/Grunt/Prefabs/Grunt Standard.prefab"
+    },
+    {
+      "source": "Assets/Data/Monster/Battle/Grunt.prefab",
+      "destination": "Assets/Data/Monsters/Grunt/Grunt.prefab"
+    },
+    {
+      "source": "Assets/Data/Monster/Battle/Grunt.OverrideController",
+      "destination": "Assets/Data/Monsters/Grunt/Grunt.OverrideController"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Head Hunter",
+      "destination": "Assets/Data/Monsters/HeadHunter/Animations/Default"
+    },
+    {
+      "source": "Assets/Data/Monster/Meshes/HeadHunter.fbx",
+      "destination": "Assets/Data/Monsters/HeadHunter/HeadHunter.fbx"
+    },
+    {
+      "source": "Assets/Data/Monster/Prefabs/HeadHunter Standard.prefab",
+      "destination": "Assets/Data/Monsters/HeadHunter/Prefabs/HeadHunter Standard.prefab"
+    },
+    {
+      "source": "Assets/Data/Monster/Battle/HeadHunter.prefab",
+      "destination": "Assets/Data/Monsters/HeadHunter/HeadHunter.prefab"
+    },
+    {
+      "source": "Assets/Data/Monster/Battle/HeadHunter.OverrideController",
+      "destination": "Assets/Data/Monsters/HeadHunter/HeadHunter.OverrideController"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Hog Rider",
+      "destination": "Assets/Data/Monsters/HogRider/Animations/Default"
+    },
+    {
+      "source": "Assets/Data/Monster/Meshes/HogRider.fbx",
+      "destination": "Assets/Data/Monsters/HogRider/HogRider.fbx"
+    },
+    {
+      "source": "Assets/Data/Monster/Prefabs/HogRider Standard.prefab",
+      "destination": "Assets/Data/Monsters/HogRider/Prefabs/HogRider Standard.prefab"
+    },
+    {
+      "source": "Assets/Data/Monster/Battle/HogRider.prefab",
+      "destination": "Assets/Data/Monsters/HogRider/HogRider.prefab"
+    },
+    {
+      "source": "Assets/Data/Monster/Battle/HogRider.OverrideController",
+      "destination": "Assets/Data/Monsters/HogRider/HogRider.OverrideController"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Minion",
+      "destination": "Assets/Data/Monsters/Minion/Animations/Default"
+    },
+    {
+      "source": "Assets/Data/Monster/Meshes/Minion.fbx",
+      "destination": "Assets/Data/Monsters/Minion/Minion.fbx"
+    },
+    {
+      "source": "Assets/Data/Monster/Prefabs/Minion Standard.prefab",
+      "destination": "Assets/Data/Monsters/Minion/Prefabs/Minion Standard.prefab"
+    },
+    {
+      "source": "Assets/Data/Monster/Battle/Minion.prefab",
+      "destination": "Assets/Data/Monsters/Minion/Minion.prefab"
+    },
+    {
+      "source": "Assets/Data/Monster/Battle/Minion.OverrideController",
+      "destination": "Assets/Data/Monsters/Minion/Minion.OverrideController"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Warlock",
+      "destination": "Assets/Data/Monsters/Warlock/Animations/Default"
+    },
+    {
+      "source": "Assets/Data/Monster/Meshes/Warlock.fbx",
+      "destination": "Assets/Data/Monsters/Warlock/Warlock.fbx"
+    },
+    {
+      "source": "Assets/Data/Monster/Prefabs/Warlock Standard.prefab",
+      "destination": "Assets/Data/Monsters/Warlock/Prefabs/Warlock Standard.prefab"
+    },
+    {
+      "source": "Assets/Data/Monster/Battle/Warlock.prefab",
+      "destination": "Assets/Data/Monsters/Warlock/Warlock.prefab"
+    },
+    {
+      "source": "Assets/Data/Monster/Battle/Warlock.OverrideController",
+      "destination": "Assets/Data/Monsters/Warlock/Warlock.OverrideController"
+    },
+    {
+      "source": "Assets/Data/Monster/Materials",
+      "destination": "Assets/Data/Monsters/Shared/Materials"
+    },
+    {
+      "source": "Assets/Data/Monster/Textures",
+      "destination": "Assets/Data/Monsters/Shared/Texture"
+    }
+  ],
+  "files": [
+    {
+      "source": "Assets/Data/Monster/Animations/Band Wagon/Attack01.fbx",
+      "destination": "Assets/Data/Monsters/Bandwagon/Animations/Default/Attack01.fbx",
+      "guid": "9390af38dee47b04598e07c96de446e7",
+      "sha256": "588c1ae277dd7747c3cd58a3665113f2d421b4682a621a44f6fdaf1de4bae03b"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Band Wagon/Attack02.fbx",
+      "destination": "Assets/Data/Monsters/Bandwagon/Animations/Default/Attack02.fbx",
+      "guid": "4e58b5c14282d2243b9e93af9964cde5",
+      "sha256": "91f81cef7cd1411cd54faff2f6c620db90dcd137626c4ce1f433c22f3f7deda7"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Band Wagon/Bandwagon.controller",
+      "destination": "Assets/Data/Monsters/Bandwagon/Animations/Default/Bandwagon.controller",
+      "guid": "ae872583cae6c8f49aa55745f4a63c96",
+      "sha256": "a6f3f7c0cd7b65f3806e95517abc9d5dadef2e1c6fe65a9bc5951e7eca8a9d97"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Band Wagon/Die.fbx",
+      "destination": "Assets/Data/Monsters/Bandwagon/Animations/Default/Die.fbx",
+      "guid": "d4ebcab6349b33b4a902ddeedeef83a7",
+      "sha256": "4966e4d352efe1f24311c7fd4bf6c0fe83947b51f3fa74628ca2be5c30429d7a"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Band Wagon/GetHit.fbx",
+      "destination": "Assets/Data/Monsters/Bandwagon/Animations/Default/GetHit.fbx",
+      "guid": "11be5025c8ab18b49a43019265533cc1",
+      "sha256": "00ccc519aecb9dc72341747169ec8794e7dd944bb3b94960e9c0c86652b4d46b"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Band Wagon/Idle.fbx",
+      "destination": "Assets/Data/Monsters/Bandwagon/Animations/Default/Idle.fbx",
+      "guid": "87d642cf66b3018428f482837dca476c",
+      "sha256": "7f573ee5c0348ca74c7cc603c23e1ccec46bcd175c8f92cf23568f56387b58fc"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Band Wagon/Move.fbx",
+      "destination": "Assets/Data/Monsters/Bandwagon/Animations/Default/Move.fbx",
+      "guid": "c3c90cb46bc2c304f88f1f396595c333",
+      "sha256": "db9e18925af5b7a3cc3bbe34cc394d87b4177eb9404387041cc24de42b2f9f83"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Band Wagon/Victory.fbx",
+      "destination": "Assets/Data/Monsters/Bandwagon/Animations/Default/Victory.fbx",
+      "guid": "7a491003574406a4b8175fea03f185a2",
+      "sha256": "67bed79a42480082173ebcb2754194ef6fdef2f7fd0f768b6687e88cdf39d077"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Berserker/Attack01.fbx",
+      "destination": "Assets/Data/Monsters/Berserker/Animations/Default/Attack01.fbx",
+      "guid": "af7eef8bf93845f4e8194d40bfb85310",
+      "sha256": "c16cd6fc4559c13caaadf5126c890aa75175889d334b62abdf6e37c944011ecb"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Berserker/Attack02.fbx",
+      "destination": "Assets/Data/Monsters/Berserker/Animations/Default/Attack02.fbx",
+      "guid": "a45f38b01cd88af40b33e6fb8654515e",
+      "sha256": "5b2a0ca86d5140c3b97a2b41eb9711fab604c568ca189d49252a138f74cdcf6b"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Berserker/Berserker.controller",
+      "destination": "Assets/Data/Monsters/Berserker/Animations/Default/Berserker.controller",
+      "guid": "4ac5e29af3189f4449a3f37ec54b74f8",
+      "sha256": "ce8c4163184255c0dd0e142e84ea997107b154ed79a63d8d7472c2d646022dae"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Berserker/Die.fbx",
+      "destination": "Assets/Data/Monsters/Berserker/Animations/Default/Die.fbx",
+      "guid": "6bdfbf3e8dcb6544a8aa9bdddceb0562",
+      "sha256": "10824d2be469841f9b13d9acbd0c17584402c692ae052188342919cbb3ac86d4"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Berserker/GetHit.fbx",
+      "destination": "Assets/Data/Monsters/Berserker/Animations/Default/GetHit.fbx",
+      "guid": "3c2efc8a098635d4093c33d37594f358",
+      "sha256": "1e4bdb9fb8507ae53e2ebd3225102afc279b5480147247b5663770b0a859d172"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Berserker/Idle.fbx",
+      "destination": "Assets/Data/Monsters/Berserker/Animations/Default/Idle.fbx",
+      "guid": "dcca848520f94154e8501e3ba3e9beb9",
+      "sha256": "0e9f2cbc142fc8c75189a1b6a70a9807db76f75fb9bcc044834d12838017d1c2"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Berserker/Run.fbx",
+      "destination": "Assets/Data/Monsters/Berserker/Animations/Default/Run.fbx",
+      "guid": "f0b665d9626ab4b47840a0b48be62da8",
+      "sha256": "8032266e32920c1289eab668029e372fd3627d113e38dd5d936a308c65caa622"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Berserker/Victory.fbx",
+      "destination": "Assets/Data/Monsters/Berserker/Animations/Default/Victory.fbx",
+      "guid": "842641a6b0d7a8241bc20bd7b108f1a5",
+      "sha256": "900e0c85e6a887d52928b646cbff9433abeb6951b25bfe334df61611fae1739d"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Berserker/Walk.fbx",
+      "destination": "Assets/Data/Monsters/Berserker/Animations/Default/Walk.fbx",
+      "guid": "853019221cd7d4c44a4cd0143b0a4998",
+      "sha256": "beaa318fb245aa01079aa115d55556a1dff7f1e027cf63c8a47c4846494e09f7"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Drake/Attack01.fbx",
+      "destination": "Assets/Data/Monsters/Drake/Animations/Default/Attack01.fbx",
+      "guid": "ce51951869a30b84394a4f7552c5e2d7",
+      "sha256": "c9224d219b0dfe8c144ea13b8d4ba65a18645c5d484c567a505b19c507dfe839"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Drake/Attack02.fbx",
+      "destination": "Assets/Data/Monsters/Drake/Animations/Default/Attack02.fbx",
+      "guid": "8afa8f9b309f08a4ab0d928ef03ce965",
+      "sha256": "dab85077974fe42844dc6192ad68147d174c57ce1c4200cedb01840a56b1c389"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Drake/Die.fbx",
+      "destination": "Assets/Data/Monsters/Drake/Animations/Default/Die.fbx",
+      "guid": "03b0db14c2c54ef4c8036ca0d367cfcc",
+      "sha256": "4818b1d777e3ed5d7a20d63df875c111e8d617638117bfafe91f6c26fe155186"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Drake/Drake.controller",
+      "destination": "Assets/Data/Monsters/Drake/Animations/Default/Drake.controller",
+      "guid": "7a91639d7e2276e4c9a153a1e01498e2",
+      "sha256": "51ad759ff4229d4e4aafe6c908e3a741065c90976a65271c7aee5d27ec7abc2b"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Drake/Fly.fbx",
+      "destination": "Assets/Data/Monsters/Drake/Animations/Default/Fly.fbx",
+      "guid": "954267a0e429b274491838bae968fd9c",
+      "sha256": "d6a2409a85df59046db801c2d172ae27adc37ceb62d503286c20899600f07264"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Drake/GetHit.fbx",
+      "destination": "Assets/Data/Monsters/Drake/Animations/Default/GetHit.fbx",
+      "guid": "392ce26b0a0ea044faa11f468578005d",
+      "sha256": "4a06e934a79c94c904b85945468cda02a6956e3c772a903e16bb1969fbdba182"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Drake/Idle.fbx",
+      "destination": "Assets/Data/Monsters/Drake/Animations/Default/Idle.fbx",
+      "guid": "0f16c0d2240031b46b5b35b05e00b849",
+      "sha256": "87a5d6743b2eadb2dbfb898c5c0cf6ba4ac77e384fb0eb58050cd176179edcfb"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Drake/Victory.fbx",
+      "destination": "Assets/Data/Monsters/Drake/Animations/Default/Victory.fbx",
+      "guid": "202cf0f8429dde447a6e411ee6abe0bd",
+      "sha256": "9c6900768c55c7a408b0d95b43d60a0c52add4263902798c34f0166660b4b98f"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Grunt/Attack01.fbx",
+      "destination": "Assets/Data/Monsters/Grunt/Animations/Default/Attack01.fbx",
+      "guid": "758682498ba459741add0bfe86b69829",
+      "sha256": "1e2e77c367ca6928a43012ad9c139c381f2088279b4ace9b3a3aaed154b6c27b"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Grunt/Attack02.fbx",
+      "destination": "Assets/Data/Monsters/Grunt/Animations/Default/Attack02.fbx",
+      "guid": "40bf7ace9e4aaf44baece37bf682c1a8",
+      "sha256": "ae7f1688cd8fd16fe45f2135df951be70468327880a087539c284a11e37e04d0"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Grunt/Die.fbx",
+      "destination": "Assets/Data/Monsters/Grunt/Animations/Default/Die.fbx",
+      "guid": "2842b6ba96cb50343add80f213831e8e",
+      "sha256": "0b26ef5078a7b381403c4e59ac3410bf1c882849796bc032881fbb7509186194"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Grunt/GetHit.fbx",
+      "destination": "Assets/Data/Monsters/Grunt/Animations/Default/GetHit.fbx",
+      "guid": "43786869cb3b00a44b2bed1ac2bad1d1",
+      "sha256": "50a33a778a2b0bfbea296e7a18b3a54bcd8336406589b38a89b0c39ef743e5b8"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Grunt/Grunt.controller",
+      "destination": "Assets/Data/Monsters/Grunt/Animations/Default/Grunt.controller",
+      "guid": "c2c713ae746e18f48889624ac4366001",
+      "sha256": "635328ca6770f2e1bf9ea956448220ff4a7ab0eceebe8160f48895c4219de7a5"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Grunt/Idle.fbx",
+      "destination": "Assets/Data/Monsters/Grunt/Animations/Default/Idle.fbx",
+      "guid": "95ee3a94c2d28a0448d12a37316d48f4",
+      "sha256": "9b950640703f61991e9f6e474ba56e3551be0fae71ef6f4f6b08f9a966a6d167"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Grunt/Run.fbx",
+      "destination": "Assets/Data/Monsters/Grunt/Animations/Default/Run.fbx",
+      "guid": "3e5a4f1930ba50a438662059a490ae59",
+      "sha256": "1d6f81c690d17347cf86119fa3db1c166d4be9ca8b60508276056c594159c851"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Grunt/Victory.fbx",
+      "destination": "Assets/Data/Monsters/Grunt/Animations/Default/Victory.fbx",
+      "guid": "5526eb1c7c437a440822a6933dbf7d27",
+      "sha256": "e4b1405b3b19a10c404e83090cc1d8afdb66acf63dbaa24d60b710da52755d1d"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Grunt/Walk.fbx",
+      "destination": "Assets/Data/Monsters/Grunt/Animations/Default/Walk.fbx",
+      "guid": "baa761e597c1e404eb43f69532dc42fb",
+      "sha256": "94edc2d96ec1a7e28cef76f33ac9fe02ae489880e0c485db0629ba28e5695c07"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Head Hunter/Attack01_routine.fbx",
+      "destination": "Assets/Data/Monsters/HeadHunter/Animations/Default/Attack01_routine.fbx",
+      "guid": "9b18053e99f1375489b93c788d5c1f21",
+      "sha256": "544f1b4ff0817babf5454aa6dda2cc82b9d560145d832bcee0336d711ef44ffb"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Head Hunter/Attack01_start.fbx",
+      "destination": "Assets/Data/Monsters/HeadHunter/Animations/Default/Attack01_start.fbx",
+      "guid": "e309f5c832fbc87478c6aa25ffe8f579",
+      "sha256": "abd9c1d4336c248dde004d80932343465efee7b93ae26802847a25033a9b60b5"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Head Hunter/Attack02_routine.fbx",
+      "destination": "Assets/Data/Monsters/HeadHunter/Animations/Default/Attack02_routine.fbx",
+      "guid": "f3771ad80aad4e84d916b1c3c0832717",
+      "sha256": "8434598aaa23a42ab18fb3bfee61a41652d2d8c5efe07bcdc1716b04d4392e0c"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Head Hunter/Attack02_start.fbx",
+      "destination": "Assets/Data/Monsters/HeadHunter/Animations/Default/Attack02_start.fbx",
+      "guid": "5f557a3ab62fae44fbe7519e12d69e58",
+      "sha256": "506da71d0631bf554a7c40274abedf206ad77f822f17f59f8605bb77ef08f349"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Head Hunter/Die.fbx",
+      "destination": "Assets/Data/Monsters/HeadHunter/Animations/Default/Die.fbx",
+      "guid": "46f2363fbc697254697a8ec2b7b40c0b",
+      "sha256": "d661164e603914b7ffcd78b0a099489ef98cb5508bc54f5fbab858add4110bd6"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Head Hunter/GetHit.fbx",
+      "destination": "Assets/Data/Monsters/HeadHunter/Animations/Default/GetHit.fbx",
+      "guid": "4289576490460cb4b86831d57496678a",
+      "sha256": "cb29b60398f307e2e5a8f8acd8ef7c3c5581056faa78de3c48f04c65c2c9de0c"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Head Hunter/Headhunter.controller",
+      "destination": "Assets/Data/Monsters/HeadHunter/Animations/Default/Headhunter.controller",
+      "guid": "c27939ef136402a4693c4b742f01d40c",
+      "sha256": "73e6d1ee4b68e8d0f078e4ae0a3915626255648c36393ec98ca8496fd5982501"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Head Hunter/Idle.fbx",
+      "destination": "Assets/Data/Monsters/HeadHunter/Animations/Default/Idle.fbx",
+      "guid": "6102da586fb7b834789e9180b80e1f17",
+      "sha256": "942bec24b20c2458dddb6c54db8bec8fd3c04efa735139e3798bc00b4ff89d22"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Head Hunter/Run.fbx",
+      "destination": "Assets/Data/Monsters/HeadHunter/Animations/Default/Run.fbx",
+      "guid": "9c830310a1cf3fd499bb60d522d9b808",
+      "sha256": "350b9801ecbbf69f86fe96cb7155cac1833302f5d34ab05fb937ef88ce94d475"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Head Hunter/Victory.fbx",
+      "destination": "Assets/Data/Monsters/HeadHunter/Animations/Default/Victory.fbx",
+      "guid": "c89772445cb1118438c47a26208a6a4b",
+      "sha256": "df0bab85768dffcbd6f1e27caf048e3f5f374420e947e0078614a51e2286f753"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Head Hunter/Walk.fbx",
+      "destination": "Assets/Data/Monsters/HeadHunter/Animations/Default/Walk.fbx",
+      "guid": "c1a1af136f4f81b468e3b7b10be95387",
+      "sha256": "8383dabe33982a51586b33504b2238e9c3ad881e5c9512f3cea55b6f5a70bdf6"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Hog Rider/Attack01.fbx",
+      "destination": "Assets/Data/Monsters/HogRider/Animations/Default/Attack01.fbx",
+      "guid": "e720d463c1f3b0745ad9ba0e75f40cfe",
+      "sha256": "47e6d7bcd45b25fc4d7221141ee249d169ce022fc0205e4f517a451831c045bb"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Hog Rider/Attack02.fbx",
+      "destination": "Assets/Data/Monsters/HogRider/Animations/Default/Attack02.fbx",
+      "guid": "ea620a96d861cb543864caa18a48474e",
+      "sha256": "6ab93bf5e9faec2ceaa79ac9a78862a197dc4e1705748c4676194cc488c8c49f"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Hog Rider/Die.fbx",
+      "destination": "Assets/Data/Monsters/HogRider/Animations/Default/Die.fbx",
+      "guid": "2408c12aeacd58f42b52da146e6d06f5",
+      "sha256": "f665688c160de86876e495ce6a17c56d72e527816e34e04c6c013af2bf17fef0"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Hog Rider/GetHit.fbx",
+      "destination": "Assets/Data/Monsters/HogRider/Animations/Default/GetHit.fbx",
+      "guid": "e12d04fcc60343f47a1a53b39fc0c139",
+      "sha256": "e50dacc29e4dcf04a5b5f91c148396b8d576a76ea0a128884e4284814214749d"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Hog Rider/HogRider.controller",
+      "destination": "Assets/Data/Monsters/HogRider/Animations/Default/HogRider.controller",
+      "guid": "2e86286993d50f247a7748962a421108",
+      "sha256": "1c98d070effa42bfe37e8c9238a4917a6f1266322b236be1f07bc192dccf7a61"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Hog Rider/Idle.fbx",
+      "destination": "Assets/Data/Monsters/HogRider/Animations/Default/Idle.fbx",
+      "guid": "ed7314633b879e448a0559df04cfb1ce",
+      "sha256": "4805d3775069e5165ee3d073fad6afcaca125627baaf3dc54ce495a837c6ab9c"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Hog Rider/Run.fbx",
+      "destination": "Assets/Data/Monsters/HogRider/Animations/Default/Run.fbx",
+      "guid": "820dbfedb5c98184fb61b2da622adde3",
+      "sha256": "6433dc10e7a536708a2fa85746be33406db08bc3194cf8171a8a5280a490094b"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Hog Rider/Victory.fbx",
+      "destination": "Assets/Data/Monsters/HogRider/Animations/Default/Victory.fbx",
+      "guid": "96c6d4d512c7e34458fe29969ad62331",
+      "sha256": "6ab4a532dfbfd94a4efb2710c75a0554535c1057b6604e3bcaabdfe9dceae0f4"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Hog Rider/Walk.fbx",
+      "destination": "Assets/Data/Monsters/HogRider/Animations/Default/Walk.fbx",
+      "guid": "cd8b5dad529a9364fb7ce2effb455bf9",
+      "sha256": "6dc45d8708b4474efd75a721b8ecf9238b901ce890f8e76e088f88e73c05367d"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Minion/Die.fbx",
+      "destination": "Assets/Data/Monsters/Minion/Animations/Default/Die.fbx",
+      "guid": "fec99bbae199d6e4596d76d87b05a840",
+      "sha256": "e9d553b9c6d69403d55250bf2f8a863f6878828545d4359c7291c729224ba9ed"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Minion/GetHit.fbx",
+      "destination": "Assets/Data/Monsters/Minion/Animations/Default/GetHit.fbx",
+      "guid": "304aaa7cd43c6694d864da65064b823f",
+      "sha256": "eb19a153b5674fcbcb87d3100bdfafb1ddd85a67697f160b03df00ea8b616007"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Minion/Idle.fbx",
+      "destination": "Assets/Data/Monsters/Minion/Animations/Default/Idle.fbx",
+      "guid": "e6ef325f803a6b748980a52025c34c4b",
+      "sha256": "1414651a10f38e729481b8649ca75e5eed5ab08c9671d7c952900351db3c8cc9"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Minion/Minion.controller",
+      "destination": "Assets/Data/Monsters/Minion/Animations/Default/Minion.controller",
+      "guid": "0e05ecb5cb0db58439637f885afefd7d",
+      "sha256": "7f650359f8ab47ffa4418f47dcebb3aa9eb6b0948b0646d444dfcb4c9d668b58"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Minion/Pickup.fbx",
+      "destination": "Assets/Data/Monsters/Minion/Animations/Default/Pickup.fbx",
+      "guid": "1598ab9383bb42a4ca610db6c3da3f44",
+      "sha256": "982e5a9affffd04dfd5409de9f05f4c1a592e9c5b9efe118312d3cc8369596ba"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Minion/Run.fbx",
+      "destination": "Assets/Data/Monsters/Minion/Animations/Default/Run.fbx",
+      "guid": "1279d1621ce7dde489e4070a0cb9b0d9",
+      "sha256": "083710b98f5bc0edea820ee566fae7e4206b3e87322da4663497e3a9d6eb41ec"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Minion/Victory.fbx",
+      "destination": "Assets/Data/Monsters/Minion/Animations/Default/Victory.fbx",
+      "guid": "f394a1cb137a5694e90adf683d4a8b91",
+      "sha256": "43e0e5dcc85ec2cad5486dc3ac75a6c009c0268eea2277d362a1c9f834bb1e3c"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Minion/Walk.fbx",
+      "destination": "Assets/Data/Monsters/Minion/Animations/Default/Walk.fbx",
+      "guid": "065492283c254e946927fbdab3d64170",
+      "sha256": "7f1cf32311eb45e571795959003ac72dec7f6be40c499f0876720c109f86f20c"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Minion/Work_Routine.fbx",
+      "destination": "Assets/Data/Monsters/Minion/Animations/Default/Work_Routine.fbx",
+      "guid": "01cb881071528e045a4a60c8614ab98f",
+      "sha256": "a14f8a7bbe2d017e2eb248687cfc52b5d1a61210f6651228f996241e06f1018a"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Minion/Work_Start.fbx",
+      "destination": "Assets/Data/Monsters/Minion/Animations/Default/Work_Start.fbx",
+      "guid": "af0631485ab509c4194b1b12d4f2fbdc",
+      "sha256": "8be8537f2825b59436dbb45622a7846522efb9230deed83ddeafc5146ceb0b7b"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Warlock/Attack01.fbx",
+      "destination": "Assets/Data/Monsters/Warlock/Animations/Default/Attack01.fbx",
+      "guid": "d2110512e422c1a45b79509e0919368f",
+      "sha256": "9ed9391d0a6c0822aad7c8c9553ddbb0f60ea80eb9a0be322d8a244be07d76c6"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Warlock/Attack02.fbx",
+      "destination": "Assets/Data/Monsters/Warlock/Animations/Default/Attack02.fbx",
+      "guid": "e18304083d8d00d4aa2e6c0b2ca68771",
+      "sha256": "6835d0a4921fed378695576ca481e8d67c511fb1be59dd3cf68085979d8a8cee"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Warlock/Die.fbx",
+      "destination": "Assets/Data/Monsters/Warlock/Animations/Default/Die.fbx",
+      "guid": "b91136846b5a72d4bb97d40bf2ee6148",
+      "sha256": "f0032737af1667e1b6c45e534bb360bc775a6e6b22fe355bbb8c6f90b85d22c6"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Warlock/GetHit.fbx",
+      "destination": "Assets/Data/Monsters/Warlock/Animations/Default/GetHit.fbx",
+      "guid": "fe864be8f30a19348a2fab35f873b5b0",
+      "sha256": "7ff6f4f6e9525d8ddafaa82133b8bc99c175a3748ce06320c50cb10df5ae9374"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Warlock/Idle.fbx",
+      "destination": "Assets/Data/Monsters/Warlock/Animations/Default/Idle.fbx",
+      "guid": "5cee79dd58efe2e40bb7a66ef8db7eb2",
+      "sha256": "946c5efbd31ec145ed0cbbdc26d55cce7439fbe78f7d5e343a81afa6dead33b6"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Warlock/Run.fbx",
+      "destination": "Assets/Data/Monsters/Warlock/Animations/Default/Run.fbx",
+      "guid": "e228b8a3bf5f06d4ba3a394dec1999b8",
+      "sha256": "9170c4ff13333be33df9545921f5cd1b47f527a3991aae870609f7c8aee7270a"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Warlock/Victory.fbx",
+      "destination": "Assets/Data/Monsters/Warlock/Animations/Default/Victory.fbx",
+      "guid": "f70c139b8bb019c48b0ea11b592f39b2",
+      "sha256": "8118d5cd98c2d7056eba833178e80d3665d3b1ff83e7e2e55d0fae8627740776"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Warlock/Walk.fbx",
+      "destination": "Assets/Data/Monsters/Warlock/Animations/Default/Walk.fbx",
+      "guid": "4cb0b4d9f8ec17e4ab82fe8e2d260603",
+      "sha256": "545e5c56cdd9ebc792c79d3dab6f336d3044ae047d8948b15c7ca86092947e8b"
+    },
+    {
+      "source": "Assets/Data/Monster/Animations/Warlock/Warlock.controller",
+      "destination": "Assets/Data/Monsters/Warlock/Animations/Default/Warlock.controller",
+      "guid": "ce1a4945015645f498d791986528a286",
+      "sha256": "c06d6994e5a6e571c11e17fbc930f9e7481ddf2b673ef997df04c2a18c4411e1"
+    },
+    {
+      "source": "Assets/Data/Monster/Battle/Bandwagon.OverrideController",
+      "destination": "Assets/Data/Monsters/Bandwagon/Bandwagon.OverrideController",
+      "guid": "5fd4cde414cd0c945af0f9cced0f827f",
+      "sha256": "7e0a5058d1835cac1dd5438b4e353c0e4071efce920183b7eeea799b7d9f847f"
+    },
+    {
+      "source": "Assets/Data/Monster/Battle/Bandwagon.prefab",
+      "destination": "Assets/Data/Monsters/Bandwagon/Bandwagon.prefab",
+      "guid": "35a8f15e66da431419940fa8eae85843",
+      "sha256": "f1b9fccb7d8f5a19b182cc9e5ce07721c2494744c7a7878fbab12029abb7efb3"
+    },
+    {
+      "source": "Assets/Data/Monster/Battle/Berserker.OverrideController",
+      "destination": "Assets/Data/Monsters/Berserker/Berserker.OverrideController",
+      "guid": "e568484fa82750d4b9d1a89830e83462",
+      "sha256": "acf4da15ad20ce8ea519bf423ac96169d9a004725969b32aabf79aacff4e9174"
+    },
+    {
+      "source": "Assets/Data/Monster/Battle/Berserker.prefab",
+      "destination": "Assets/Data/Monsters/Berserker/Berserker.prefab",
+      "guid": "738c2bddeb2299a49ae6c407b92c2a7e",
+      "sha256": "ace936ff404a6ac0d10de07d78ce6f83cbdb7118d8a83bc913102cc6e32a6183"
+    },
+    {
+      "source": "Assets/Data/Monster/Battle/Drake.OverrideController",
+      "destination": "Assets/Data/Monsters/Drake/Drake.OverrideController",
+      "guid": "89c90d34e6f349e41a73d22613475cf7",
+      "sha256": "15c64352bf6a213bf7bc9eb4699d6737506536ced706fbd2772d3d357af70d15"
+    },
+    {
+      "source": "Assets/Data/Monster/Battle/Drake.prefab",
+      "destination": "Assets/Data/Monsters/Drake/Drake.prefab",
+      "guid": "458a521e65e2a564f918297676e1319e",
+      "sha256": "3fc6ced1941011f109e9945e88ef84d1eb01884d228716f9520575d781d0fd66"
+    },
+    {
+      "source": "Assets/Data/Monster/Battle/Grunt.OverrideController",
+      "destination": "Assets/Data/Monsters/Grunt/Grunt.OverrideController",
+      "guid": "18a67163d15bc8145b662873b6cac4f8",
+      "sha256": "4fcd3156fd65d3d074c39829db54b9c556dd697f8f06b68112bfc6e5c8663979"
+    },
+    {
+      "source": "Assets/Data/Monster/Battle/Grunt.prefab",
+      "destination": "Assets/Data/Monsters/Grunt/Grunt.prefab",
+      "guid": "ec5af99d57cc30e4cb61e5d7c93e52a0",
+      "sha256": "3a5a47e40a01740707a6a66e694988801517f3d98e60cc09b56edaaae5e66e77"
+    },
+    {
+      "source": "Assets/Data/Monster/Battle/HeadHunter.OverrideController",
+      "destination": "Assets/Data/Monsters/HeadHunter/HeadHunter.OverrideController",
+      "guid": "4b73da89df74f084a8f4f4c65782c4b2",
+      "sha256": "c49c5996bd0fa26effee73d40e8d1e24e2da634db590369f96f3fda2ea84a601"
+    },
+    {
+      "source": "Assets/Data/Monster/Battle/HeadHunter.prefab",
+      "destination": "Assets/Data/Monsters/HeadHunter/HeadHunter.prefab",
+      "guid": "4902e1b089cd0a44faed0c03c9de896f",
+      "sha256": "cd3e2d9c4ec24dd2cec8b086c83c0f082335cd9195b03d81040d71f602743cad"
+    },
+    {
+      "source": "Assets/Data/Monster/Battle/HogRider.OverrideController",
+      "destination": "Assets/Data/Monsters/HogRider/HogRider.OverrideController",
+      "guid": "ba1a96ef82239664ca88f314f1533833",
+      "sha256": "05213220e5c0dce233c10baec868d5120f21541717fca8c8b27f8bf817583dae"
+    },
+    {
+      "source": "Assets/Data/Monster/Battle/HogRider.prefab",
+      "destination": "Assets/Data/Monsters/HogRider/HogRider.prefab",
+      "guid": "6a62793001582f948a3e93155952ce02",
+      "sha256": "265f09600c4e13360965480367016e027c5bf4226e85343f8ec0bbd6ccfe7f5a"
+    },
+    {
+      "source": "Assets/Data/Monster/Battle/Minion.OverrideController",
+      "destination": "Assets/Data/Monsters/Minion/Minion.OverrideController",
+      "guid": "6e256dfd07347ac419866415b99f7191",
+      "sha256": "f53fd1b9b3aaef7cc93375b3fc3aa592390c8d5114332bc03f9d6035c96b825b"
+    },
+    {
+      "source": "Assets/Data/Monster/Battle/Minion.prefab",
+      "destination": "Assets/Data/Monsters/Minion/Minion.prefab",
+      "guid": "595d682fed2b199499016448c1b60bfe",
+      "sha256": "6a17b4670a4f6bf3934fee29e18497747c8d14743d7133badbbd75397cf42d19"
+    },
+    {
+      "source": "Assets/Data/Monster/Battle/Warlock.OverrideController",
+      "destination": "Assets/Data/Monsters/Warlock/Warlock.OverrideController",
+      "guid": "492738d794b87904c83374df6cd6ead2",
+      "sha256": "487e065bb35aeb17ccf8c0408ca8dd16504e07beea716d8b84a7e17463bf4c39"
+    },
+    {
+      "source": "Assets/Data/Monster/Battle/Warlock.prefab",
+      "destination": "Assets/Data/Monsters/Warlock/Warlock.prefab",
+      "guid": "4bc9c7fb2096b8b4aa4a4432ce164e67",
+      "sha256": "42ea82a21350cce9c4be81c2c8c7cef8fa4187d03b6506485f87f14c24837ad0"
+    },
+    {
+      "source": "Assets/Data/Monster/Materials/Standard.mat",
+      "destination": "Assets/Data/Monsters/Shared/Materials/Standard.mat",
+      "guid": "5300b04fc173c9b45a547a2995fac3e3",
+      "sha256": "13f35ae8f8aeb268fd516688862e449c773c86fb91628fc8f9209f5fd9ca274c"
+    },
+    {
+      "source": "Assets/Data/Monster/Meshes/BandWagon.fbx",
+      "destination": "Assets/Data/Monsters/Bandwagon/BandWagon.fbx",
+      "guid": "eb5d00b754e058b4490478f7947e90a6",
+      "sha256": "6053e3bb6cce273245a7ffc7b40ab6a42e8453814626b4bb52476ad962eaa146"
+    },
+    {
+      "source": "Assets/Data/Monster/Meshes/Berserker.fbx",
+      "destination": "Assets/Data/Monsters/Berserker/Berserker.fbx",
+      "guid": "c7919f3e43de6e54f98fcd0852160d8e",
+      "sha256": "bcdc747de93c76414dd88443ae644933056ba8033f99a301eb97621a05877fe9"
+    },
+    {
+      "source": "Assets/Data/Monster/Meshes/Drake.fbx",
+      "destination": "Assets/Data/Monsters/Drake/Drake.fbx",
+      "guid": "9d72b52f8aee39d4e80df7f78db4bd77",
+      "sha256": "0c6738a06b20f2a26fcd82a4d2940210126fcf5c090709f053399c7549108f1f"
+    },
+    {
+      "source": "Assets/Data/Monster/Meshes/Grunt.fbx",
+      "destination": "Assets/Data/Monsters/Grunt/Grunt.fbx",
+      "guid": "0ee768bfc7c24b5469d019dc7fa28d97",
+      "sha256": "e575d3735eff1155e43b6b0aa85e71b28f4c561da5c117a21d64bc6e78bd1aba"
+    },
+    {
+      "source": "Assets/Data/Monster/Meshes/HeadHunter.fbx",
+      "destination": "Assets/Data/Monsters/HeadHunter/HeadHunter.fbx",
+      "guid": "0a8310e00fa3d014eb270148ff82e2ed",
+      "sha256": "de873ba9dd24b930fec132d638b9c56784a290230811a9899d7404e385385347"
+    },
+    {
+      "source": "Assets/Data/Monster/Meshes/HogRider.fbx",
+      "destination": "Assets/Data/Monsters/HogRider/HogRider.fbx",
+      "guid": "954e13e2850293041b20976593ba7971",
+      "sha256": "bc385a74ddbcffbf1ebda76c81426dd06f29d54bc20a8075e8d64735cc31f066"
+    },
+    {
+      "source": "Assets/Data/Monster/Meshes/Minion.fbx",
+      "destination": "Assets/Data/Monsters/Minion/Minion.fbx",
+      "guid": "a53d90bd82125054897d4991bba42f99",
+      "sha256": "989ee1db87a707ffa808ebdc185021ac4e8cfa3e5b4395caecb81f23aac05522"
+    },
+    {
+      "source": "Assets/Data/Monster/Meshes/Warlock.fbx",
+      "destination": "Assets/Data/Monsters/Warlock/Warlock.fbx",
+      "guid": "5909c3babe046e344ac0a21783eef175",
+      "sha256": "9fea46a6a647934368e383eeaee0b240f1c261b6c0969253068f0d7e37c806e4"
+    },
+    {
+      "source": "Assets/Data/Monster/Prefabs/Bandwagon Standard.prefab",
+      "destination": "Assets/Data/Monsters/Bandwagon/Prefabs/Bandwagon Standard.prefab",
+      "guid": "576727d6523c5844892b9acee18be7ec",
+      "sha256": "d3edef1d7afdefe4e60a2fac9f0a4697e5dfe5fe783229abfcdb118e31d0e493"
+    },
+    {
+      "source": "Assets/Data/Monster/Prefabs/Berserker Standard.prefab",
+      "destination": "Assets/Data/Monsters/Berserker/Prefabs/Berserker Standard.prefab",
+      "guid": "4e6c3ed9cff321f48a712d0c770980a9",
+      "sha256": "e45647ca1f4cb954418823442a264bf5a65fb9b486446006f69182de70b3a5d5"
+    },
+    {
+      "source": "Assets/Data/Monster/Prefabs/Drake Standard.prefab",
+      "destination": "Assets/Data/Monsters/Drake/Prefabs/Drake Standard.prefab",
+      "guid": "2bff6d096454eb142a933ef6426006aa",
+      "sha256": "4c208be206f2080abce5d7355d01aa79005b5ad27eb097af50e3f694fec181cb"
+    },
+    {
+      "source": "Assets/Data/Monster/Prefabs/Grunt Standard.prefab",
+      "destination": "Assets/Data/Monsters/Grunt/Prefabs/Grunt Standard.prefab",
+      "guid": "9e66bfab9575da44e892a1c4802ffe60",
+      "sha256": "fe5c7980b09943a06e40f5c1e73ba4ea7a97a2475bf0f7e5afa6461c152fe5b5"
+    },
+    {
+      "source": "Assets/Data/Monster/Prefabs/HeadHunter Standard.prefab",
+      "destination": "Assets/Data/Monsters/HeadHunter/Prefabs/HeadHunter Standard.prefab",
+      "guid": "0009ef58799e11645bb3c52c604bedac",
+      "sha256": "f7c265c654fd557bf0fddcd9467abce1c9de3db808c55e6744c200fc7b66bf57"
+    },
+    {
+      "source": "Assets/Data/Monster/Prefabs/HogRider Standard.prefab",
+      "destination": "Assets/Data/Monsters/HogRider/Prefabs/HogRider Standard.prefab",
+      "guid": "7b7bf2e1f6ce93a4d85da5f7adbd6cfb",
+      "sha256": "bfeda8fd9d093644a09d41d21219cbaacc11d5dd92ec5abbd4f6df47fbb6b312"
+    },
+    {
+      "source": "Assets/Data/Monster/Prefabs/Minion Standard.prefab",
+      "destination": "Assets/Data/Monsters/Minion/Prefabs/Minion Standard.prefab",
+      "guid": "e7812492f5665834fa1945d0c1dabce7",
+      "sha256": "de854558a0df4b1a02007c248117506848f868330824c651f996ac1b51664dc0"
+    },
+    {
+      "source": "Assets/Data/Monster/Prefabs/Warlock Standard.prefab",
+      "destination": "Assets/Data/Monsters/Warlock/Prefabs/Warlock Standard.prefab",
+      "guid": "0f608abc8e090b449b1c9742ffc04674",
+      "sha256": "f80c9666ad282d50d76c438710dbaf393b29e51d3e5194346c943d3d7f4a1a7a"
+    },
+    {
+      "source": "Assets/Data/Monster/Textures/RegularTexture.png",
+      "destination": "Assets/Data/Monsters/Shared/Texture/RegularTexture.png",
+      "guid": "6c13c9f155f07da4fa6c19b2ebc3bc59",
+      "sha256": "60e4cee1155705322eb1e3c8dfb44352205145478b3a499ed439e8b7711293ce"
+    }
+  ],
+  "names": [
+    "Bandwagon",
+    "Berserker",
+    "Drake",
+    "Grunt",
+    "HeadHunter",
+    "HogRider",
+    "Minion",
+    "Warlock"
+  ]
+}

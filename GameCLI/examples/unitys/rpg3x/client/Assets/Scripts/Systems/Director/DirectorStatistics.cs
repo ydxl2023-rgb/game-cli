@@ -9,6 +9,9 @@ using Oathx.Sql;
 /// <summary>Read the committed village and the incoming battle snapshot in one save transaction.</summary>
 internal sealed class DirectorStatistics
 {
+    /// <summary>Calendar date of the last committed village clock.</summary>
+    internal long calendarDay { get; private set; }
+
     /// <summary>Calendar shared with Home.</summary>
     private readonly WorldTimeConfigure calendar;
 
@@ -40,7 +43,9 @@ internal sealed class DirectorStatistics
     /// <summary>Refresh the task bar at dawn or nightfall even without a new dispatch.</summary>
     public bool SetShift(long elapsedRaw)
     {
-        bool next = new WorldClock(calendar, f64.FromRaw(elapsedRaw)).time.phase == WorldDayPhase.Night;
+        var time = CalendarAt(elapsedRaw);
+        calendarDay = time.totalMinutes / 1440;
+        bool next = time.phase == WorldDayPhase.Night;
         bool changed = next != night;
         night = next;
         context.Set("nightfall", new ExpressionValue(changed && night));
@@ -102,7 +107,7 @@ internal sealed class DirectorStatistics
     public void Update(ISqlSession session, HomeWorldCheckpoint world, CampfireRules fire,
         IReadOnlyDictionary<int, TaskData> tasks)
     {
-        var time = new WorldClock(calendar, f64.FromRaw(world.elapsedRaw)).time;
+        var time = CalendarAt(world.elapsedRaw);
         minute = time.totalMinutes;
         day = fire.Day(minute);
 
@@ -176,6 +181,14 @@ internal sealed class DirectorStatistics
         Set("wood", counts.GetInt64("wood"));
         Set("diamonds", counts.GetInt64("diamonds"));
         Set("gold", counts.GetInt64("gold"));
+    }
+
+    /// <summary>Convert the saved simulation duration using the same season offset as Home.</summary>
+    /// <param name="elapsedRaw">Elapsed fixed-point seconds.</param>
+    /// <returns>Absolute calendar time.</returns>
+    internal WorldTime CalendarAt(long elapsedRaw)
+    {
+        return new WorldClock(calendar, f64.FromRaw(elapsedRaw)).time;
     }
 
     /// <summary>Record only observed transitions, before the checkpoint replaces the fallen list.</summary>

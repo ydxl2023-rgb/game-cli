@@ -143,6 +143,29 @@ namespace Oathx.Pathfinder
             return Free(except, x, z, x, z);
         }
 
+        /// <summary>Check the actual discs instead of reserving square blocks of cells.</summary>
+        internal bool CanStand(int id, F64Vector3D point, f64 radius)
+        {
+            foreach (var other in entries.Values)
+            {
+                if (other.identity == id)
+                    continue;
+
+                var distance = radius + other.agent.bodyRadius;
+                var offset = point - other.agent.position;
+                if (offset.X * offset.X + offset.Z * offset.Z < distance * distance)
+                    return false;
+            }
+
+            return true;
+        }
+
+        /// <summary>Large bodies need clearance-aware paths instead of point-agent shortcuts.</summary>
+        private bool Wide(Entry entry)
+        {
+            return entry.agent.bodyRadius + entry.agent.bodyRadius > map.cellSize;
+        }
+
         /// <summary>Register an agent at an unoccupied cell; only this crowd may advance its follower.</summary>
         /// <param name="id">Unique stable agent identifier.</param>
         /// <param name="x">Initial cell column.</param>
@@ -202,7 +225,7 @@ namespace Oathx.Pathfinder
         /// <summary>Join the field at the end of any already reserved movement segment.</summary>
         internal bool TryFollowFlow(int id)
         {
-            if (!entries.TryGetValue(id, out var entry))
+            if (!entries.TryGetValue(id, out var entry) || Wide(entry))
                 return false;
 
             var cell = entry.moving ? entry.next : new GridCell(entry.agent.cellX, entry.agent.cellZ);
@@ -320,9 +343,18 @@ namespace Oathx.Pathfinder
                     int z = entry.agent.cellZ;
                     int nx = entry.moving ? entry.next.x : x;
                     int nz = entry.moving ? entry.next.z : z;
-                    if (cell.x >= Math.Min(x, nx) && cell.x <= Math.Max(x, nx) &&
-                        cell.z >= Math.Min(z, nz) && cell.z <= Math.Max(z, nz))
+                    int dx = Math.Max(0, Math.Max(Math.Min(x, nx) - cell.x, cell.x - Math.Max(x, nx)));
+                    int dz = Math.Max(0, Math.Max(Math.Min(z, nz) - cell.z, cell.z - Math.Max(z, nz)));
+                    if (dx == 0 && dz == 0)
                         return false;
+
+                    if (Wide(entry))
+                    {
+                        var gapX = map.cellSize * f64.Ratio(Math.Max(0, 2 * dx - 1), 2);
+                        var gapZ = map.cellSize * f64.Ratio(Math.Max(0, 2 * dz - 1), 2);
+                        if (gapX * gapX + gapZ * gapZ < entry.agent.bodyRadius * entry.agent.bodyRadius)
+                            return false;
+                    }
                 }
             }
             obstacles.SetObstacle(owner, cells);
@@ -357,7 +389,8 @@ namespace Oathx.Pathfinder
                     {
                         remaining = entry.agent.AdvanceDistance(remaining);
                         if (entry.safeStop.HasValue && map.TryWorldToCell(entry.agent.position, out int cx, out int cz)
-                            && Free(pair.Key, cx, cz, cx, cz, false))
+                            && Free(pair.Key, cx, cz, cx, cz, false)
+                            && CanStand(pair.Key, entry.agent.position, entry.agent.bodyRadius))
                             entry.safeStop = entry.agent.position;
                         if (entry.agent.needsPath)
                             entry.moving = false;
@@ -437,7 +470,7 @@ namespace Oathx.Pathfinder
                             }
 
                             var start = new GridCell(x, z);
-                            if (target > entry.index)
+                            if (target > entry.index && !Wide(entry))
                             {
                                 var endpoint = entry.route.cells[target];
                                 if ((entry.safeStop.HasValue || Free(pair.Key, x, z, endpoint.x, endpoint.z,
@@ -455,6 +488,16 @@ namespace Oathx.Pathfinder
                             }
                         }
                         next = entry.route.cells[entry.index];
+                    }
+
+                    if (Wide(entry) && (!obstacles.Fits(next.x, next.z, entry.agent.bodyRadius)
+                        || !obstacles.Fits(x, next.z, entry.agent.bodyRadius)
+                        || !obstacles.Fits(next.x, z, entry.agent.bodyRadius)))
+                    {
+                        entry.route = null;
+                        entry.retry = f64.Zero;
+
+                        break;
                     }
 
                     if (obstacles.CanTraverse(x, z, next.x, next.z)
@@ -484,7 +527,7 @@ namespace Oathx.Pathfinder
                             continue;
 
                         if (!entry.following && entry.weight > 0 && entry.waiting == f64.Zero
-                            && TrySideStep(pair.Key, entry, next))
+                            && !Wide(entry) && TrySideStep(pair.Key, entry, next))
                             continue;
 
                         waitCount++;
@@ -506,7 +549,7 @@ namespace Oathx.Pathfinder
                                 int nx = x + (turn == 0 ? 1 : turn == 1 ? -1 : 0);
                                 int nz = z + (turn == 2 ? 1 : turn == 3 ? -1 : 0);
                                 if ((nx == next.x && nz == next.z) || !obstacles.CanTraverse(x, z, nx, nz) ||
-                                    !Free(pair.Key, x, z, nx, nz))
+                                    !obstacles.Fits(nx, nz, entry.agent.bodyRadius) || !Free(pair.Key, x, z, nx, nz))
                                     continue;
                                 Move(pair.Key, entry, new GridCell(nx, nz));
                                 entry.route = null;
@@ -534,20 +577,25 @@ namespace Oathx.Pathfinder
             entries[id].weight = weight;
         }
 
-        /// <summary>Keep route segments intact and distribute residual overlap to resting units.</summary>
+        /// <summary>Resolve planar disc overlap without replacing an active route.</summary>
         private void Separate(f64 deltaTime)
         {
             buckets.Clear();
+            var largest = f64.Zero;
+            var fallback = f64.Min(map.cellSize, f64.Ratio(3, 5)) * f64.Ratio(1, 2);
             foreach (var pair in entries)
             {
                 var unit = pair.Value;
                 unit.agent.separated = false;
                 unit.neighbor = null;
                 unit.correction = F64Vector3D.Zero;
-                if (unit.weight == 0 || unit.safeStop.HasValue || unit.moving || unit.active)
+                if (unit.weight == 0 || unit.safeStop.HasValue
+                    || unit.agent.bodyRadius == f64.Zero && (unit.moving || unit.active))
                     continue;
 
-                int key = unit.agent.cellZ * map.width + unit.agent.cellX;
+                map.TryWorldToCell(unit.agent.position, out int x, out int z);
+                largest = f64.Max(largest, f64.Max(fallback, unit.agent.bodyRadius));
+                int key = z * map.width + x;
                 buckets.TryGetValue(key, out unit.neighbor);
                 buckets[key] = unit;
             }
@@ -555,18 +603,19 @@ namespace Oathx.Pathfinder
             if (buckets.Count == 0)
                 return;
 
-            var spacing = f64.Min(map.cellSize, f64.Ratio(3, 5));
             foreach (var pair in entries)
             {
                 var unit = pair.Value;
-                if (unit.weight == 0 || unit.weight == int.MaxValue || unit.safeStop.HasValue || unit.moving || unit.active)
+                if (unit.weight == 0 || unit.weight == int.MaxValue || unit.safeStop.HasValue
+                    || unit.agent.bodyRadius == f64.Zero && (unit.moving || unit.active))
                     continue;
 
-                int x = unit.agent.cellX;
-                int z = unit.agent.cellZ;
-                for (int row = z - 1; row <= z + 1; row++)
+                map.TryWorldToCell(unit.agent.position, out int x, out int z);
+                var radius = unit.agent.bodyRadius > f64.Zero ? unit.agent.bodyRadius : fallback;
+                int reach = f64.CeilToInt((radius + largest) / map.cellSize);
+                for (int row = Math.Max(0, z - reach); row <= Math.Min(map.height - 1, z + reach); row++)
                 {
-                    for (int col = Math.Max(0, x - 1); col <= Math.Min(map.width - 1, x + 1); col++)
+                    for (int col = Math.Max(0, x - reach); col <= Math.Min(map.width - 1, x + reach); col++)
                     {
                         buckets.TryGetValue(row * map.width + col, out var other);
                         for (; other != null; other = other.neighbor)
@@ -575,6 +624,9 @@ namespace Oathx.Pathfinder
                                 continue;
 
                             var offset = unit.agent.position - other.agent.position;
+                            offset = new F64Vector3D(offset.X, f64.Zero, offset.Z);
+                            var otherRadius = other.agent.bodyRadius > f64.Zero ? other.agent.bodyRadius : fallback;
+                            var spacing = radius + otherRadius;
                             var square = F64Vector3D.LengthSqr(offset);
                             if (square >= spacing * spacing)
                                 continue;
@@ -585,7 +637,7 @@ namespace Oathx.Pathfinder
                             else
                                 offset = offset * (f64.One / length);
 
-                            var share = unit.weight == other.weight ? f64.Ratio(1, 2) : f64.One;
+                            var share = unit.weight == other.weight ? otherRadius / spacing : f64.One;
                             unit.correction += offset * ((spacing - length) * share);
                         }
                     }
@@ -603,7 +655,7 @@ namespace Oathx.Pathfinder
                 if (length < f64.Ratio(1, 1000))
                     continue;
 
-                var limit = f64.Min(deltaTime * f64.FromInt(2), spacing * f64.Ratio(1, 3));
+                var limit = f64.Min(deltaTime * f64.FromInt(2), f64.Max(fallback, unit.agent.bodyRadius) * f64.Ratio(2, 3));
                 if (length > limit)
                     delta = delta * (limit / length);
 
@@ -619,13 +671,29 @@ namespace Oathx.Pathfinder
             if (!map.TryWorldToCell(point, out int nx, out int nz))
                 return false;
 
-            int x = unit.agent.cellX;
-            int z = unit.agent.cellZ;
+            map.TryWorldToCell(unit.agent.position, out int x, out int z);
+            if (unit.agent.bodyRadius > f64.Zero && !obstacles.Fits(point, nx, nz, unit.agent.bodyRadius))
+                return false;
+
             if ((nx != x || nz != z) && (!obstacles.CanTraverse(x, z, nx, nz)
                 || !Free(unit.identity, x, z, nx, nz, false, false, true)))
                 return false;
 
-            unit.agent.SetFreePosition(new F64Vector3D(point.X, map.GetHeight(nx, nz), point.Z));
+            point = new F64Vector3D(point.X, map.GetHeight(nx, nz), point.Z);
+            if (unit.moving)
+            {
+                if (nx != x || nz != z)
+                    return false;
+
+                unit.agent.Steer(point);
+
+                return true;
+            }
+
+            if (unit.active && (nx != x || nz != z))
+                return false;
+
+            unit.agent.SetFreePosition(point);
             unit.agent.separated = true;
 
             return true;
@@ -668,6 +736,11 @@ namespace Oathx.Pathfinder
             var entry = entries[id];
             if (entry.safeStop.HasValue)
             {
+                var point = entry.agent.position;
+                if (map.TryWorldToCell(point, out int x, out int z) && obstacles.Fits(point, x, z, entry.agent.bodyRadius)
+                    && CanStand(id, point, entry.agent.bodyRadius) && Free(id, x, z, x, z, false))
+                    entry.safeStop = point;
+
                 entry.agent.SetFreePosition(entry.safeStop.Value);
                 entry.safeStop = null;
             }
@@ -936,7 +1009,7 @@ namespace Oathx.Pathfinder
         {
             totalSearches++;
             var path = finder.detail.FindPath(entry.agent.cellX, entry.agent.cellZ,
-                goal.x, goal.z, null, null, occupiedCells);
+                goal.x, goal.z, null, null, occupiedCells, entry.agent.bodyRadius);
             if (path.status != PathStatus.Success)
                 return false;
 
@@ -969,7 +1042,10 @@ namespace Oathx.Pathfinder
                     continue;
                 budget--;
                 totalSearches++;
-                var path = finder.FindPath(entry.agent.cellX, entry.agent.cellZ, entry.goal.x, entry.goal.z);
+                var path = Wide(entry)
+                    ? finder.detail.FindPath(entry.agent.cellX, entry.agent.cellZ, entry.goal.x, entry.goal.z,
+                        null, null, null, entry.agent.bodyRadius)
+                    : finder.FindPath(entry.agent.cellX, entry.agent.cellZ, entry.goal.x, entry.goal.z);
                 entry.retry = f64.One;
                 if (path.status == PathStatus.Success)
                 {

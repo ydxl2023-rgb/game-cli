@@ -2,6 +2,12 @@
 
 标准定点网格 A*，不依赖 Unity NavMesh。版本 0.1.0，Unity 2022.3。
 
+## 单位半径
+
+通过 `PathfinderService.AddAgent` 或 `TryAddAgent` 传入可选的 `radius`，单位为世界单位。正半径会启用局部分离。已注册的单位可通过 `GetBodyRadius(id)` 查询，候选站位用 `CanStand` 检查。默认值 0 保留旧调用的单格预约和原有分离规则。
+
+直径超过一格的单位使用带净空检查的 A*，避开过窄的门和转角。普通单位保留流场及路径平滑。移动时允许短暂穿插，停止后按双方半径之和分离。建筑仍使用网格硬阻挡。
+
 ## 包结构
 
 - `Runtime` / `oathx.pathfinder`：纯 C#，只依赖 `oathx.maths`，禁止 UnityEngine 引用。

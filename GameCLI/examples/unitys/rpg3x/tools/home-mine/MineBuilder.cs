@@ -219,7 +219,8 @@ public static class MineBuilder
             var machine=controller.layers[0].stateMachine;
             void Clip(string phase,string file,float speed)
             {
-                var motion=AssetDatabase.LoadAllAssetsAtPath("Assets/Data/Monster/Animations/Minion/"+file+".fbx")
+                var motion=AssetDatabase.LoadAllAssetsAtPath(
+                    "Assets/Data/Monsters/Minion/Animations/Default/"+file+".fbx")
                     .OfType<AnimationClip>().First(c=>!c.name.StartsWith("__preview"));
                 var state=machine.AddState(phase,new Vector3(300,50*machine.states.Length,0));
                 state.motion=motion;
@@ -328,7 +329,7 @@ public static class MineBuilder
             loads.GetArrayElementAtIndex(i).objectReferenceValue=pile;
         }
 
-        var prefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Data/Monster/Battle/Minion.prefab");
+        var prefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Data/Monsters/Minion/Minion.prefab");
         var worker=(GameObject)PrefabUtility.InstantiatePrefab(prefab,scene);
         worker.name="GoldWorker";
         worker.transform.SetParent(station,false);

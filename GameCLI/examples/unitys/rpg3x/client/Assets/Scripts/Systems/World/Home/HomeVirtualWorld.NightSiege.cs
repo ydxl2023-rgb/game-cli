@@ -104,7 +104,7 @@ public abstract partial class PartyVirtualWorld
         if (!TryPrepareWave(nightGroup, random, out var points))
             return;
 
-        SpawnWave(nightGroup, random, points, false, true);
+        SpawnWave(nightGroup, points, false, true);
         spawnRandom = random;
         nextSiegeMinute = minute + fire.nightSiege.intervalMinutes;
         eventRevision++;

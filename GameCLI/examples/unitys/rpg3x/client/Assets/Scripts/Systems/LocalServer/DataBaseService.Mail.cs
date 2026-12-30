@@ -101,7 +101,9 @@ public sealed partial class DataBaseService
             bool trading = DirectorSystem.IsOpen(shop, progress);
             if (trading)
             {
-                Trade(session, request, result, stories, shop, staffed, wood - locked, ref gold);
+                bool needsWages = current == lumber.id
+                    && lumber.job.costs.Any(cost => cost.id == products.gold && cost.number > gold);
+                Trade(session, request, result, stories, shop, staffed, needsWages, wood - locked, ref gold);
 
                 if (shop.businessAfter == 0 || progress.TryGetValue(shop.businessAfter, out var gate) && gate.claimed)
                     ServeShops(session, request, result, shop.businesses, ref gold);
@@ -116,11 +118,15 @@ public sealed partial class DataBaseService
             session.Execute("UPDATE village_mail SET stage=3 WHERE stage=2 AND due>0 AND due<=?", now);
             if (request.action == MailAction.RequestSalary)
             {
-                session.Execute("INSERT OR REPLACE INTO village_mail(id,stage,sent,gold)"
-                    + " SELECT -h.id,0,?,? FROM server_hero h LEFT JOIN hero_wallet w ON w.hero_id=h.id"
-                    + " WHERE h.id=? AND h.unlocked=1 AND h.recruit_task_id>0 AND COALESCE(w.coins,?)<?"
+                int hero = -(int)request.id;
+                long posted = session.Execute("INSERT OR REPLACE INTO village_mail(id,stage,sent,gold)"
+                    + " SELECT -h.id,0,?,-p.due FROM server_hero h JOIN hero_payroll p ON p.hero_id=h.id"
+                    + " WHERE h.id=? AND h.unlocked=1 AND h.recruit_task_id>0 AND p.due>0"
                     + " AND NOT EXISTS(SELECT 1 FROM village_mail WHERE id=-h.id AND stage<>3)",
-                    request.villageMinute, -mealSupply.salary, -(int)request.id, mealSupply.startingGold, mealSupply.mealFee);
+                    request.villageMinute, hero);
+
+                if (posted == 1)
+                    session.Execute("UPDATE hero_payroll SET due=0 WHERE hero_id=?", hero);
             }
             else if (request.action == MailAction.PaySalary)
             {
@@ -131,10 +137,11 @@ public sealed partial class DataBaseService
                 foreach (var story in stories.Values)
                 {
                     if (story.mailType != VillageMailType.Approval)
-                        session.Execute("UPDATE village_mail SET stage=3 WHERE stage=0 AND id=?", story.letterId);
+                        result.collectedCount += session.Execute(
+                            "UPDATE village_mail SET stage=3 WHERE stage=0 AND id=?", story.letterId);
                 }
 
-                session.Execute("UPDATE village_mail SET stage=1 WHERE stage=0");
+                result.collectedCount += session.Execute("UPDATE village_mail SET stage=1 WHERE stage=0");
             }
             else if (trading && request.action == MailAction.Approve)
             {
@@ -178,11 +185,16 @@ public sealed partial class DataBaseService
             result.order = trading ? ReadOrder(session) : new VillageOrder { stage = CustomerStage.Away };
             result.balances.Add(new TaskResource { id = 70001, number = gold });
             result.balances.Add(new TaskResource { id = woodId, number = wood });
-            var recruits = session.Query("SELECT h.id,h.recruit_task_id,COALESCE(w.coins,?) AS coins"
-                + " FROM server_hero h LEFT JOIN hero_wallet w ON w.hero_id=h.id WHERE h.unlocked=1 AND h.recruit_task_id>0",
-                mealSupply.startingGold).ToDictionary(row => Int(row, "id"));
+            var recruits = session.Query("SELECT h.id,h.recruit_task_id,COALESCE(w.coins,?) AS coins,"
+                + "p.day+CASE WHEN p.due>0 THEN 0 ELSE 1 END AS pay_day FROM server_hero h"
+                + " LEFT JOIN hero_wallet w ON w.hero_id=h.id JOIN hero_payroll p ON p.hero_id=h.id"
+                + " WHERE h.unlocked=1 AND h.recruit_task_id>0", mealSupply.startingGold)
+                .ToDictionary(row => Int(row, "id"));
             foreach (var pair in recruits)
+            {
                 result.wallets.Add(pair.Key, pair.Value.GetInt64("coins"));
+                result.payDays.Add(pair.Key, pair.Value.GetInt64("pay_day"));
+            }
 
             foreach (var row in session.Query("SELECT * FROM village_mail ORDER BY sent DESC,id"))
             {
@@ -206,6 +218,9 @@ public sealed partial class DataBaseService
                     continue;
                 }
 
+                if (!stories.ContainsKey(id) && !Enum.IsDefined(typeof(VillageLetter), id))
+                    continue;
+
                 if (stories.TryGetValue(id, out var definition) ? !DirectorSystem.IsOpen(definition, progress) : !trading)
                     continue;
 
@@ -223,8 +238,44 @@ public sealed partial class DataBaseService
                 });
             }
 
+            result.accounts = ReadAccounts(session, request.villageMinute / 1440);
+
             return result;
         });
+    }
+
+    /// <summary>Prorate the first day and leave legacy pay letters intact without retroactive grants.</summary>
+    /// <param name="session">Active login or hire transaction.</param>
+    /// <param name="minute">Committed village time.</param>
+    private static void StartPayroll(ISqlSession session, long minute)
+    {
+        var rows = session.Query("SELECT h.id,h.config,h.level,m.sent FROM server_hero h"
+            + " LEFT JOIN village_mail m ON m.id=-h.id WHERE h.unlocked=1 AND h.recruit_task_id>0"
+            + " AND NOT EXISTS(SELECT 1 FROM hero_payroll p WHERE p.hero_id=h.id)");
+
+        foreach (var row in rows)
+        {
+            int wage = HeroGrowth.Get(Int(row, "config"), Int(row, "level")).Salary;
+            long due = (wage * (1440 - minute % 1440) + 1439) / 1440;
+            session.Execute("INSERT INTO hero_payroll VALUES(?,?,?)", Int(row, "id"), minute / 1440,
+                row.IsNull("sent") ? due : 0L);
+        }
+    }
+
+    /// <summary>Keep unpaid days separate from the immutable amount already in the mailbox.</summary>
+    /// <param name="session">Current village save.</param>
+    /// <param name="day">Absolute date of the simulation.</param>
+    private static void AccruePayroll(ISqlSession session, long day)
+    {
+        var rows = session.Query("SELECT h.id,h.config,h.level FROM server_hero h"
+            + " JOIN hero_payroll p ON p.hero_id=h.id WHERE h.unlocked=1 AND h.recruit_task_id>0 AND p.day<?", day);
+
+        foreach (var row in rows)
+        {
+            int wage = HeroGrowth.Get(Int(row, "config"), Int(row, "level")).Salary;
+            session.Execute("UPDATE hero_payroll SET due=due+(?-day)*?,day=? WHERE hero_id=?",
+                day, wage, day, Int(row, "id"));
+        }
     }
 
     /// <summary>Transfer only the amount recorded on the collected request, once.</summary>
@@ -242,6 +293,7 @@ public sealed partial class DataBaseService
             session.Execute("UPDATE village_mail SET stage=3 WHERE id=?", id);
             session.Execute("INSERT INTO hero_wallet VALUES(?,?) ON CONFLICT(hero_id) DO UPDATE SET coins=coins+?",
                 -id, mealSupply.startingGold + amount, amount);
+            RecordTrade(session, request.villageMinute / 1440, 0, 0, -amount);
 
             return AddResource(session, mealSupply.currencyId, -amount);
         }

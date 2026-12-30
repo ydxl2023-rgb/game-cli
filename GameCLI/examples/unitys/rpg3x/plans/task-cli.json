@@ -1,0 +1,32 @@
+{
+  "plan": "开发任务工具接入",
+  "tasks": [
+    {
+      "id": "CLI-01",
+      "title": "创建 C# 本地开发任务库",
+      "description": "为每个项目建立单独的 SQLite 文件，支持 JSON 计划、依赖和四阶段状态。",
+      "priority": 30,
+      "acceptance": "Release 构建无错误，重复导入不重置进度，依赖不完整时整批拒绝。"
+    },
+    {
+      "id": "CLI-02",
+      "title": "验证并发领取和中断恢复",
+      "description": "验证并发领取、测试退回、暂停、接手、操作历史以及大批任务。",
+      "priority": 20,
+      "dependsOn": [
+        "CLI-01"
+      ],
+      "acceptance": "两名执行者只有一名领到同一项。重启后能找回负责人、状态和验收记录，独立项目数据互不影响。"
+    },
+    {
+      "id": "CLI-03",
+      "title": "将任务入口接入 rpg3x",
+      "description": "在项目目录提供 tasks.ps1 入口并记录使用方式，确保任务库和游戏存档各自独立。",
+      "priority": 10,
+      "dependsOn": [
+        "CLI-02"
+      ],
+      "acceptance": "能从项目入口查看计划和历史，数据库通过完整性检查，Git 忽略数据库，游戏存档未改变。"
+    }
+  ]
+}

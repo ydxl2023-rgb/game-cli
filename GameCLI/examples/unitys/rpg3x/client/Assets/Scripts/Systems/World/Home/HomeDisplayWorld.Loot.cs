@@ -66,6 +66,9 @@ public sealed partial class HomeDisplayWorld
     private ParticleSystem lootBurst;
     private const float groundTime = 3f;
 
+    /// <summary>Restore the ordinary movement caption after the item reaches the chief.</summary>
+    private string marchCaption;
+
     private sealed class LootIcon
     {
         public SpriteRenderer image;
@@ -476,7 +479,11 @@ public sealed partial class HomeDisplayWorld
     private Mesh ingots;
 
     /// <summary>Only the chief can collect the objective. Keep the field live until the pickup reaches him.</summary>
-    internal bool CollectCargo(LevelWorld level, string name, float deltaTime)
+    /// <param name="level">Live encounter and pickup position.</param>
+    /// <param name="rule">Configured cargo name and sprite.</param>
+    /// <param name="deltaTime">Render step in seconds.</param>
+    /// <returns>True only after the flight has finished.</returns>
+    internal bool CollectCargo(LevelWorld level, TaskParameters rule, float deltaTime)
     {
         if (cargo == null)
         {
@@ -486,9 +493,15 @@ public sealed partial class HomeDisplayWorld
             cargo.peak = 1.25f;
             cargo.tilt = 32f;
             ShowLootShell(cargo);
-            ShowIngots(cargo);
-            encounterStatus.text = "靠近拾取" + name;
-            marchButton.gameObject.SetActive(false);
+            if (string.IsNullOrEmpty(rule.cargoIcon))
+                ShowIngots(cargo);
+            else
+                LoadLootSprite(cargo, rule.cargoIcon);
+
+            encounterStatus.text = CommonText.Get(Config.Excel.LEVEL_CARGO_GOAL, rule.monsterCargo);
+            marchCaption = ActionLabel(marchButton).text;
+            ActionLabel(marchButton).text = CommonText.Get(Config.Excel.LEVEL_CARGO_COLLECT);
+            marchButton.gameObject.SetActive(true);
         }
 
         cargo.age += deltaTime;
@@ -507,7 +520,7 @@ public sealed partial class HomeDisplayWorld
         }
 
         ClearCargo();
-        ShowFieldResult("已拾取" + name);
+        ShowFieldResult(CommonText.Get(Config.Excel.LEVEL_CARGO_PICKED, rule.monsterCargo));
 
         return true;
     }
@@ -552,6 +565,12 @@ public sealed partial class HomeDisplayWorld
     {
         if (cargo == null)
             return;
+
+        if (marchButton)
+        {
+            marchButton.gameObject.SetActive(false);
+            ActionLabel(marchButton).text = marchCaption;
+        }
 
         DestroyFieldIcon(cargo);
         Object.Destroy(ingots);

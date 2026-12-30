@@ -247,6 +247,7 @@ public static class WorldEventConfiguration
         return new WorldSpawnCandidate
         {
             characterId = characterId,
+            bodyRadius = ToFixed(character.BodyRadius),
             power = character.ProfessionType switch
             {
                 1 => BattlePower.Rage,

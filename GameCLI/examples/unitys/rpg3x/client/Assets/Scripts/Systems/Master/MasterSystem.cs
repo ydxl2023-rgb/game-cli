@@ -54,6 +54,7 @@ public sealed class MasterSystem : RuntimeSystem
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
         master.homeWorld = response.checkpoint;
         master.kitchenRequest = response.kitchenRequest;
+        master.accounts = response.accounts;
 
         if (response.scheduledTasks != null)
         {

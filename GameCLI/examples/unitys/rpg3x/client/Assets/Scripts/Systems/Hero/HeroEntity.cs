@@ -9,8 +9,52 @@ using Newtonsoft.Json.Linq;
 /// </summary>
 public sealed class HeroEntity : UnitEntity
 {
-    /// <summary>Last committed village satiety, from zero to one hundred.</summary>
-    public int satiety { get; internal set; } = TownProducts.current?.initial ?? 80;
+    /// <summary>Committed appetite before the next simulation step.</summary>
+    internal HeroNutrition nutrition
+    { get; set; }
+
+    /// <summary>Growth row for the current specialization and level.</summary>
+    public Config.HeroGrowth growth
+    {
+        get
+        {
+            return HeroGrowth.Get(configurationId, level);
+        }
+    }
+
+    /// <summary>Maximum satiety in whole points.</summary>
+    public int satietyMax
+    {
+        get
+        {
+            return growth.Capacity;
+        }
+    }
+
+    /// <summary>Percentage used by the town report for off-duty heroes.</summary>
+    public int satietyPercent
+    {
+        get
+        {
+            return nutrition == null ? TownProducts.current.initial : nutrition.Percent();
+        }
+    }
+
+    /// <summary>Satiety in whole points, including heroes still awaiting deployment.</summary>
+    public int satiety
+    {
+        get
+        {
+            if (nutrition == null)
+                return (satietyMax * TownProducts.current.initial) / 100;
+
+            return (int)((long)nutrition.units * satietyMax / nutrition.capacity);
+        }
+    }
+
+    /// <summary>Permanent rating independent of temporary combat modifiers.</summary>
+    public int combatPower
+    { get; private set; }
 
     /// <summary>
     /// Current persistent progression level.
@@ -387,7 +431,7 @@ public sealed class HeroEntity : UnitEntity
         if (progress.level != level)
         {
             var properties = CreateProperties(progress.level, progress.experience);
-            ApplyStoredAttributes(properties, equipment, talents);
+            combatPower = ApplyStoredAttributes(properties, equipment, talents);
             attrs = properties;
             currentLevel = progress.level;
         }
@@ -523,6 +567,19 @@ public sealed class HeroEntity : UnitEntity
         }
     }
 
+    /// <summary>Decode a candidate property using the legacy final-value rounding.</summary>
+    /// <param name="values">Candidate container.</param>
+    /// <param name="identity">Property identity.</param>
+    /// <returns>Unscaled rounded final value.</returns>
+    internal static decimal ReadStoredValue(Oathx.Entity.Property[] values, UnitProperty identity)
+    {
+        var property = values[(int)identity];
+        decimal value = (property.baseValue + property.addValue) * (1 + property.mulValue / 100m)
+            / GetPropertyScale(identity);
+
+        return Math.Floor(value * 100m + 0.5m) / 100m;
+    }
+
     /// <summary>
     /// Prepare every child and property before atomically replacing the owned graph.
     /// </summary>
@@ -536,7 +593,7 @@ public sealed class HeroEntity : UnitEntity
             pair => pair.Key, pair => new TalentEntity(pair.Key, pair.Value));
         Validate(candidate, nextEquipment, nextSkills, nextTalents);
         var properties = CreateProperties(candidate.level, candidate.experience);
-        ApplyStoredAttributes(properties, nextEquipment, nextTalents);
+        combatPower = ApplyStoredAttributes(properties, nextEquipment, nextTalents);
 
         currentLevel = candidate.level;
         currentExperience = candidate.experience;
@@ -553,7 +610,8 @@ public sealed class HeroEntity : UnitEntity
     /// <param name="properties">Fresh base property container.</param>
     /// <param name="items">Owned stored equipment.</param>
     /// <param name="learned">Owned talent ranks.</param>
-    private void ApplyStoredAttributes(Oathx.Entity.Property[] properties,
+    /// <returns>Permanent score before derived properties are refreshed.</returns>
+    private int ApplyStoredAttributes(Oathx.Entity.Property[] properties,
         Dictionary<int, ItemEntity> items, Dictionary<int, TalentEntity> learned)
     {
         var original = properties.ToArray();
@@ -585,6 +643,10 @@ public sealed class HeroEntity : UnitEntity
             }
         }
 
+        int rank = original[(int)UnitProperty.Level].baseValue;
+        int baseline = HeroGrowth.Get(configurationId, rank).BasePower;
+        int rating = EquipmentPower.Calculate(original, properties, items.Values, baseline);
+
         RefreshDerivedAttribute(properties, original, UnitProperty.Strength, UnitProperty.Attack,
             Config.Excel.CONST_STRENGTH);
         RefreshDerivedAttribute(properties, original, UnitProperty.Agility, UnitProperty.Defense,
@@ -606,6 +668,8 @@ public sealed class HeroEntity : UnitEntity
             (int)(ReadStoredValue(properties, UnitProperty.MaxHp) * GetPropertyScale(UnitProperty.Hp)));
         properties[(int)UnitProperty.Mp] = new Oathx.Entity.Property(
             (int)(ReadStoredValue(properties, UnitProperty.MaxMp) * GetPropertyScale(UnitProperty.Mp)));
+
+        return rating;
     }
 
     /// <summary>Apply one persisted modifier using the entity's encoded property units.</summary>
@@ -626,19 +690,6 @@ public sealed class HeroEntity : UnitEntity
             property.addValue += encoded;
 
         values[identity] = property;
-    }
-
-    /// <summary>Decode a candidate property using the legacy final-value rounding.</summary>
-    /// <param name="values">Candidate container.</param>
-    /// <param name="identity">Property identity.</param>
-    /// <returns>Unscaled rounded final value.</returns>
-    private static decimal ReadStoredValue(Oathx.Entity.Property[] values, UnitProperty identity)
-    {
-        var property = values[(int)identity];
-        decimal value = (property.baseValue + property.addValue) * (1 + property.mulValue / 100m)
-            / GetPropertyScale(identity);
-
-        return Math.Floor(value * 100m + 0.5m) / 100m;
     }
 
     /// <summary>Recompute a dependent base after equipment or talents change a primary property.</summary>

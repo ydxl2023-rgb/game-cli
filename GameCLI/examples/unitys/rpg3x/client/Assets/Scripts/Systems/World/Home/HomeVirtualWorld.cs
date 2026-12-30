@@ -325,7 +325,7 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
         foreach (var pair in setting.repairObstacles)
             navigation.TrySetObstacle(pair.Key, pair.Value);
 
-        if (!navigation.TryAddAgent(actorId, spawn, setting.speed))
+        if (!navigation.TryAddAgent(actorId, spawn, setting.speed, setting.bodyRadius))
             throw new InvalidOperationException("Configured Home spawn is not walkable.");
 
         navigation.SetCrowdWeight(actorId, int.MaxValue);
@@ -356,7 +356,9 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
 
         InstallWorldEvents(setting);
         RestoreCasualty(setting.chiefHeroId, actor);
-        RestoreNutrition(setting.chiefHeroId, actor);
+        if (setting is HomeVirtualWorldConfigure village)
+            RestoreNutrition(setting.chiefHeroId, actor, village.chiefSatietyMax);
+
         var control = new MonsterControl(this, actor, null);
         masterAI = MonsterBehavior.Create(actor, control.CanAct,
             () => actor.currentSkillExecution != null, control.Select, control.InRange,
@@ -627,7 +629,7 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
         var setting = (PartyVirtualWorldConfigure)configure;
         var group = setting.spawnGroups.Single(value => value.id == groupId);
         var random = new WorldSpawnRandom(spawnRandom.state);
-        if (!TryPrepareWave(group, random, out var points))
+        if (!TryPrepareWave(group, random, out var points, DefenseSize(taskId)))
             return false;
 
         if (taskId != 0)
@@ -637,7 +639,7 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
             pendingCasualty = 0;
         }
 
-        SpawnWave(group, random, points, taskId != 0);
+        SpawnWave(group, points, taskId != 0);
         spawnRandom = random;
 
         return true;
@@ -671,7 +673,8 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
             lumberWorkRaw += left;
             eventRevision++;
         }
-        else if (lumberjack.phase != HomeWorker.Phase.Hidden && lumberjack.phase != HomeWorker.Phase.Arriving)
+        else if (lumberjack.phase != HomeWorker.Phase.Hidden && lumberjack.phase != HomeWorker.Phase.Arriving
+            && lumberjack.phase != HomeWorker.Phase.Reporting)
             lumberWorkRaw += Math.Min(step.Raw, left - 1);
     }
 
@@ -1122,7 +1125,7 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
         position = next;
 
         EmitCommand(RenderCommand.CreatePose(actorId, position, facing));
-        EmitCommand(RenderCommand.CreateLocomotion(actorId, animationSpeed));
+        PublishLocomotion(actorId, animationSpeed);
     }
 
 
@@ -1164,7 +1167,9 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
                 monster.SetPropertyBaseValue((int)UnitProperty.Hp,
                     f64.Min(f64.FromRaw(saved.hpRaw), monster.GetPropertyValue((int)UnitProperty.MaxHp)));
                 var requested = F64Vector3D.FromRaw(saved.xRaw, saved.yRaw, saved.zRaw);
-                if (!TryReserveMonsterSpawn(int.MinValue, requested, out var point))
+                int size = saved.defenseMember ? DefenseSize(defenseTaskId) : 100;
+                if (!TryReserveMonsterSpawn(int.MinValue, requested, out var point,
+                    bodyRadius: MonsterTemplate(saved.characterId).bodyRadius * f64.Ratio(size, 100)))
                     throw new InvalidOperationException("No free navigation cell near the saved monster position.");
 
                 navigation.RemoveAgent(int.MinValue);
@@ -1172,7 +1177,7 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
                 EmitCommand(RenderCommand.CreatePose(saved.actorId, point, F64Vector3D.Zero));
                 monsters.Add(saved.actorId, saved.characterId);
 
-                InstallMonsterAI(monster, saved.characterId);
+                InstallMonsterAI(monster, saved.characterId, size);
                 monsterControls[saved.actorId].hasEnteredVillage = saved.hasEnteredVillage;
             }
         }
@@ -1309,12 +1314,60 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
             ApplyDamage(caster, target, GetCombatSkill(caster, skillId));
     }
 
+    /// <summary>Restart a protected fight without recording a death or replacing its enemies.</summary>
+    /// <returns>Whether a surviving member of this wave still guards the objective.</returns>
+    private bool TryRetryDefense()
+    {
+        if (!(configure is HomeVirtualWorldConfigure home) || defenseMembers.Count == 0
+            || !home.defenses.TryGetValue(defenseTaskId, out var wave) || !wave.retry)
+            return false;
+
+        bool retry = false;
+        foreach (int id in defenseMembers.OrderBy(value => value))
+        {
+            var enemy = FindActor(id);
+            if (deadActors.Contains(id) || Stat(enemy, UnitProperty.Hp) <= f64.Zero)
+                continue;
+
+            var health = Stat(enemy, UnitProperty.MaxHp);
+            enemy.SetPropertyBaseValue((int)UnitProperty.Hp, health);
+            EmitCommand(RenderCommand.CreateHealth(id, health, health));
+            retry = true;
+        }
+
+        if (!retry)
+            return false;
+
+        actor.InterruptSkill();
+        actor.ReturnToLocomotion();
+        actor.input?.Reset();
+        navigation.StopAgentImmediately(actorId);
+        movementGoal = null;
+        locomotionGrace = f64.Zero;
+        effectMoving = false;
+        masterAI.Reset();
+
+        var hp = Stat(actor, UnitProperty.MaxHp);
+        actor.SetPropertyBaseValue((int)UnitProperty.Hp, hp);
+        deadActors.Remove(actorId);
+        actor.PlayRebirth(home.retryDuration);
+
+        EmitCommand(RenderCommand.CreateRevive(actorId));
+        EmitCommand(RenderCommand.CreateHealth(actorId, hp, hp));
+        eventRevision++;
+
+        return true;
+    }
+
     /// <summary>Release dead combatant navigation and publish death after interrupted skill cleanup.</summary>
     /// <param name="value">Actor whose health changed or was sampled.</param>
     private void PublishDeath(IActor value, bool restoring = false, int source = 0, int skill = 0,
         int damage = 0, bool starvation = false)
     {
         if (value.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero || !deadActors.Add(value.actorId))
+            return;
+
+        if (!restoring && value == actor && TryRetryDefense())
             return;
 
         if (!restoring && (value == actor || value is BuildingActor || defenders.ContainsValue(value.actorId)
@@ -1493,11 +1546,13 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
                     continue;
 
                 var point = F64Vector3D.FromRaw(origin.RawX + x.Raw, origin.RawY, origin.RawZ + z.Raw);
-                if (world.navigation.IsBlocked(point))
+                if (!world.navigation.TryWorldToCell(point, out var cell)
+                    || !world.navigation.IsFree(cell, value.actorId))
                     continue;
 
+                point = world.navigation.GetCellCenter(cell);
                 world.navigation.RemoveAgent(value.actorId);
-                world.navigation.AddAgent(value.actorId, point, world.speed);
+                world.navigation.AddAgent(value.actorId, point, world.speed, world.MemberRadius(value));
                 world.navigation.SetCrowdWeight(value.actorId, int.MaxValue);
                 world.navigation.SetPassingGroup(value.actorId, value.campId);
                 world.effectMoving = false;

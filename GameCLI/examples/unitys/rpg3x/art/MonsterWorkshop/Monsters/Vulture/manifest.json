@@ -1,0 +1,88 @@
+{
+  "name": "Vulture",
+  "class": "swarm",
+  "triangles": 2000,
+  "vertices": 1148,
+  "bones": 9,
+  "unit": "metres",
+  "axes": "Blender Z up, -Y facing",
+  "fps": 24,
+  "materials": 1,
+  "textures": [
+    "../Shared/Texture/WorkshopPalette.png"
+  ],
+  "animations": [
+    {
+      "name": "Idle",
+      "frames": [
+        1,
+        49
+      ],
+      "file": "Animations/Default/Vulture@Idle.fbx",
+      "loop": true
+    },
+    {
+      "name": "Walk",
+      "frames": [
+        1,
+        25
+      ],
+      "file": "Animations/Default/Vulture@Walk.fbx",
+      "loop": true
+    },
+    {
+      "name": "Run",
+      "frames": [
+        1,
+        17
+      ],
+      "file": "Animations/Default/Vulture@Run.fbx",
+      "loop": true
+    },
+    {
+      "name": "Attack01",
+      "frames": [
+        1,
+        21
+      ],
+      "file": "Animations/Default/Vulture@Attack01.fbx",
+      "loop": false
+    },
+    {
+      "name": "Attack02",
+      "frames": [
+        1,
+        27
+      ],
+      "file": "Animations/Default/Vulture@Attack02.fbx",
+      "loop": false
+    },
+    {
+      "name": "GetHit",
+      "frames": [
+        1,
+        13
+      ],
+      "file": "Animations/Default/Vulture@GetHit.fbx",
+      "loop": false
+    },
+    {
+      "name": "Die",
+      "frames": [
+        1,
+        29
+      ],
+      "file": "Animations/Default/Vulture@Die.fbx",
+      "loop": false
+    },
+    {
+      "name": "Victory",
+      "frames": [
+        1,
+        45
+      ],
+      "file": "Animations/Default/Vulture@Victory.fbx",
+      "loop": false
+    }
+  ]
+}

@@ -61,7 +61,7 @@ public sealed partial class HomeWorld
             if (!presentation.OfferPlant(plant))
                 return;
 
-            if (plant.resourceId == 0 && !trial && logic.chiefSatiety >= HeroNutrition.capacity)
+            if (plant.resourceId == 0 && !trial && logic.chiefSatiety >= logic.chiefCapacity)
             {
                 presentation.ShowFieldResult("已经吃饱了");
 

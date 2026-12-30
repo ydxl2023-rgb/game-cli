@@ -21,9 +21,19 @@ public sealed partial class HomeWorld
     private bool savingRoom;
     private bool chapterCleared;
     private bool trial;
-    private bool needsCargo;
 
-    /// <summary>Keep the original departure rule while the village director is paused.</summary>
+    /// <summary>Current room only. A construction drop must be durable before collection.</summary>
+    private enum CargoStage
+    {
+        None,
+        Save,
+        Collect
+    }
+
+    /// <summary>Pending mission drop in the active room.</summary>
+    private CargoStage cargoStage;
+
+    /// <summary>Active expedition objective while the village director is paused.</summary>
     private TaskParameters expeditionRule;
 
     /// <summary>One click may arrive before the equipment load finishes.</summary>
@@ -44,6 +54,7 @@ public sealed partial class HomeWorld
             campId = setting.campId,
             weapon = GetWeaponCondition(),
             canBlock = weaponPreviews[weaponIndex].canBlock,
+            bodyRadius = ToFixed(Config.Excel.characterConfig[hero.configurationId].BodyRadius),
             detectionRadius = ToFixed(WorldEventConfiguration.GetAI(hero.configurationId).DetectionRadius),
             guard = WorldEventConfiguration.GetGuard(hero.configurationId),
             time = setting.CreateCalendar(),
@@ -166,6 +177,8 @@ public sealed partial class HomeWorld
         cameraController.floatingJoystick = false;
         battleThread.Pause();
         logic.StopMove();
+        logic.Pause();
+
         departure = new TaskInteractRequested
         {
             expeditionId = Guid.NewGuid().ToString("N"),
@@ -176,16 +189,49 @@ public sealed partial class HomeWorld
             heroIds = party
         };
 
-        needsCargo = !trial && !string.IsNullOrEmpty(expeditionRule.monsterCargo)
-            && master.tasks.GetStatus(departure.taskId) != TaskStatus.Claimed;
         presentation.ShowRetreat(map.EnemyCount(), room, RequestRetreat, ApproachRoom, trial);
         level = new LevelWorld(presentation, cameraController, master);
-        level.visit = trial ? null : departure.expeditionId;
+        PrepareCargo(master);
         level.failed += Debug.LogException;
         level.partyUpdated += presentation.UpdateChallenge;
         level.Startup(data);
 
         return true;
+    }
+
+    /// <summary>Restore a cleared room only for the same active contract and chapter seed.</summary>
+    /// <param name="master">Authoritative village progress at entry.</param>
+    private void PrepareCargo(MasterEntity master)
+    {
+        cargoStage = CargoStage.None;
+        var task = master.tasks.GetCurrentTask();
+        bool active = task?.taskId == departure.taskId && !task.claimed && room == expeditionRule.levelNumber;
+        int boss = trial || active ? 0 : expeditionRoute.BossContract(room);
+        if (boss > 0 && master.tasks.GetStatus(boss) != TaskStatus.Claimed)
+        {
+            expeditionRule = TaskParameters.Definition(boss);
+            departure.taskId = boss;
+            departure.facilityId = expeditionRule.facilityId;
+            departure.collectedMaterialId = 0;
+            task = master.tasks.GetTask(boss);
+            active = true;
+        }
+
+        level.cargoFromBoss = !trial && active && expeditionRule.cargoFromBoss;
+        if (!trial && active && !string.IsNullOrEmpty(expeditionRule.monsterCargo))
+        {
+            cargoStage = expeditionRule.buildFor > 0 ? CargoStage.Save : CargoStage.Collect;
+            if (cargoStage == CargoStage.Save && task?.cargoSeed == expeditionRoute.terrain.seed
+                && !string.IsNullOrEmpty(task.cargoVisit))
+            {
+                departure.expeditionId = task.cargoVisit;
+                level.savedCargo = new Vector3(f64.FromRaw(task.cargoXRaw).Float, 0f,
+                    f64.FromRaw(task.cargoZRaw).Float);
+                cargoStage = CargoStage.Collect;
+            }
+        }
+
+        level.visit = trial || active && task?.cargoOnly == true ? null : departure.expeditionId;
     }
 
     /// <summary>Resolve combat after the fixed step has finished dispatching damage.</summary>
@@ -220,10 +266,17 @@ public sealed partial class HomeWorld
 
             GatherInField(deltaTime);
         }
-        else if (needsCargo && room == expeditionRule.levelNumber && departure.collectedMaterialId == 0)
+        else if (cargoStage == CargoStage.Save)
         {
-            if (presentation.CollectCargo(level, expeditionRule.monsterCargo, deltaTime))
+            SubmitRoom(TaskOperation.LevelCargo);
+        }
+        else if (cargoStage == CargoStage.Collect)
+        {
+            if (presentation.CollectCargo(level, expeditionRule, deltaTime))
+            {
                 departure.collectedMaterialId = expeditionRule.materialId;
+                cargoStage = CargoStage.None;
+            }
         }
         else if (presentation.collectingFieldLoot || submittedPlant)
         {
@@ -236,18 +289,34 @@ public sealed partial class HomeWorld
         }
         else
         {
-            CancelLevelInput();
-            savingRoom = true;
-            presentation.SavingRoom();
-            XPluginUtility.FireEvent(new TaskInteractRequested
-            {
-                operation = TaskOperation.LevelClear, taskId = departure.taskId,
-                collectedMaterialId = departure.collectedMaterialId,
-                facilityId = departure.facilityId, xRaw = departure.xRaw, zRaw = departure.zRaw,
-                heroIds = departure.heroIds, defeatedCount = level.enemyCount,
-                levelNumber = room, routeSeed = expeditionRoute.terrain.seed, expeditionId = departure.expeditionId
-            });
+            SubmitRoom(TaskOperation.LevelClear);
         }
+    }
+
+    /// <summary>Save the landing position before pickup, or settle the room after pickup.</summary>
+    /// <param name="operation">The current checkpoint in this visit.</param>
+    private void SubmitRoom(TaskOperation operation)
+    {
+        CancelLevelInput();
+        savingRoom = true;
+        bool drop = operation == TaskOperation.LevelCargo;
+        if (!drop)
+            presentation.SavingRoom();
+
+        XPluginUtility.FireEvent(new TaskInteractRequested
+        {
+            operation = operation,
+            taskId = departure.taskId,
+            collectedMaterialId = room == expeditionRule.levelNumber ? departure.collectedMaterialId : 0,
+            facilityId = departure.facilityId,
+            xRaw = drop ? ToFixed(level.cargoLanding.x).Raw : departure.xRaw,
+            zRaw = drop ? ToFixed(level.cargoLanding.z).Raw : departure.zRaw,
+            heroIds = departure.heroIds,
+            defeatedCount = level.enemyCount,
+            levelNumber = room,
+            routeSeed = expeditionRoute.terrain.seed,
+            expeditionId = departure.expeditionId
+        });
     }
 
     /// <summary>Allow continuation only after durable progress has been acknowledged.</summary>
@@ -264,6 +333,13 @@ public sealed partial class HomeWorld
             return ShowTaskFeedback("区域保存失败，已返村");
         }
 
+        if (result.operation == TaskOperation.LevelCargo)
+        {
+            cargoStage = CargoStage.Collect;
+
+            return true;
+        }
+
         if (room == expeditionRule.levelNumber)
             departure.defeatedCount = level.enemyCount;
 
@@ -272,24 +348,35 @@ public sealed partial class HomeWorld
         return true;
     }
 
+    /// <summary>Expose committed rewards without charging the mission again on return.</summary>
+    /// <param name="result">Room receipt, or null for practice.</param>
     private void ShowSettlement(TaskResponse result)
     {
         var stages = expeditionRoute.stages;
         var next = room < stages.Count ? stages[room] : null;
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
-        string cargo = !trial && room == expeditionRule.levelNumber
-            && master.tasks.GetStatus(departure.taskId) != TaskStatus.Claimed
-            ? UILevelExpedition.Rewards(departure.taskId, presentation.tradeRoute.businesses) : null;
-        presentation.ShowSettlement(stages[room - 1], next, result, cargo, level.summary, level.gathered, master, RequestRetreat, () =>
+        bool settled = expeditionRule.buildFor > 0 && result?.taskId == departure.taskId;
+        string cargo = null;
+        if (settled)
+            cargo = result.cargoOnly ? expeditionRule.monsterCargo
+                : UILevelExpedition.Rewards(departure.taskId, presentation.tradeRoute.businesses);
+        else if (!trial && room == expeditionRule.levelNumber
+            && master.tasks.GetStatus(departure.taskId) != TaskStatus.Claimed)
+            cargo = UILevelExpedition.Rewards(departure.taskId, presentation.tradeRoute.businesses);
+
+        presentation.ShowSettlement(stages[room - 1], next, result, cargo, level.summary, level.gathered,
+            master, RequestRetreat, () =>
         {
-            CompleteRoom();
+            CompleteRoom(master, settled ? expeditionRule.nextExpedition : 0);
             if (!chapterCleared)
                 ApproachRoom();
         });
     }
 
     /// <summary>Keep the chapter loaded and deploy the next area as soon as the checkpoint clears.</summary>
-    private void CompleteRoom()
+    /// <param name="master">Progress including the previous settlement.</param>
+    /// <param name="nextMission">Optional contract for the adjacent room.</param>
+    private void CompleteRoom(MasterEntity master, int nextMission)
     {
         var completed = expeditionRoute.stages[room - 1];
         chapterCleared = room == expeditionRoute.stages.Count;
@@ -302,7 +389,23 @@ public sealed partial class HomeWorld
 
         var next = expeditionRoute.stages[room];
         room = next.number;
-        level.AdvanceRoom(next);
+        if (nextMission > 0 && master.tasks.GetCurrentTask()?.taskId == nextMission)
+        {
+            var rule = TaskParameters.Definition(nextMission);
+            if (rule.levelChapter == next.chapter && rule.levelNumber == room
+                && departure.heroIds.Length >= rule.minimumParty && departure.heroIds.Length <= rule.partySize
+                && expeditionRoute.CanSave(room, nextMission, master))
+            {
+                expeditionRule = rule;
+                departure.taskId = nextMission;
+                departure.facilityId = rule.facilityId;
+                departure.collectedMaterialId = 0;
+                departure.defeatedCount = 0;
+            }
+        }
+
+        PrepareCargo(master);
+        level.AdvanceRoom(next, expeditionRule);
         presentation.OpenNextRoom(completed, next, level.remaining);
     }
 
@@ -316,7 +419,7 @@ public sealed partial class HomeWorld
     /// <summary>Defeat and save failures still have an unconditional exit.</summary>
     private void RequestRetreat()
     {
-        if (needsCargo && room == expeditionRule.levelNumber && departure.collectedMaterialId == 0)
+        if (cargoStage == CargoStage.Collect && expeditionRule.buildFor == 0)
         {
             presentation.ShowFieldResult(level.remaining > 0 ? "击败守军，找回" + expeditionRule.monsterCargo
                 : "靠近拾取" + expeditionRule.monsterCargo + "后返村");
@@ -324,7 +427,7 @@ public sealed partial class HomeWorld
             return;
         }
 
-        if (level.remaining == 0 && !chapterCleared && !presentation.showingSettlement)
+        if (level.remaining == 0 && cargoStage == CargoStage.None && !chapterCleared && !presentation.showingSettlement)
             return;
 
         if (!savingRoom)
@@ -336,10 +439,20 @@ public sealed partial class HomeWorld
     {
         var result = departure;
         bool practice = trial;
+        bool construction = expeditionRule.buildFor > 0;
         ReturnToVillage();
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
         if (practice)
             ShowTaskFeedback("已退出试炼，远征进度不变");
+        else if (construction)
+        {
+            var current = master.tasks.GetCurrentTask();
+            XPluginUtility.FireEvent(new TaskChanged
+            {
+                task = current,
+                status = current == null ? TaskStatus.Claimed : master.tasks.GetStatus(current.taskId)
+            });
+        }
         else if (result.defeatedCount > 0 && master.tasks.GetStatus(result.taskId) != TaskStatus.Claimed)
         {
             requestedRepair = result.facilityId;
@@ -349,6 +462,7 @@ public sealed partial class HomeWorld
             ShowTaskFeedback("已返村，可在探索中重新编队");
     }
 
+    /// <summary>Clear controls before saving, changing rooms or returning to the village.</summary>
     private void CancelLevelInput()
     {
         CancelPicking();
@@ -366,6 +480,8 @@ public sealed partial class HomeWorld
         presentation.ClearCargo();
         level.Shutdown();
         level = null;
+
+        logic.Run();
         SyncChiefControls();
         joystick.Cancel();
         presentation.CloseFormation();
@@ -376,5 +492,8 @@ public sealed partial class HomeWorld
         chapterCleared = false;
         savingRoom = false;
         ReturnToUnarmed();
+
+        if (!isClosing)
+            RefreshDefenders();
     }
 }

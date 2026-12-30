@@ -40,6 +40,12 @@ public sealed class LevelWorld : PlayWorld
 
     public int enemyCount => data.level.EnemyCount();
 
+    /// <summary>Optional checkpoint consumed when the room is deployed.</summary>
+    internal Vector3? savedCargo { private get; set; }
+
+    /// <summary>Use the active contract's boss position for this room only.</summary>
+    internal bool cargoFromBoss { private get; set; }
+
     internal Vector3 cargoOrigin { get; private set; }
     internal Vector3 cargoLanding { get; private set; }
     internal float cellSize => simulation.lootCellSize;
@@ -86,11 +92,18 @@ public sealed class LevelWorld : PlayWorld
         return base.OnReadyEnter();
     }
 
+    /// <summary>Deploy enemies only when the saved room still needs to be cleared.</summary>
     private void PrepareLoot()
     {
         gathered.Clear();
         summary = null;
-        loot = visit == null ? null : data.level.encounter?.RollLoot(visit, data.level.number);
+        if (savedCargo.HasValue)
+        {
+            data.groups.Clear();
+            loot = null;
+        }
+        else
+            loot = visit == null ? null : data.level.encounter?.RollLoot(visit, data.level.number);
     }
 
     protected override bool OnFightEnter()
@@ -99,7 +112,7 @@ public sealed class LevelWorld : PlayWorld
         data.PreparePosts();
         PrepareLoot();
         simulation.Deploy(data, roster);
-        display.Activate(roster);
+        ActivateRoom(roster);
         simulation.InstallTalents(simulation.actor, master.GetHero(data.chiefHeroId).Capture().talents);
         foreach (var member in data.team)
         {
@@ -148,8 +161,9 @@ public sealed class LevelWorld : PlayWorld
             {
                 summary = simulation.report;
                 simulation.report = null;
-                var origin = simulation.lastDefeat;
-                var point = simulation.LootPoint(origin, new HashSet<(int, int)>(), 0, 0f, 0.85f);
+                var boss = cargoFromBoss ? simulation.bossDefeat : null;
+                var origin = boss ?? simulation.lastDefeat;
+                var point = simulation.LootPoint(origin, new HashSet<(int, int)>(), 0, 0f, boss.HasValue ? 0f : 0.85f);
                 cargoOrigin = new Vector3(origin.X.Float, origin.Y.Float, origin.Z.Float);
                 cargoLanding = new Vector3(point.X.Float, point.Y.Float, point.Z.Float);
             }
@@ -191,20 +205,29 @@ public sealed class LevelWorld : PlayWorld
     }
 
     /// <summary>Enter the next area without recreating the grid, the party or the scene.</summary>
-    internal void AdvanceRoom(LevelMap next)
+    /// <param name="next">Destination within the current terrain.</param>
+    /// <param name="rule">Difficulty of the contract active in that room.</param>
+    internal void AdvanceRoom(LevelMap next, TaskParameters rule)
     {
         battleThread.Complete();
         data.level = next;
+        data.enemyHealthPercent = rule.enemyHealthPercent;
+        data.enemyAttackPercent = rule.enemyAttackPercent;
         data.PreparePosts();
         DeployRoom();
-        display.combatHud.SetVisible(true);
         elapsed = 0;
     }
 
     /// <summary>Send the travel request through the same queue as joystick input.</summary>
     internal void ApproachRoom()
     {
-        battleThread.SendInput(simulation.ApproachRoom);
+        if (remaining > 0)
+            battleThread.SendInput(simulation.ApproachRoom);
+        else
+        {
+            var goal = F64Vector3D.FromFloat(cargoLanding.x, 0, cargoLanding.z);
+            battleThread.SendInput(() => simulation.RequestMove(goal));
+        }
     }
 
     /// <summary>Install the next area only between completed simulation batches.</summary>
@@ -213,8 +236,25 @@ public sealed class LevelWorld : PlayWorld
         var roster = new Dictionary<int, LevelMonster>();
         PrepareLoot();
         simulation.DeployRoom(data, roster);
+        ActivateRoom(roster);
+    }
+
+    /// <summary>Use the saved landing for a return visit without spawning or rolling the encounter again.</summary>
+    /// <param name="roster">Live enemy placements for this visit.</param>
+    private void ActivateRoom(Dictionary<int, LevelMonster> roster)
+    {
         display.Activate(roster);
         remaining = simulation.remaining;
+        display.combatHud.SetVisible(remaining > 0);
+        if (savedCargo.HasValue)
+        {
+            summary = simulation.report;
+            simulation.report = null;
+            cargoOrigin = savedCargo.Value;
+            cargoLanding = savedCargo.Value;
+            savedCargo = null;
+            chiefPosition = simulation.position;
+        }
     }
 
     /// <summary>A short release on the ground is a destination, a drag is steering.</summary>

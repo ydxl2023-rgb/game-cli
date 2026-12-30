@@ -1356,7 +1356,7 @@
       "sounds": []
     },
     {
-      "controllerPath": "Assets/Data/Monster/Battle/Bandwagon.OverrideController",
+      "controllerPath": "Assets/Data/Monsters/Bandwagon/Bandwagon.OverrideController",
       "animation": "Attack1",
       "duration": 1.33333337,
       "events": [
@@ -1372,7 +1372,7 @@
       "sounds": []
     },
     {
-      "controllerPath": "Assets/Data/Monster/Battle/Berserker.OverrideController",
+      "controllerPath": "Assets/Data/Monsters/Berserker/Berserker.OverrideController",
       "animation": "Attack1",
       "duration": 1.33333337,
       "events": [
@@ -1388,7 +1388,7 @@
       "sounds": []
     },
     {
-      "controllerPath": "Assets/Data/Monster/Battle/Drake.OverrideController",
+      "controllerPath": "Assets/Data/Monsters/Drake/Drake.OverrideController",
       "animation": "Attack1",
       "duration": 1.33333337,
       "events": [
@@ -1404,7 +1404,7 @@
       "sounds": []
     },
     {
-      "controllerPath": "Assets/Data/Monster/Battle/Grunt.OverrideController",
+      "controllerPath": "Assets/Data/Monsters/Grunt/Grunt.OverrideController",
       "animation": "Attack1",
       "duration": 1.33333337,
       "events": [
@@ -1420,7 +1420,7 @@
       "sounds": []
     },
     {
-      "controllerPath": "Assets/Data/Monster/Battle/HeadHunter.OverrideController",
+      "controllerPath": "Assets/Data/Monsters/HeadHunter/HeadHunter.OverrideController",
       "animation": "Attack1",
       "duration": 1.0,
       "events": [
@@ -1436,7 +1436,7 @@
       "sounds": []
     },
     {
-      "controllerPath": "Assets/Data/Monster/Battle/HogRider.OverrideController",
+      "controllerPath": "Assets/Data/Monsters/HogRider/HogRider.OverrideController",
       "animation": "Attack1",
       "duration": 1.33333337,
       "events": [
@@ -1452,7 +1452,7 @@
       "sounds": []
     },
     {
-      "controllerPath": "Assets/Data/Monster/Battle/Minion.OverrideController",
+      "controllerPath": "Assets/Data/Monsters/Minion/Minion.OverrideController",
       "animation": "Attack1",
       "duration": 0.6666667,
       "events": [
@@ -1468,12 +1468,972 @@
       "sounds": []
     },
     {
-      "controllerPath": "Assets/Data/Monster/Battle/Warlock.OverrideController",
+      "controllerPath": "Assets/Data/Monsters/Warlock/Warlock.OverrideController",
       "animation": "Attack1",
       "duration": 1.66666675,
       "events": [
         {
           "time": 0.75,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 1
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Wolf/Wolf.OverrideController",
+      "animation": "Attack1",
+      "duration": 0.8333333333333334,
+      "events": [
+        {
+          "time": 0.4583333333333333,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Wolf/Wolf.OverrideController",
+      "animation": "Attack2",
+      "duration": 1.0833333333333333,
+      "events": [
+        {
+          "time": 0.5833333333333334,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Bear/Bear.OverrideController",
+      "animation": "Attack1",
+      "duration": 0.8333333333333334,
+      "events": [
+        {
+          "time": 0.4583333333333333,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Bear/Bear.OverrideController",
+      "animation": "Attack2",
+      "duration": 1.0833333333333333,
+      "events": [
+        {
+          "time": 0.5833333333333334,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Boar/Boar.OverrideController",
+      "animation": "Attack1",
+      "duration": 0.8333333333333334,
+      "events": [
+        {
+          "time": 0.4583333333333333,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Boar/Boar.OverrideController",
+      "animation": "Attack2",
+      "duration": 1.0833333333333333,
+      "events": [
+        {
+          "time": 0.5833333333333334,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Stag/Stag.OverrideController",
+      "animation": "Attack1",
+      "duration": 0.8333333333333334,
+      "events": [
+        {
+          "time": 0.4583333333333333,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Stag/Stag.OverrideController",
+      "animation": "Attack2",
+      "duration": 1.0833333333333333,
+      "events": [
+        {
+          "time": 0.5833333333333334,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Fox/Fox.OverrideController",
+      "animation": "Attack1",
+      "duration": 0.8333333333333334,
+      "events": [
+        {
+          "time": 0.4583333333333333,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Fox/Fox.OverrideController",
+      "animation": "Attack2",
+      "duration": 1.0833333333333333,
+      "events": [
+        {
+          "time": 0.5833333333333334,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Tiger/Tiger.OverrideController",
+      "animation": "Attack1",
+      "duration": 0.8333333333333334,
+      "events": [
+        {
+          "time": 0.4583333333333333,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Tiger/Tiger.OverrideController",
+      "animation": "Attack2",
+      "duration": 1.0833333333333333,
+      "events": [
+        {
+          "time": 0.5833333333333334,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Lion/Lion.OverrideController",
+      "animation": "Attack1",
+      "duration": 0.8333333333333334,
+      "events": [
+        {
+          "time": 0.4583333333333333,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Lion/Lion.OverrideController",
+      "animation": "Attack2",
+      "duration": 1.0833333333333333,
+      "events": [
+        {
+          "time": 0.5833333333333334,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Hyena/Hyena.OverrideController",
+      "animation": "Attack1",
+      "duration": 0.8333333333333334,
+      "events": [
+        {
+          "time": 0.4583333333333333,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Hyena/Hyena.OverrideController",
+      "animation": "Attack2",
+      "duration": 1.0833333333333333,
+      "events": [
+        {
+          "time": 0.5833333333333334,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Gorilla/Gorilla.OverrideController",
+      "animation": "Attack1",
+      "duration": 0.8333333333333334,
+      "events": [
+        {
+          "time": 0.4583333333333333,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Gorilla/Gorilla.OverrideController",
+      "animation": "Attack2",
+      "duration": 1.0833333333333333,
+      "events": [
+        {
+          "time": 0.5833333333333334,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Ram/Ram.OverrideController",
+      "animation": "Attack1",
+      "duration": 0.8333333333333334,
+      "events": [
+        {
+          "time": 0.4583333333333333,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Ram/Ram.OverrideController",
+      "animation": "Attack2",
+      "duration": 1.0833333333333333,
+      "events": [
+        {
+          "time": 0.5833333333333334,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Spider/Spider.OverrideController",
+      "animation": "Attack1",
+      "duration": 0.8333333333333334,
+      "events": [
+        {
+          "time": 0.4583333333333333,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Spider/Spider.OverrideController",
+      "animation": "Attack2",
+      "duration": 1.0833333333333333,
+      "events": [
+        {
+          "time": 0.5833333333333334,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Scorpion/Scorpion.OverrideController",
+      "animation": "Attack1",
+      "duration": 0.8333333333333334,
+      "events": [
+        {
+          "time": 0.4583333333333333,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Scorpion/Scorpion.OverrideController",
+      "animation": "Attack2",
+      "duration": 1.0833333333333333,
+      "events": [
+        {
+          "time": 0.5833333333333334,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Beetle/Beetle.OverrideController",
+      "animation": "Attack1",
+      "duration": 0.8333333333333334,
+      "events": [
+        {
+          "time": 0.4583333333333333,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Beetle/Beetle.OverrideController",
+      "animation": "Attack2",
+      "duration": 1.0833333333333333,
+      "events": [
+        {
+          "time": 0.5833333333333334,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Wasp/Wasp.OverrideController",
+      "animation": "Attack1",
+      "duration": 0.8333333333333334,
+      "events": [
+        {
+          "time": 0.4583333333333333,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Wasp/Wasp.OverrideController",
+      "animation": "Attack2",
+      "duration": 1.0833333333333333,
+      "events": [
+        {
+          "time": 0.5833333333333334,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Crab/Crab.OverrideController",
+      "animation": "Attack1",
+      "duration": 0.8333333333333334,
+      "events": [
+        {
+          "time": 0.4583333333333333,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Crab/Crab.OverrideController",
+      "animation": "Attack2",
+      "duration": 1.0833333333333333,
+      "events": [
+        {
+          "time": 0.5833333333333334,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Bat/Bat.OverrideController",
+      "animation": "Attack1",
+      "duration": 0.8333333333333334,
+      "events": [
+        {
+          "time": 0.4583333333333333,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Bat/Bat.OverrideController",
+      "animation": "Attack2",
+      "duration": 1.0833333333333333,
+      "events": [
+        {
+          "time": 0.5833333333333334,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Owl/Owl.OverrideController",
+      "animation": "Attack1",
+      "duration": 0.8333333333333334,
+      "events": [
+        {
+          "time": 0.4583333333333333,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Owl/Owl.OverrideController",
+      "animation": "Attack2",
+      "duration": 1.0833333333333333,
+      "events": [
+        {
+          "time": 0.5833333333333334,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Vulture/Vulture.OverrideController",
+      "animation": "Attack1",
+      "duration": 0.8333333333333334,
+      "events": [
+        {
+          "time": 0.4583333333333333,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Vulture/Vulture.OverrideController",
+      "animation": "Attack2",
+      "duration": 1.0833333333333333,
+      "events": [
+        {
+          "time": 0.5833333333333334,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Crocolisk/Crocolisk.OverrideController",
+      "animation": "Attack1",
+      "duration": 0.8333333333333334,
+      "events": [
+        {
+          "time": 0.4583333333333333,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Crocolisk/Crocolisk.OverrideController",
+      "animation": "Attack2",
+      "duration": 1.0833333333333333,
+      "events": [
+        {
+          "time": 0.5833333333333334,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Turtle/Turtle.OverrideController",
+      "animation": "Attack1",
+      "duration": 0.8333333333333334,
+      "events": [
+        {
+          "time": 0.4583333333333333,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Turtle/Turtle.OverrideController",
+      "animation": "Attack2",
+      "duration": 1.0833333333333333,
+      "events": [
+        {
+          "time": 0.5833333333333334,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Raptor/Raptor.OverrideController",
+      "animation": "Attack1",
+      "duration": 0.8333333333333334,
+      "events": [
+        {
+          "time": 0.4583333333333333,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Raptor/Raptor.OverrideController",
+      "animation": "Attack2",
+      "duration": 1.0833333333333333,
+      "events": [
+        {
+          "time": 0.5833333333333334,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Basilisk/Basilisk.OverrideController",
+      "animation": "Attack1",
+      "duration": 0.8333333333333334,
+      "events": [
+        {
+          "time": 0.4583333333333333,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Basilisk/Basilisk.OverrideController",
+      "animation": "Attack2",
+      "duration": 1.0833333333333333,
+      "events": [
+        {
+          "time": 0.5833333333333334,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Hydra/Hydra.OverrideController",
+      "animation": "Attack1",
+      "duration": 0.8333333333333334,
+      "events": [
+        {
+          "time": 0.4583333333333333,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 1
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Hydra/Hydra.OverrideController",
+      "animation": "Attack2",
+      "duration": 1.0833333333333333,
+      "events": [
+        {
+          "time": 0.5833333333333334,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 1
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/WindSerpent/WindSerpent.OverrideController",
+      "animation": "Attack1",
+      "duration": 0.8333333333333334,
+      "events": [
+        {
+          "time": 0.4583333333333333,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 1
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/WindSerpent/WindSerpent.OverrideController",
+      "animation": "Attack2",
+      "duration": 1.0833333333333333,
+      "events": [
+        {
+          "time": 0.5833333333333334,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 1
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Harpy/Harpy.OverrideController",
+      "animation": "Attack1",
+      "duration": 0.8333333333333334,
+      "events": [
+        {
+          "time": 0.4583333333333333,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 1
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Harpy/Harpy.OverrideController",
+      "animation": "Attack2",
+      "duration": 1.0833333333333333,
+      "events": [
+        {
+          "time": 0.5833333333333334,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 1
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Kobold/Kobold.OverrideController",
+      "animation": "Attack1",
+      "duration": 0.8333333333333334,
+      "events": [
+        {
+          "time": 0.4583333333333333,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Kobold/Kobold.OverrideController",
+      "animation": "Attack2",
+      "duration": 1.0833333333333333,
+      "events": [
+        {
+          "time": 0.5833333333333334,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Gnoll/Gnoll.OverrideController",
+      "animation": "Attack1",
+      "duration": 0.8333333333333334,
+      "events": [
+        {
+          "time": 0.4583333333333333,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Gnoll/Gnoll.OverrideController",
+      "animation": "Attack2",
+      "duration": 1.0833333333333333,
+      "events": [
+        {
+          "time": 0.5833333333333334,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Ogre/Ogre.OverrideController",
+      "animation": "Attack1",
+      "duration": 0.8333333333333334,
+      "events": [
+        {
+          "time": 0.4583333333333333,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Ogre/Ogre.OverrideController",
+      "animation": "Attack2",
+      "duration": 1.0833333333333333,
+      "events": [
+        {
+          "time": 0.5833333333333334,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Granite/Granite.OverrideController",
+      "animation": "Attack1",
+      "duration": 0.8333333333333334,
+      "events": [
+        {
+          "time": 0.4583333333333333,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Granite/Granite.OverrideController",
+      "animation": "Attack2",
+      "duration": 1.0833333333333333,
+      "events": [
+        {
+          "time": 0.5833333333333334,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 0
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Ember/Ember.OverrideController",
+      "animation": "Attack1",
+      "duration": 0.8333333333333334,
+      "events": [
+        {
+          "time": 0.4583333333333333,
+          "kind": 0,
+          "dataId": 1,
+          "checkType": 1
+        }
+      ],
+      "effects": [],
+      "hitEffects": [],
+      "sounds": []
+    },
+    {
+      "controllerPath": "Assets/Data/Monsters/Ember/Ember.OverrideController",
+      "animation": "Attack2",
+      "duration": 1.0833333333333333,
+      "events": [
+        {
+          "time": 0.5833333333333334,
           "kind": 0,
           "dataId": 1,
           "checkType": 1

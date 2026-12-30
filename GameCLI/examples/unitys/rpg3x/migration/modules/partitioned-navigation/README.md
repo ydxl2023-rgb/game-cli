@@ -1,5 +1,9 @@
 # Full Home partitioned navigation
 
+The [current Home surface](../home-terrain/README.md) uses 192 × 192 one-unit cells with 32-cell partitions. The original measurements below cover the larger 1024 × 1024 layout.
+
+## Historical full-map measurements
+
 The user confirmed 1024 x 1204 was a typo: deliver **1024 x 1024 Unity units**, one-unit cells, complete terrain coverage, and partitioned search optimization. This supersedes the previous central-only navigation stage.
 
 ## Delivered behavior

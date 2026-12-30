@@ -854,6 +854,13 @@ public abstract partial class PartyVirtualWorld
                 continue;
             }
 
+            if (guardPolicy != null && buff.buffId == guardPolicy.markBuff)
+            {
+                UpdateGuardMark(buff, caster, unit, step);
+
+                continue;
+            }
+
             if (buff.isPermanent)
                 continue;
 
@@ -1800,7 +1807,8 @@ public abstract partial class PartyVirtualWorld
 
             var candidate = ((PartyVirtualWorldConfigure)configure).spawnGroups.SelectMany(g => g.candidates)
                 .FirstOrDefault(x => x.characterId == 28015);
-            if (candidate == null || !TryReserveMonsterSpawn(int.MinValue, point, out var spawn, new List<F64Vector3D> { point }))
+            if (candidate == null || !TryReserveMonsterSpawn(int.MinValue, point, out var spawn,
+                new List<F64Vector3D> { point }, bodyRadius: candidate.bodyRadius))
                 return;
 
             navigation.RemoveAgent(int.MinValue);

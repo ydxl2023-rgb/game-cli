@@ -25,6 +25,18 @@ public abstract partial class PartyVirtualWorld
     private readonly SortedDictionary<int, (IActor caster, IActor target, F64Vector3D goal)> charges
         = new SortedDictionary<int, (IActor, IActor, F64Vector3D)>();
 
+    /// <summary>Contact replaces the last moving sample for this tick only.</summary>
+    private readonly Dictionary<int, long> chargeContacts = new Dictionary<int, long>();
+
+    /// <summary>Publish the final position without running through the impact.</summary>
+    private void PublishLocomotion(int id, f64 speed, bool walking = false)
+    {
+        if (chargeContacts.TryGetValue(id, out long executionId))
+            EmitCommand(RenderCommand.CreateChargeContact(id, executionId));
+        else
+            EmitCommand(RenderCommand.CreateLocomotion(id, speed, walking));
+    }
+
     /// <summary>Keep guidance suspended during pursuit and the full disengagement interval.</summary>
     internal bool canGuideChief => !chiefInRange && !InCombat(actor) && actor.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero;
 
@@ -82,7 +94,7 @@ public abstract partial class PartyVirtualWorld
         {
             target = caster.enemies.Where(value => value.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero
                     && IsWithinDetection(caster, value, skill))
-                .Where(value => F64Vector3D.Distance(origin, GetTargetPoint(origin, value)) <= range)
+                .Where(value => BodyDistance(caster, value) <= range)
                 .OrderByDescending(value => F64Vector3D.Distance(origin, GetTargetPoint(origin, value)))
                 .ThenBy(value => value.actorId).FirstOrDefault();
         }
@@ -92,7 +104,7 @@ public abstract partial class PartyVirtualWorld
             return false;
 
         var goal = GetTargetPoint(origin, target);
-        var distance = F64Vector3D.Distance(origin, goal);
+        var distance = BodyDistance(caster, target);
         if (distance < skill.minDistance || distance > range)
             return false;
 
@@ -118,8 +130,7 @@ public abstract partial class PartyVirtualWorld
         navigation.SetAgentSpeed(caster.actorId, move.speed);
         if (caster.TryStartSkill(skill.skillId, playback, out var execution))
         {
-            if (skill.skillId == chargeSkillId)
-                navigation.BeginPassThrough(caster.actorId);
+            navigation.BeginPassThrough(caster.actorId);
 
             execution.contactGrace = f64.One;
             guardVisual?.Invoke(caster.actorId, 0, skill.skillId);
@@ -133,11 +144,12 @@ public abstract partial class PartyVirtualWorld
     }
 
     /// <summary>Include diagonal contact without cutting through blocked corners.</summary>
+    /// <param name="caster">Charging actor.</param>
     /// <param name="origin">Current warrior position.</param>
     /// <param name="point">Nearest target position.</param>
     /// <param name="target">Locked opponent.</param>
     /// <returns>Whether the strike can connect.</returns>
-    private bool HasChargeContact(F64Vector3D origin, F64Vector3D point, IActor target)
+    private bool HasChargeContact(IActor caster, F64Vector3D origin, F64Vector3D point, IActor target)
     {
         if (target is BuildingActor)
             return F64Vector3D.Distance(origin, point) <= f64.Ratio(5, 4);
@@ -146,10 +158,9 @@ public abstract partial class PartyVirtualWorld
             return false;
 
         var delta = point - origin;
-        if (delta.X * delta.X + delta.Z * delta.Z > map.cellSize * map.cellSize * f64.FromInt(2))
-            return false;
+        var range = BodyReach(caster, target) + map.cellSize * f64.Ratio(3, 4);
 
-        return from.x == to.x && from.z == to.z || navigation.CanTraverse(from.x, from.z, to.x, to.z);
+        return delta.X * delta.X + delta.Z * delta.Z <= range * range && navigation.HasClearContact(from, to);
     }
 
     /// <summary>Find a clear melee stand when someone occupies the impact point.</summary>
@@ -159,15 +170,16 @@ public abstract partial class PartyVirtualWorld
             return false;
 
         var stands = new List<F64Vector3D>(8);
-        for (int x = center.x - 1; x <= center.x + 1; x++)
+        int reach = f64.CeilToInt(BodyReach(caster, target) / map.cellSize) + 1;
+        for (int x = center.x - reach; x <= center.x + reach; x++)
         {
-            for (int z = center.z - 1; z <= center.z + 1; z++)
+            for (int z = center.z - reach; z <= center.z + reach; z++)
             {
                 if (!map.IsWalkable(x, z) || navigation.IsBlocked(x, z))
                     continue;
 
                 var stand = navigation.GetCellCenter(x, z);
-                if (HasChargeContact(stand, point, target))
+                if (HasChargeContact(caster, stand, point, target) && navigation.CanStand(caster.actorId, stand))
                     stands.Add(stand);
             }
         }
@@ -184,6 +196,7 @@ public abstract partial class PartyVirtualWorld
     /// <summary>Follow a moving opponent and apply the remaining commands only at contact.</summary>
     private void UpdateCharges()
     {
+        chargeContacts.Clear();
         if (charges.Count == 0)
             return;
 
@@ -204,7 +217,7 @@ public abstract partial class PartyVirtualWorld
             var point = target is BuildingActor building ? building.ClosestPoint(state.position)
                 : navigation.TryGetAgentState(target.actorId, out var enemy)
                     ? enemy.position : GetActorPosition(target.actorId);
-            if (!HasChargeContact(state.position, point, target))
+            if (!HasChargeContact(caster, state.position, point, target))
             {
                 if (!(target is BuildingActor) && (!navigation.HasDestination(caster.actorId)
                     || F64Vector3D.Distance(charge.goal, point) > f64.One)
@@ -215,11 +228,10 @@ public abstract partial class PartyVirtualWorld
             }
 
             var execution = caster.currentSkillExecution;
-            if (execution.skillId == chargeSkillId && navigation.TryWorldToCell(state.position, out var cell)
-                && !navigation.IsFree(cell, caster.actorId))
+            if (target is not BuildingActor && !navigation.CanStand(caster.actorId, state.position))
             {
                 if (navigation.HasDestination(caster.actorId) && navigation.TryWorldToCell(charge.goal, out var goal)
-                    && navigation.IsFree(goal, caster.actorId) && HasChargeContact(charge.goal, point, target))
+                    && navigation.IsFree(goal, caster.actorId) && HasChargeContact(caster, charge.goal, point, target))
                     continue;
 
                 if (!RedirectCharge(caster, target, state.position, point))
@@ -230,6 +242,7 @@ public abstract partial class PartyVirtualWorld
 
             StopCharge(caster);
             execution.contactGrace = f64.Zero;
+            chargeContacts[caster.actorId] = execution.executionId;
             effects.SetTarget(caster, target);
             var commands = GetCombatSkill(caster, execution.skillId).effects.momentarys;
             var source = effectSources[(caster.actorId, execution.executionId)];
@@ -388,7 +401,7 @@ public abstract partial class PartyVirtualWorld
             if (enemy.currentSkillExecution != null)
                 score += policy.castingBonus;
 
-            rescues.Add((enemy, victim, F64Vector3D.Distance(position, GetActorPosition(enemy.actorId)), score));
+            rescues.Add((enemy, victim, BodyDistance(actor, enemy), score));
         }
 
         for (int i = 0; i < rescues.Count; i++)
@@ -467,7 +480,7 @@ public abstract partial class PartyVirtualWorld
             || effects.HasStatus(guard, silenceStatus) || !monsters.ContainsKey(enemy.actorId)
             || !navigation.TryGetAgentState(guard.actorId, out var guardState)
             || !navigation.TryGetAgentState(enemy.actorId, out var enemyState)
-            || F64Vector3D.Distance(guardState.position, enemyState.position) > skill.maxDistance)
+            || F64Vector3D.Distance(guardState.position, enemyState.position) > skill.maxDistance + BodyReach(guard, enemy))
             return false;
 
         var definition = GetCombatSkill(guard, tauntId);

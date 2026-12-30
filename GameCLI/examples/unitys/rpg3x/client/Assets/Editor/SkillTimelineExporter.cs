@@ -237,7 +237,7 @@ public static class SkillTimelineExporter
             var existing = JsonConvert.DeserializeObject<SkillPresentationCatalog>(File.ReadAllText(catalogPath));
             catalog.battlePresentation = existing.battlePresentation;
             catalog.skills.AddRange(existing.skills.Where(value =>
-                value.controllerPath.StartsWith("Assets/Data/Monster/", StringComparison.OrdinalIgnoreCase)));
+                value.controllerPath.StartsWith("Assets/Data/Monsters/", StringComparison.OrdinalIgnoreCase)));
         }
 
         Directory.CreateDirectory(Path.GetDirectoryName(catalogPath));

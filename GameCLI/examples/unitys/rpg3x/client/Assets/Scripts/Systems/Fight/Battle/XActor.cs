@@ -27,6 +27,9 @@ namespace Oathx.Battle
         /// <summary>Movement resumes when the active reaction finishes.</summary>
         public bool isReacting => reaction != null;
 
+        /// <summary>Getting up prevents autonomous travel as well as skill input.</summary>
+        public bool isReviving { get; private set; }
+
         /// <summary>Shared by manual, autonomous and triggered skill execution.</summary>
         public bool attackWindowOpen { get; private set; } = true;
 
@@ -522,20 +525,41 @@ namespace Oathx.Battle
             if (reaction != null || timeline == null)
                 return false;
 
-            InterruptSkillExecution();
-            reaction = timeline;
-            reactionTime = f64.Zero;
-            reactionIndex = 0;
-            AdvanceReaction(f64.Zero);
+            BeginReaction(timeline, false);
 
             return true;
+        }
+
+        /// <summary>Use the equipped motion duration on the fixed-step clock.</summary>
+        /// <param name="duration">Equipped get-up motion length in seconds.</param>
+        public void PlayRebirth(f64 duration)
+        {
+            if (duration > f64.Zero)
+            {
+                var close = SkillFrameEvent.AttackWindow(f64.Zero, false);
+                BeginReaction(new SkillTimeline(duration, new[] { close }), true);
+            }
         }
 
         /// <summary>Idle and Fight always accept attacks, even if a clip omitted its last marker.</summary>
         public void ReturnToLocomotion()
         {
             reaction = null;
+            isReviving = false;
             AttackWindow(true);
+        }
+
+        /// <summary>Dispatch the opening markers before the next AI decision.</summary>
+        /// <param name="timeline">Fixed duration and attack markers.</param>
+        /// <param name="reviving">Whether autonomous travel waits for this motion.</param>
+        private void BeginReaction(SkillTimeline timeline, bool reviving)
+        {
+            InterruptSkillExecution();
+            isReviving = reviving;
+            reaction = timeline;
+            reactionTime = f64.Zero;
+            reactionIndex = 0;
+            AdvanceReaction(f64.Zero);
         }
 
         /// <summary>Apply the boolean parameter from an authored motion event.</summary>

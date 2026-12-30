@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using Oathx.Battle;
 using Oathx.Battle.Maths;
 using Oathx.Entity;
@@ -13,7 +12,8 @@ public sealed partial class HomeWorld
     internal Action<int, long> shopPayment;
     private readonly Dictionary<int, ShopVisit> shops = new Dictionary<int, ShopVisit>();
 
-    private enum VisitPhase
+    /// <summary>Current activity of a visiting customer at a service counter.</summary>
+    internal enum VisitPhase
     {
         Away,
         Arriving,
@@ -34,16 +34,19 @@ public sealed partial class HomeWorld
         public f64 service;
     }
 
-    /// <summary>Show stock and the date of the next seasonal defense.</summary>
-    public bool ShowTownReport(MasterEntity master)
+    /// <summary>Open the report without starting a transaction or changing the active task.</summary>
+    /// <param name="master">Current village balances.</param>
+    /// <param name="page">Entry selected by the HUD or the stock objective.</param>
+    /// <returns>Whether the report opened.</returns>
+    internal bool ShowTownReport(MasterEntity master, UITownStock.Page page)
     {
-        var time = presentation.worldTime;
-        int left = time.daysToSeasonEnd;
-        var stock = presentation.tradeRoute.businesses.Where(shop => shop.materialId > 0
-            && master.IsFacilityUnlocked(shop.facilityId))
-            .Select(shop => shop.materialName + " " + master.GetResourceValue(shop.materialId));
-        var warning = left == 0 ? "季末 18:00 守护生命之泉" : $"距季末首领来袭还有 {left} 天";
-        return ShowTaskFeedback(warning + "\n" + string.Join("  ", stock));
+        if (menuVisible || !presentation.OpenTownStock(master, page))
+            return false;
+
+        pendingFacility = 0;
+        StopMove();
+
+        return true;
     }
 
     internal void ReceiveShops(VillageMailResponse response)
@@ -71,8 +74,12 @@ public sealed partial class HomeWorld
         var route = presentation.tradeRoute;
         var time = logic.clock.time;
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
-        if (presentation.lumberMill.unlocked)
-            presentation.SetTimberStock(master.GetResourceValue(Config.Excel.RESOURCE_WOOD));
+        // Stocked orders have already been deducted, but remain on the pad until collected.
+        var stock = presentation.lumberMill.unlocked ? master.GetResourceValue(Config.Excel.RESOURCE_WOOD) : 0;
+        if (visit?.stage == CustomerStage.Stocked)
+            stock += visit.units;
+
+        presentation.SetTimberStock(stock);
 
         foreach (var visit in shops.Values)
         {

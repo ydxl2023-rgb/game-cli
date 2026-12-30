@@ -366,10 +366,42 @@ namespace Oathx.Pathfinder
             return IsBlocked(cell.x, cell.z);
         }
 
+        /// <summary>Registered disc radius, or zero for buildings and removed actors.</summary>
+        public f64 GetBodyRadius(int id)
+        {
+            return agents.TryGetValue(id, out var agent) ? agent.bodyRadius : f64.Zero;
+        }
+
+        /// <summary>Check a candidate stand against terrain and the current unit footprints.</summary>
+        public bool CanStand(int id, int x, int z, f64 radius)
+        {
+            return !layer.IsBlocked(x, z) && layer.Fits(x, z, radius)
+                && (crowd == null || crowd.CanStand(id, map.GetCenter(x, z), radius));
+        }
+
+        /// <summary>Check a continuous landing point without rounding it to the cell center.</summary>
+        public bool CanStand(int id, F64Vector3D point)
+        {
+            var radius = GetBodyRadius(id);
+
+            return TryWorldToCell(point, out var cell) && !layer.IsBlocked(cell.x, cell.z)
+                && layer.Fits(point, cell.x, cell.z, radius)
+                && (crowd == null || crowd.CanStand(id, point, radius));
+        }
+
+        /// <summary>Check that a short contact segment does not cross a wall.</summary>
+        public bool HasClearContact(GridCell start, GridCell end)
+        {
+            if (Math.Abs(start.x - end.x) <= 1 && Math.Abs(start.z - end.z) <= 1)
+                return start.x == end.x && start.z == end.z || layer.CanTraverse(start.x, start.z, end.x, end.z);
+
+            return GridPathSmoother.CanShortcut(map, layer, start, end);
+        }
+
         /// <summary>Check walkability and crowd reservations except the approaching agent's own.</summary>
         public bool IsFree(GridCell cell, int agentId)
         {
-            return map.IsWalkable(cell.x, cell.z) && !IsBlocked(cell)
+            return CanStand(agentId, cell.x, cell.z, GetBodyRadius(agentId))
                 && (crowd == null || crowd.IsFree(cell.x, cell.z, agentId));
         }
 
@@ -385,20 +417,22 @@ namespace Oathx.Pathfinder
         /// <param name="id">Agent identifier.</param>
         /// <param name="cell">Grid cell.</param>
         /// <param name="speed">Positive world units per second.</param>
-        public void AddAgent(int id, GridCell cell, f64 speed)
+        /// <param name="radius">Horizontal body radius in world units.</param>
+        public void AddAgent(int id, GridCell cell, f64 speed, f64 radius = default)
         {
-            AddAgent(id, cell.x, cell.z, speed);
+            AddAgent(id, cell.x, cell.z, speed, radius);
         }
 
         /// <summary>Register at the center of the containing world-position cell.</summary>
         /// <param name="id">Agent identifier.</param>
         /// <param name="position">World position; Y is ignored and XZ selects a cell.</param>
         /// <param name="speed">Positive world units per second.</param>
-        public void AddAgent(int id, F64Vector3D position, f64 speed)
+        /// <param name="radius">Horizontal body radius in world units.</param>
+        public void AddAgent(int id, F64Vector3D position, f64 speed, f64 radius = default)
         {
             if (!TryWorldToCell(position, out GridCell cell))
                 throw new ArgumentOutOfRangeException(nameof(position));
-            AddAgent(id, cell, speed);
+            AddAgent(id, cell.x, cell.z, speed, radius);
         }
 
         /// <summary>Set the target using a grid cell.</summary>
@@ -424,12 +458,13 @@ namespace Oathx.Pathfinder
         /// <param name="x">Start column.</param>
         /// <param name="z">Start row.</param>
         /// <param name="speed">Positive world units per second.</param>
+        /// <param name="radius">Horizontal body radius in world units.</param>
         /// <returns>True when registered; false for expected registration rejection.</returns>
-        public bool TryAddAgent(int id, int x, int z, f64 speed)
+        public bool TryAddAgent(int id, int x, int z, f64 speed, f64 radius = default)
         {
             try
             {
-                AddAgent(id, x, z, speed);
+                AddAgent(id, x, z, speed, radius);
 
                 return true;
             }
@@ -446,7 +481,8 @@ namespace Oathx.Pathfinder
         /// <returns>True means accepted, not necessarily reachable; independent mode requires an immediate valid route.</returns>
         public bool TrySetDestination(int id, int x, int z)
         {
-            if (!agents.TryGetValue(id, out var agent) || !map.IsWalkable(x, z))
+            if (!agents.TryGetValue(id, out var agent) || !map.IsWalkable(x, z)
+                || !layer.Fits(x, z, agent.bodyRadius))
                 return false;
             if (crowd != null)
             {
@@ -454,7 +490,11 @@ namespace Oathx.Pathfinder
 
                 return true;
             }
-            if (!agent.needsPath || !TryFindPath(agent.cellX, agent.cellZ, x, z, out GridPath path))
+            if (!agent.needsPath)
+                return false;
+
+            var path = AgentPath(agent, x, z);
+            if (path.status != PathStatus.Success)
                 return false;
             SetAgentPath(id, path);
 
@@ -465,20 +505,22 @@ namespace Oathx.Pathfinder
         /// <param name="id">Agent identifier.</param>
         /// <param name="cell">Start or goal cell.</param>
         /// <param name="speed">Positive world units per second.</param>
+        /// <param name="radius">Horizontal body radius in world units.</param>
         /// <returns>Whether the operation was accepted.</returns>
-        public bool TryAddAgent(int id, GridCell cell, f64 speed)
+        public bool TryAddAgent(int id, GridCell cell, f64 speed, f64 radius = default)
         {
-            return TryAddAgent(id, cell.x, cell.z, speed);
+            return TryAddAgent(id, cell.x, cell.z, speed, radius);
         }
 
         /// <summary>Attempt the operation using the containing cell of a world position.</summary>
         /// <param name="id">Agent identifier.</param>
         /// <param name="position">World position; Y is ignored.</param>
         /// <param name="speed">Positive world units per second.</param>
+        /// <param name="radius">Horizontal body radius in world units.</param>
         /// <returns>False for an out-of-bounds position or rejected operation.</returns>
-        public bool TryAddAgent(int id, F64Vector3D position, f64 speed)
+        public bool TryAddAgent(int id, F64Vector3D position, f64 speed, f64 radius = default)
         {
-            return TryWorldToCell(position, out GridCell cell) && TryAddAgent(id, cell, speed);
+            return TryWorldToCell(position, out GridCell cell) && TryAddAgent(id, cell.x, cell.z, speed, radius);
         }
 
         /// <summary>Attempt the operation using cell coordinates.</summary>
@@ -585,12 +627,17 @@ namespace Oathx.Pathfinder
         /// <param name="x">Cell column.</param>
         /// <param name="z">Cell row.</param>
         /// <param name="speed">Positive world units per simulation second.</param>
-        public void AddAgent(int id, int x, int z, f64 speed)
+        /// <param name="radius">Horizontal body radius in world units.</param>
+        public void AddAgent(int id, int x, int z, f64 speed, f64 radius = default)
         {
-            if (agents.ContainsKey(id) || layer.IsBlocked(x, z))
+            if (agents.ContainsKey(id) || radius < f64.Zero || layer.IsBlocked(x, z)
+                || radius > f64.Zero && !CanStand(id, x, z, radius))
                 throw new ArgumentException("Agent identifier is duplicated or the start cell is blocked.");
             var agent = crowd != null ? crowd.AddAgent(id, x, z, speed) : new GridAIAgent(map, x, z, speed);
+            agent.bodyRadius = radius;
             agents.Add(id, agent);
+            if (radius > f64.Zero)
+                crowd?.SetCrowdWeight(id, 1);
         }
 
         /// <summary>Unregister an agent and immediately release its reservations.</summary>
@@ -723,8 +770,17 @@ namespace Oathx.Pathfinder
             else
             {
                 var agent = agents[id];
-                SetAgentPath(id, FindPath(agent.cellX, agent.cellZ, x, z));
+                SetAgentPath(id, AgentPath(agent, x, z));
             }
+        }
+
+        /// <summary>Independent followers also need clearance on every edge.</summary>
+        private GridPath AgentPath(GridAIAgent agent, int x, int z)
+        {
+            if (agent.bodyRadius + agent.bodyRadius <= map.cellSize)
+                return FindPath(agent.cellX, agent.cellZ, x, z);
+
+            return finder.detail.FindPath(agent.cellX, agent.cellZ, x, z, null, null, null, agent.bodyRadius);
         }
 
         /// <summary>Assign a validated route only in independent mode; avoidance mode rejects this bypass.</summary>
@@ -846,6 +902,9 @@ namespace Oathx.Pathfinder
                 return false;
             if ((x != nx || z != nz) && !layer.CanTraverse(x, z, nx, nz))
                 return false;
+            if (agents[id].bodyRadius > f64.Zero && !layer.Fits(next, nx, nz, agents[id].bodyRadius))
+                return false;
+
             if (crowd != null && !crowd.CanMoveDirectly(id, x, z, nx, nz))
                 return false;
 

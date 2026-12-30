@@ -57,9 +57,22 @@ public sealed class UIHome : UIWidget<VMHome>
     [SerializeField]
     private DeliveryAsset[] deliveries;
 
+    /// <summary>Shared repair defaults used by the interaction and its task label.</summary>
+    private CampfireRules constructionRules;
+
+    /// <summary>Chapter parts use the same icon for combat, settlement and construction.</summary>
+    private readonly Dictionary<int, DeliveryAsset> parts = new Dictionary<int, DeliveryAsset>();
+
     /// <summary>Authored mail page using the same canvas as the Home controls.</summary>
     [SerializeField]
     internal UIMail mailTemplate;
+
+    /// <summary>Open the report at the village summary.</summary>
+    internal System.Func<bool> openVillage;
+
+    /// <summary>Shared illustrated header and service symbols for the village report.</summary>
+    [SerializeField]
+    private Sprite[] villageArt;
 
     /// <summary>Village controls hidden during combat.</summary>
     [SerializeField]
@@ -81,7 +94,7 @@ public sealed class UIHome : UIWidget<VMHome>
     private Image hungerMask;
 
     /// <summary>Last value painted on this portrait.</summary>
-    private int displayedSatiety = -1;
+    private (int units, int capacity, bool starving) displayedSatiety;
 
     /// <summary>Menu entries without an installed system.</summary>
     [SerializeField]
@@ -159,6 +172,29 @@ public sealed class UIHome : UIWidget<VMHome>
     /// <summary>Calendar hour shared by the task bar and inbox.</summary>
     internal int dayStartHour { get; set; }
 
+    /// <summary>Shade the missing satiety without affecting portrait input.</summary>
+    /// <param name="units">Chief satiety in sixtieths of a point.</param>
+    /// <param name="capacity">Current maximum in the same units as satiety.</param>
+    /// <param name="starving">Active hunger penalty.</param>
+    /// <returns>Whether the portrait changed.</returns>
+    public bool ShowSatiety(int units, int capacity, bool starving)
+    {
+        if (displayedSatiety == (units, capacity, starving))
+            return false;
+
+        displayedSatiety = (units, capacity, starving);
+        var rules = TownProducts.current;
+        hungerMask.fillAmount = 1f - (float)units / capacity;
+        if (starving)
+            hungerMask.color = new Color32(212, 32, 16, 148);
+        else if (units * 100L < capacity * (long)rules.hungry)
+            hungerMask.color = new Color32(224, 107, 12, 120);
+        else
+            hungerMask.color = new Color32(27, 17, 14, 115);
+
+        return true;
+    }
+
     /// <summary>Explain a blocked visit using the configured attendant and opening hour.</summary>
     internal string RestNotice(int facilityId)
     {
@@ -184,6 +220,21 @@ public sealed class UIHome : UIWidget<VMHome>
 
     /// <summary>Browse the current expedition chapter from the exploration entry.</summary>
     internal System.Func<bool> openExpedition;
+
+    /// <summary>Use the chief's circular silhouette for the village roster.</summary>
+    /// <returns>Round mask from the Home portrait.</returns>
+    internal Sprite PortraitDisc()
+    {
+        return hungerMask.sprite;
+    }
+
+    /// <summary>Read an illustration in the order supplied by the village art preset.</summary>
+    /// <param name="index">Banner, inn, clinic, shop, or generic facility.</param>
+    /// <returns>Illustration for this part of the report.</returns>
+    internal Sprite VillageArt(int index)
+    {
+        return villageArt[index];
+    }
 
     /// <summary>Resolve a roster portrait from the shared Home icon collection.</summary>
     internal Sprite ExpeditionPortrait(HeroEntity hero)
@@ -248,7 +299,29 @@ public sealed class UIHome : UIWidget<VMHome>
     /// <returns>Matching asset or null for a resource without a delivery visual.</returns>
     internal DeliveryAsset Delivery(int resource)
     {
+        if (parts.TryGetValue(resource, out var part))
+            return part;
+
         return System.Array.Find(deliveries, item => item.resource == resource);
+    }
+
+    /// <summary>Prepare the construction arcs when entering the village.</summary>
+    /// <param name="rules">Village repair costs.</param>
+    internal void LoadParts(CampfireRules rules)
+    {
+        constructionRules = rules;
+        foreach (int id in Config.Excel.taskChapterConfig.Values.SelectMany(chapter => chapter.TaskIDs))
+        {
+            var rule = TaskParameters.Definition(id);
+            if (rule.buildFor == 0 || string.IsNullOrEmpty(rule.cargoIcon))
+                continue;
+
+            UIResourceManager.GetSingleton().LoadAsync<Sprite>(rule.cargoIcon, asset =>
+            {
+                if (this && asset is Sprite sprite)
+                    parts[rule.materialId] = new DeliveryAsset { resource = rule.materialId, icon = sprite };
+            });
+        }
     }
 
     /// <summary>Read one line per tap and resume the interaction after the last line.</summary>
@@ -453,25 +526,6 @@ public sealed class UIHome : UIWidget<VMHome>
         }
     }
 
-    /// <summary>Shade the missing satiety without affecting portrait input.</summary>
-    /// <param name="units">Chief satiety in sixtieths of a point.</param>
-    /// <param name="starving">Active hunger penalty.</param>
-    public void ShowSatiety(int units, bool starving)
-    {
-        if (displayedSatiety == units)
-            return;
-
-        displayedSatiety = units;
-        var rules = TownProducts.current;
-        hungerMask.fillAmount = 1f - (float)units / HeroNutrition.capacity;
-        if (starving)
-            hungerMask.color = new Color32(212, 32, 16, 148);
-        else if (units < rules.hungry * 60)
-            hungerMask.color = new Color32(224, 107, 12, 120);
-        else
-            hungerMask.color = new Color32(27, 17, 14, 115);
-    }
-
     /// <summary>Update the HUD after a completed simulation batch.</summary>
     /// <param name="actor">Main hero at the synchronization point.</param>
     /// <param name="target">Current hostile or null outside combat.</param>
@@ -639,9 +693,9 @@ public sealed class UIHome : UIWidget<VMHome>
         }
         else if (task == null)
         {
-            vm.TaskText = "查看库存，准备季末防守";
+            vm.TaskText = CommonText.Get(Config.Excel.HOME_STOCK_GUIDE);
             vm.TaskProgress = string.Empty;
-            vm.TaskAction = "查看";
+            vm.TaskAction = CommonText.Get(Config.Excel.HOME_STOCK_VIEW);
             vm.ChapterText = string.Empty;
         }
         else
@@ -680,12 +734,37 @@ public sealed class UIHome : UIWidget<VMHome>
             if (parameters.facilityAction || parameters.activity)
             {
                 spiritGuide = parameters.trigger == "HeroDeath";
-                if (parameters.repairWood > 0)
-                    vm.TaskProgress = $"木材 {entity.GetResourceValue(Config.Excel.RESOURCE_WOOD)}/{parameters.repairWood}";
-                foreach (var cost in parameters.costs)
+                if (parameters.unlockFacilities.Count > 0 && parameters.costs.Count > 0)
                 {
-                    vm.TaskProgress += " · " + CommonText.Get(cost.id)
-                        + " " + cost.number;
+                    var missing = parameters.costs.Find(cost => entity.GetResourceValue(cost.id) < cost.number);
+                    if (missing != null)
+                    {
+                        vm.TaskProgress = missing.Shortage(entity);
+                    }
+                    else
+                    {
+                        constructionRules ??= CampfireRules.Load();
+                        int wood = constructionRules.RequiredWood(config.Condition, parameters);
+                        vm.TaskProgress = wood > 0
+                            ? $"木材 {entity.GetResourceValue(Config.Excel.RESOURCE_WOOD)}/{wood}"
+                            : CommonText.Get(parameters.costs.Last().id) + " ✓";
+
+                        var fee = parameters.costs.Find(cost => cost.id == TownProducts.current.gold);
+                        if (fee != null)
+                            vm.TaskProgress += " · " + CommonText.Get(Config.Excel.TEXT_BUILDING_COST,
+                                CommonText.Get(fee.id), fee.number);
+                    }
+                }
+                else
+                {
+                    if (parameters.repairWood > 0)
+                    {
+                        long wood = entity.GetResourceValue(Config.Excel.RESOURCE_WOOD);
+                        vm.TaskProgress = $"木材 {wood}/{parameters.repairWood}";
+                    }
+
+                    foreach (var cost in parameters.costs)
+                        vm.TaskProgress += " · " + CommonText.Get(cost.id) + " " + cost.number;
                 }
 
                 if (parameters.readyLabel != null && entity.tasks.GetStatus(task.taskId) == TaskStatus.Ready)
@@ -747,8 +826,7 @@ public sealed class UIHome : UIWidget<VMHome>
         vm.SkillClick = Send<ReqOpenCharacter>;
         portrait.onClick.AddListener(() => Send<ReqOpenCharacter>(portrait));
 
-        var panel = facilities.transform.parent.gameObject;
-        overview.onClick.AddListener(() => panel.SetActive(!panel.activeSelf));
+        overview.onClick.AddListener(() => openVillage());
         more.onClick.AddListener(() => overflow.SetActive(!overflow.activeSelf));
 
         foreach (var button in pending)

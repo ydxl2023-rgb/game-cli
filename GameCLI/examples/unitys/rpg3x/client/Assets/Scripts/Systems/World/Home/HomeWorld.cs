@@ -220,7 +220,6 @@ public sealed partial class HomeWorld : PlayWorld
             cameraController.floatingJoystick = false;
         }
 
-        arrivals.Clear();
         CloseProduction();
         presentation?.CloseFormation();
         logic?.StopMove();
@@ -327,6 +326,7 @@ public sealed partial class HomeWorld : PlayWorld
 
         var ui = UISystem.GetSingleton();
         bool visible = presentation.officeOpen || presentation.formationOpen || productionSite != 0
+            || presentation.stock != null
             || (ui.TryGetWidget<UIHome>(out var hud) && hud.dialogueOpen)
             || ui.TryGetWidget<UICharacter>(out _);
         if (menuVisible != visible)
@@ -393,7 +393,13 @@ public sealed partial class HomeWorld : PlayWorld
         displayWorld.Update(deltaTime, interpolation);
         bool resting = displayWorld.worldTime.phase == WorldDayPhase.Night;
         presentation.goldMine.Present(minerSample, interpolation, deltaTime, resting);
-        presentation.lumberMill.Present(lumberSample, interpolation, deltaTime, resting);
+        if (presentation.lumberMill.Present(lumberSample, interpolation, deltaTime, resting))
+        {
+            var mill = TaskParameters.Worker("LumberMill").job;
+            var worker = presentation.lumberMill.worker;
+            if (!string.IsNullOrEmpty(mill.speech))
+                presentation.ShowRecoverySpeech(-mill.facilityId, mill.speech, worker);
+        }
 
         // Cache the approach for navigation, but show both guide visuals only on request.
         Vector3? marker = null;
@@ -605,6 +611,34 @@ public sealed partial class HomeWorld : PlayWorld
     }
 
     /// <summary>
+    /// Bring saved positions on removed land back to the nearest edge of the Home grid.
+    /// </summary>
+    /// <param name="map">Current navigation surface.</param>
+    /// <param name="checkpoint">Home positions retained from the previous visit.</param>
+    private static void FitCheckpoint(GridMap map, HomeWorldCheckpoint checkpoint)
+    {
+        var min = map.GetCenter(0, 0);
+        var max = map.GetCenter(map.width - 1, map.height - 1);
+
+        (long, long) Fit(long x, long z)
+        {
+            if (map.TryWorldToCell(F64Vector3D.FromRaw(x, 0, z), out _, out _))
+                return (x, z);
+
+            return (Math.Clamp(x, min.RawX, max.RawX), Math.Clamp(z, min.RawZ, max.RawZ));
+        }
+
+        foreach (var enemy in checkpoint.monsters)
+            (enemy.xRaw, enemy.zRaw) = Fit(enemy.xRaw, enemy.zRaw);
+
+        foreach (var hero in checkpoint.recoveries)
+            (hero.xRaw, hero.zRaw) = Fit(hero.xRaw, hero.zRaw);
+
+        foreach (var item in checkpoint.groundLoot)
+            (item.xRaw, item.zRaw) = Fit(item.xRaw, item.zRaw);
+    }
+
+    /// <summary>
     /// Initialize simulation from pure navigation data supplied by scene loading.
     /// </summary>
     /// <param name="map">Baked navigation data without Unity objects.</param>
@@ -614,6 +648,8 @@ public sealed partial class HomeWorld : PlayWorld
             return;
 
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+        if (master.homeWorld != null)
+            FitCheckpoint(map, master.homeWorld);
 
         var posts = Config.Excel.facilityConfig.Values.Where(value => value.NpcCharacterId > 0)
             .Select(value => (facilityId: value.ID, buildingId: value.BuildingId,
@@ -640,24 +676,28 @@ public sealed partial class HomeWorld : PlayWorld
             portions = TownProducts.current.products.ToDictionary(pair => pair.Key, pair => master.GetResourceValue(pair.Value.bagId)),
             fireRules = CampfireRules.Load(),
             statistics = StatisticsPolicy.Read(),
+            retryDuration = presentation.TryGetShape(setting.actorId, out var chief)
+                ? ToFixed(chief.rebirthDuration) : f64.Zero,
             defenses = Config.Excel.taskConfig.Values.Where(task => task.Condition == "DefendVillage")
                 .ToDictionary(task => task.ID, task =>
                 {
                     var wave = TaskParameters.Read(task.ID);
                     return (wave.raidHealthPercent, wave.raidAttackPercent, wave.raidScalePercent, wave.raidBuildingId,
-                        wave.raidCasualtyRecruitId, wave.raidGroupId);
+                        wave.raidCasualtyRecruitId, wave.raidGroupId, wave.raidRetry);
                 }),
             threadMode = setting.threadMode,
             deltaTime = setting.deltaTime,
             actorId = setting.actorId,
             campId = setting.campId,
             canBlock = weaponPreviews[weaponIndex].canBlock,
+            bodyRadius = ToFixed(Config.Excel.characterConfig[hero.configurationId].BodyRadius),
             detectionRadius = ToFixed(WorldEventConfiguration.GetAI(hero.configurationId).DetectionRadius),
             guard = WorldEventConfiguration.GetGuard(hero.configurationId),
             time = setting.CreateCalendar(),
             events = WorldEventConfiguration.BuildEvents(setting.fightId),
             spawnGroups = WorldEventConfiguration.BuildSpawnGroups(presentation.GetMonsterTemplate),
             chiefHeroId = master.mainHeroId,
+            chiefSatietyMax = hero.satietyMax,
             checkpoint = master.homeWorld,
             buildings = presentation.buildings.ToArray(),
             repairObstacles = presentation.repairObstacles.Where(pair => !master.IsFacilityUnlocked(pair.Key))

@@ -93,14 +93,15 @@ public static class HomeGroundAuthoring
         EditorUtility.SetDirty(dirt);
         EditorUtility.SetDirty(detail);
         data.terrainLayers = new[] { grass, dirt, detail };
-        data.alphamapResolution = 2048;
-        var paint = new float[2048, 2048, 3];
+        int resolution = data.alphamapResolution;
+        var paint = new float[resolution, resolution, 3];
         Vector3 origin = terrain.transform.position;
-        for (int z = 0; z < 2048; z++)
+        for (int z = 0; z < resolution; z++)
         {
-            for (int x = 0; x < 2048; x++)
+            for (int x = 0; x < resolution; x++)
             {
-                var point = new Vector2(origin.x + x * data.size.x / 2047f, origin.z + z * data.size.z / 2047f);
+                var point = new Vector2(origin.x + x * data.size.x / (resolution - 1),
+                    origin.z + z * data.size.z / (resolution - 1));
                 float noise = Mathf.PerlinNoise(point.x * 0.24f + 72f, point.y * 0.24f + 37f);
                 float earth = 0f;
                 if (point.x > -55f && point.x < 25f && point.y > -25f && point.y < 65f)
@@ -125,7 +126,7 @@ public static class HomeGroundAuthoring
         AssetDatabase.SaveAssets();
         terrain.Flush();
         Capture(objects, center);
-        File.WriteAllText(output + "result.txt", "PASS: 8 connected NPC routes; 3 terrain layers; 2048 control map; unchanged heights, scene transforms and navigation.\n");
+        File.WriteAllText(output + "result.txt", "PASS: 8 connected NPC routes; 3 terrain layers; " + resolution + " control map; unchanged heights, scene transforms and navigation.\n");
         EditorSceneManager.CloseScene(scene, true);
     }
 
