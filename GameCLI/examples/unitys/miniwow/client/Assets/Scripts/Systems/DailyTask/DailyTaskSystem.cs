@@ -108,14 +108,10 @@ public sealed class DailyTaskSystem : RuntimeSystem
         {
             var village = home.village;
             village.PrepareDaily(false);
-            var period = village.CaptureDaily();
-            bool changed = previous == null || previous.day != period.day
-                || previous.tasks.Count != period.tasks.Count || previous.stages.Count != period.stages.Count
-                || previous.progress.Count != period.progress.Count
-                || period.progress.Any(pair => !previous.progress.TryGetValue(pair.Key, out long old)
-                    || old != pair.Value);
+            bool changed = village.DailyChanged(previous);
             if (changed)
             {
+                var period = village.CaptureDaily();
                 var stages = Excel.dailyPoolConfig[period.poolId].StageIDs;
                 overlay.ShowDailyDot(period.Rows().Any(row => row.status == TaskStatus.Completed)
                     || stages.Select(id => Excel.dailyStageConfig[id])
@@ -200,7 +196,7 @@ public sealed class DailyTaskSystem : RuntimeSystem
             || !page.Presented() || page.day != HomeVillageSave.dailyDay)
             return;
 
-        var row = home.village.CaptureDaily().Rows().FirstOrDefault(t => t.configuration.ID == message.taskId);
+        var row = home.village.ReadDailyRow(message.taskId);
         if (row == null || row.status != TaskStatus.Active || row.configuration.GuideID == 0
             || !Excel.taskGuideConfig.ContainsKey(row.configuration.GuideID))
             return;
@@ -221,8 +217,7 @@ public sealed class DailyTaskSystem : RuntimeSystem
             || ui.TryGetWidget<UIChapterReward>(out _))
             return;
 
-        if (message.stage == 0 && !home.village.CaptureDaily().Rows().Any(row =>
-            row.configuration.ID == message.taskId && row.status == TaskStatus.Completed))
+        if (message.stage == 0 && home.village.ReadDailyRow(message.taskId)?.status != TaskStatus.Completed)
             return;
 
         var rewards = home.village.ReceiveDaily(page.day, message.stage);

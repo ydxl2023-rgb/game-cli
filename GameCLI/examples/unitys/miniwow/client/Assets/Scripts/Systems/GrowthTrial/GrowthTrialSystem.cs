@@ -59,7 +59,8 @@ public sealed class GrowthTrialSystem : RuntimeSystem
     {
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         if (home && home.IsInitialized()
-            && home.village.HasTaskReceipt(Excel.growthTrialSettingConfig[5].RequiredTaskID))
+            && home.village.HasTaskReceipt(Excel.growthTrialSettingConfig[5].RequiredTaskID)
+            && home.village.GrowthTrialChanged())
             Refresh();
     }
 

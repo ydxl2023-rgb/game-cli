@@ -57,6 +57,10 @@ public sealed class UIDailyTask : UIWidget<VMDailyTask>
     [SerializeField]
     private Button[] boxes;
 
+    /// <summary>Back and front particle surfaces in stage order.</summary>
+    [SerializeField]
+    private RectTransform[] chestEffects;
+
     /// <summary>Stage thresholds.</summary>
     [SerializeField]
     private Text[] thresholds;
@@ -140,6 +144,9 @@ public sealed class UIDailyTask : UIWidget<VMDailyTask>
     /// <summary>Releases pending capture and click handlers.</summary>
     public override void Deactive()
     {
+        foreach (var effect in chestEffects)
+            effect.gameObject.SetActive(false);
+
         foreach (var box in boxes)
             box.onClick.RemoveAllListeners();
 
@@ -178,7 +185,11 @@ public sealed class UIDailyTask : UIWidget<VMDailyTask>
             button.onClick.RemoveAllListeners();
             button.gameObject.SetActive(i < stages.Count);
             if (i >= stages.Count)
+            {
+                chestEffects[i * 2].gameObject.SetActive(false);
+                chestEffects[i * 2 + 1].gameObject.SetActive(false);
                 continue;
+            }
 
             var stage = Excel.dailyStageConfig[stages[i]];
             bool big = i == stages.Count - 1;
@@ -190,6 +201,14 @@ public sealed class UIDailyTask : UIWidget<VMDailyTask>
             var rect = (RectTransform)button.transform;
             rect.sizeDelta = new Vector2(284, 260) * (big ? .45f : .375f);
             rect.anchoredPosition = new Vector2(135 + 488 / stages.Count * (i + 1) - 66, big ? -449 : -446) * 1.5f;
+            var origin = rect.anchoredPosition + rect.rect.center + new Vector2(1, big ? 2 : -1) * 1.5f;
+            for (int layer = 0; layer < 2; layer++)
+            {
+                var effect = chestEffects[i * 2 + layer];
+                effect.anchoredPosition = origin;
+                effect.gameObject.SetActive(available);
+            }
+
             var threshold = thresholds[i];
             threshold.text = stage.Threshold.ToString();
 

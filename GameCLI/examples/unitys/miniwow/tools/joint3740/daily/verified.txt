@@ -1,0 +1,20 @@
+80007 daily ManorGatherResourceTimes 1 9004001
+80011 daily ManorCheerOthersWinTimes 1 0
+90032 2 ManorReachLevel 2 9004001
+90033 2 ManorReachLevel 3 9004001
+90034 2 ManorReachLevel 4 9004001
+90035 2 ManorReachLevel 5 9004001
+90050 3 HaveStatueNumber 5 9010001
+90065 4 HeroBreakthrougCount 5 9002001
+90081 5 AnyWorkerReachLevel 5 9015001
+PASS 11 daily + 85 trial, 3 feature gates, 113 -> 0
+PASS 61431, 7/11, stage thresholds and rewards, no cheer route, 2 native textures, 5 source bundles
+first {'createdDay': [20802, 20817], 'daily.day': [20802, 20817]} [80001, 80005, 80006] [1] {'20005': 30, '70008': 2700, '83008': 28, '70047': 5, '81001': 39}
+later {'createdDay': [20802, 20814], 'daily.day': [20805, 20817]} [80001, 80003, 80004, 80005, 80007, 80009] [1, 2] {'20005': 60, '70008': 21360, '83008': 44, '70047': 184, '81001': 113}
+last {'createdDay': [20802, 20814], 'daily.day': [20805, 20817]} [80001, 80003, 80004, 80005, 80007, 80009, 80002, 80008, 80011] [1, 2, 3] {'20005': 90, '70008': 21440, '83008': 58, '70047': 184, '81001': 115}
+second {'createdDay': [20802, 20816], 'daily.day': [20802, 20816]} [80001] [] {'20005': 10, '70008': 2660, '83008': 23, '70047': 0, '81001': 39}
+midnight {'createdDay': [20802, 20813], 'daily.day': [20805, 20816]} [80001] [] {'20005': 10, '70008': 21400, '83008': 43, '70047': 184, '81001': 113}
+cheer {} [80011] [] {'20005': 10, '70008': 21400, '83008': 43, '70047': 184, '81001': 113}
+gather {} [80007] [] {'20005': 10, '70008': 20060, '83008': 28, '70047': 174, '81001': 99}
+draw {'daily.day': [20805, 20817]} [80001, 80003, 80004, 80005, 80007, 80010] [1, 2] {'20005': 60, '70008': 20160, '83008': 43, '70047': 184, '81001': 98}
+PASS 8 staged cases, 16 Mono processes, 200 checks and 8 reopened SQLite stores

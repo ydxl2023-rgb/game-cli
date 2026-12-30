@@ -1,11 +1,16 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using Config;
 
 /// <summary>One calendar period in the same transaction as inventory.</summary>
 public sealed class DailyTaskSave
 {
+    /// <summary>Ordered candidates expire with the issued pool's configuration.</summary>
+    private static readonly ConditionalWeakTable<DailyPool, Dictionary<ETaskConditionType, List<int>>> byCondition =
+        new ConditionalWeakTable<DailyPool, Dictionary<ETaskConditionType, List<int>>>();
+
     /// <summary>Local civil day since the Unix epoch.</summary>
     public long day
     { get; set; }
@@ -31,14 +36,58 @@ public sealed class DailyTaskSave
     public IEnumerable<TaskEntity> Rows()
     {
         foreach (int id in Excel.dailyPoolConfig[poolId].TaskIDs)
-        {
-            var row = new TaskEntity(Excel.taskConfig[id]);
-            progress.TryGetValue(id, out long value);
-            row.Restore(value, tasks.Contains(id) ? TaskStatus.Claimed :
-                value == row.configuration.FinishValue ? TaskStatus.Completed : TaskStatus.Active);
+            yield return Row(id);
+    }
 
-            yield return row;
+    /// <summary>Project a single row which belongs to this pool.</summary>
+    /// <param name="id">Original task key.</param>
+    /// <returns>Detached status and configuration.</returns>
+    internal TaskEntity Row(int id)
+    {
+        var row = new TaskEntity(Excel.taskConfig[id]);
+        progress.TryGetValue(id, out long value);
+        row.Restore(value, tasks.Contains(id) ? TaskStatus.Claimed :
+            value == row.configuration.FinishValue ? TaskStatus.Completed : TaskStatus.Active);
+
+        return row;
+    }
+
+    /// <summary>Apply a successful transaction only to relevant unfinished rows.</summary>
+    /// <param name="kind">Committed gameplay condition.</param>
+    /// <param name="source">Building or wildcard.</param>
+    /// <param name="amount">Settled units.</param>
+    internal void Observe(ETaskConditionType kind, int source, int amount)
+    {
+        var pool = Excel.dailyPoolConfig[poolId];
+        if (!byCondition.TryGetValue(pool, out var index))
+            index = byCondition.GetValue(pool, IndexPool);
+
+        if (!index.TryGetValue(kind, out var ids))
+            return;
+
+        foreach (int id in ids)
+        {
+            var cfg = Excel.taskConfig[id];
+            if (tasks.Contains(id) || progress.TryGetValue(id, out long value) && value == cfg.FinishValue)
+                continue;
+
+            var row = Row(id);
+            bool anyBuilding = kind == ETaskConditionType.ReceiveBuildingGold
+                && source > 0 && cfg.Param1 == -1;
+            if (row.Apply(new TaskProgressReported {
+                taskId = id, condition = kind, param1 = anyBuilding ? -1 : source, value = row.progress + amount
+            }))
+                progress[id] = row.progress;
         }
+    }
+
+    /// <summary>Preserve pool order for every condition with multiple targets.</summary>
+    /// <param name="pool">Loaded pool definition.</param>
+    /// <returns>Private index for this definition.</returns>
+    private static Dictionary<ETaskConditionType, List<int>> IndexPool(DailyPool pool)
+    {
+        return pool.TaskIDs.GroupBy(id => Excel.taskConfig[id].TaskConditionType)
+            .ToDictionary(group => group.Key, group => group.ToList());
     }
 }
 
@@ -87,19 +136,7 @@ public sealed partial class HomeVillageSave
         if (daily.day != today)
             return;
 
-        foreach (var row in daily.Rows())
-        {
-            if (row.configuration.TaskConditionType != kind || row.status != TaskStatus.Active)
-                continue;
-
-            bool anyBuilding = kind == ETaskConditionType.ReceiveBuildingGold
-                && source > 0 && row.configuration.Param1 == -1;
-            if (row.Apply(new TaskProgressReported {
-                taskId = row.configuration.ID, condition = kind,
-                param1 = anyBuilding ? -1 : source, value = row.progress + amount
-            }))
-                daily.progress[row.configuration.ID] = row.progress;
-        }
+        daily.Observe(kind, source, amount);
     }
 }
 
@@ -190,5 +227,32 @@ public sealed partial class HomeVillageEntity
             granted.TryGetValue(item, out long previous);
             granted[item] = checked(previous + amount);
         }
+    }
+
+    /// <summary>Validate a single pressed row against the currently issued pool.</summary>
+    /// <param name="id">Requested task key.</param>
+    /// <returns>Detached task or null when absent.</returns>
+    internal TaskEntity ReadDailyRow(int id)
+    {
+        return daily != null && Excel.dailyPoolConfig[daily.poolId].TaskIDs.Contains(id) ? daily.Row(id) : null;
+    }
+
+    /// <summary>Compare a prior projection without cloning the ledger every second.</summary>
+    /// <param name="previous">Last published period.</param>
+    /// <returns>Whether the page and entry need a new snapshot.</returns>
+    internal bool DailyChanged(DailyTaskSave previous)
+    {
+        if (previous == null || previous.day != daily.day || previous.poolId != daily.poolId
+            || previous.tasks.Count != daily.tasks.Count || previous.stages.Count != daily.stages.Count
+            || previous.progress.Count != daily.progress.Count)
+            return true;
+
+        foreach (var pair in daily.progress)
+        {
+            if (!previous.progress.TryGetValue(pair.Key, out long old) || old != pair.Value)
+                return true;
+        }
+
+        return false;
     }
 }

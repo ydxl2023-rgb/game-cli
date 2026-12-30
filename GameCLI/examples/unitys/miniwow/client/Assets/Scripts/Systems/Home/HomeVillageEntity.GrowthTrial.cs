@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using Config;
 using Oathx.Entity;
 
@@ -41,6 +42,14 @@ public sealed partial class HomeVillageSave
 /// <summary>Reuses the village snapshot and single durable commit for both protocol families.</summary>
 public sealed partial class HomeVillageEntity
 {
+    /// <summary>First levels indexed once per loaded table, including parts absent from old saves.</summary>
+    private static readonly ConditionalWeakTable<IReadOnlyDictionary<int, StatuePart>, List<int>> trialParts =
+        new ConditionalWeakTable<IReadOnlyDictionary<int, StatuePart>, List<int>>();
+
+    /// <summary>Last observed committed domains, scoped to this village and never serialized.</summary>
+    private (GrowthTrialSave trial, BlacksmithSave equipment, RelicDrawSave relics, long statue, int tower,
+        long manor, int owners, long score, long date, bool claimed, GrowthTrialSetting setting) trialInputs;
+
     /// <summary>Only successful task deliveries count toward the chapter condition.</summary>
     public int growthTrialCount
     {
@@ -144,6 +153,23 @@ public sealed partial class HomeVillageEntity
         return true;
     }
 
+    /// <summary>Filters unrelated village notifications before rebuilding the open days and their badges.</summary>
+    /// <returns>Whether an activity input changed since the previous notification.</returns>
+    internal bool GrowthTrialChanged()
+    {
+        var setting = Excel.growthTrialSettingConfig[5];
+        var collection = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+        var current = (state.growthTrial, state.blacksmith, state.relicDraw, state.statueRevision,
+            state.tower?.clearedId ?? 0, state.manor?.revision ?? 0L, heroes.count, Count(setting.ScoreItemID),
+            GrowthTrialSave.today, collection && collection.IsClaimed(setting.RequiredTaskID), setting);
+        if (trialInputs == current)
+            return false;
+
+        trialInputs = current;
+
+        return true;
+    }
+
     /// <summary>Uses issued task conditions and the same equipped-owner query as the chapter observer.</summary>
     /// <param name="saved">Current period ledger.</param>
     /// <param name="day">One-based event day.</param>
@@ -159,6 +185,7 @@ public sealed partial class HomeVillageEntity
         };
 
         HomeVillageSave next = null;
+        int? minimumStatueLevel = null;
         Dictionary<(ETaskConditionType kind, int parameter), int> relicCounts = null;
         foreach (int index in setting.DayIDs)
         {
@@ -200,7 +227,14 @@ public sealed partial class HomeVillageEntity
                     saved.counts.TryGetValue(row.TaskConditionType, out value);
                 else if (seconds > 0)
                 {
-                    value = TrialTargetValue(row);
+                    if (row.TaskConditionType == ETaskConditionType.AllStatueLevelTo)
+                    {
+                        minimumStatueLevel ??= MinimumTrialStatueLevel();
+                        value = minimumStatueLevel.Value >= row.Param1 ? 1 : 0;
+                    }
+                    else
+                        value = TrialTargetValue(row);
+
                     if (value >= row.FinishValue)
                     {
                         next ??= Candidate(VillageWrite.Trial);
@@ -229,6 +263,39 @@ public sealed partial class HomeVillageEntity
         return view;
     }
 
+    /// <summary>Indexes only the original first level of each configured part.</summary>
+    /// <param name="table">Current configuration generation.</param>
+    /// <returns>Part identities in source order.</returns>
+    private static List<int> IndexTrialParts(IReadOnlyDictionary<int, StatuePart> table)
+    {
+        var parts = new List<int>();
+        foreach (var row in table.Values)
+            if (row.Lv == 1)
+                parts.Add(row.Part);
+
+        return parts;
+    }
+
+    /// <summary>Reads the weakest part once for all thresholds in the same response.</summary>
+    /// <returns>Minimum actual level, including original level one for unsaved parts.</returns>
+    private int MinimumTrialStatueLevel()
+    {
+        var table = Excel.statuePartConfig;
+        if (!trialParts.TryGetValue(table, out var parts))
+            parts = trialParts.GetValue(table, IndexTrialParts);
+
+        int minimum = int.MaxValue;
+        foreach (int part in parts)
+        {
+            if (!state.statueParts.TryGetValue(part, out int id))
+                return 1;
+
+            minimum = Math.Min(minimum, table[id].Lv);
+        }
+
+        return minimum;
+    }
+
     /// <summary>Reads committed state only while the corresponding trial group is open.</summary>
     /// <param name="row">Original threshold and filters for the issued row.</param>
     /// <returns>Matching receipt, level or equipped count.</returns>
@@ -240,9 +307,6 @@ public sealed partial class HomeVillageEntity
                 return TowerProgressFor(row);
             case ETaskConditionType.HaveStatueNumber:
                 return StatueProgressFor(row);
-            case ETaskConditionType.AllStatueLevelTo:
-                return Excel.statuePartConfig.Values.Where(part => part.Lv == 1)
-                    .All(part => Excel.statuePartConfig[state.StatuePartId(part.Part)].Lv >= row.Param1) ? 1 : 0;
             case ETaskConditionType.ManorReachLevel:
                 return state.manor.level;
             case ETaskConditionType.AnyWorkerReachLevel:

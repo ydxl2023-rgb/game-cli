@@ -43,6 +43,12 @@ public static class MiniwowDailyTaskSetup
         try
         {
             MiniwowAndroidBuildSetup.RequireIdentity();
+            if (mode == "effects-preview" || mode == "effects-apply" || mode == "effects-verify")
+            {
+                File.WriteAllText(output, ChestEffects(mode).ToString());
+                return;
+            }
+
             if (detail)
             {
                 File.WriteAllText(output, RepairDetails(mode).ToString());
@@ -76,6 +82,148 @@ public static class MiniwowDailyTaskSetup
         {
             File.WriteAllText(output, new JObject { ["ok"] = false, ["error"] = error.ToString() }.ToString());
         }
+    }
+
+    /// <summary>Restore the two original emitters without rebuilding the edited daily page.</summary>
+    /// <param name="mode">Validate inputs, apply, or read back the serialized result.</param>
+    /// <returns>Emitter counts and native material bindings.</returns>
+    private static JObject ChestEffects(string mode)
+    {
+        const string input = "../tools/joint3740/daily/";
+        const string daily = folder + "UIDailyTask.prefab";
+        var imports = JObject.Parse(File.ReadAllText(input + "effects-imports.json"));
+        var sources = JArray.Parse(File.ReadAllText(input + "effects-source.json"));
+        if (sources.Count != 2)
+            throw new InvalidDataException(input);
+
+        foreach (var row in imports["assets"])
+        {
+            string path = (string)row["destination"];
+            if (!path.StartsWith(folder + "Effects/", StringComparison.Ordinal) || path.Contains(".."))
+                throw new InvalidDataException(path);
+
+            var data = File.ReadAllBytes(input + "client/" + path);
+            using var hash = System.Security.Cryptography.SHA256.Create();
+            string value = BitConverter.ToString(hash.ComputeHash(data)).Replace("-", "").ToLowerInvariant();
+            if (value != (string)row["sha256"] || File.Exists(path) && !data.SequenceEqual(File.ReadAllBytes(path)))
+                throw new InvalidDataException(path);
+
+            if (mode == "effects-apply")
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(path));
+                File.WriteAllBytes(path, data);
+            }
+        }
+
+        bool preview = mode == "effects-preview";
+        if (mode == "effects-apply")
+        {
+            AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+            foreach (var source in sources)
+            {
+                var effect = MiniwowOpeningEffectsSetup.CreateEffect(source);
+                try
+                {
+                    effect.SetActive(false);
+                    string path = folder + "Effects/" + effect.name + ".prefab";
+                    if (!PrefabUtility.SaveAsPrefabAsset(effect, path))
+                        throw new IOException(path);
+                }
+                finally
+                {
+                    Object.DestroyImmediate(effect);
+                }
+            }
+
+            AssetDatabase.SaveAssets();
+        }
+
+        if (mode != "effects-verify")
+            Edit(daily, root => BindChestEffects(root, preview), preview, false);
+
+        var report = new JArray();
+        if (!preview)
+        {
+            var page = AssetDatabase.LoadAssetAtPath<GameObject>(daily).GetComponent<UIDailyTask>();
+            var layers = new SerializedObject(page).FindProperty("chestEffects");
+            if (layers.arraySize != 6)
+                throw new InvalidDataException(daily);
+
+            for (int i = 0; i < layers.arraySize; i++)
+            {
+                var layer = (RectTransform)layers.GetArrayElementAtIndex(i).objectReferenceValue;
+                var owner = new SerializedObject(layer.GetComponent<BuildingUpgradeEffect>());
+                var asset = (GameObject)owner.FindProperty("effectPrefab").objectReferenceValue;
+                var box = layer.parent.Find("Box" + i / 2);
+                if (layer.gameObject.activeSelf || layer.GetComponent<RawImage>().raycastTarget
+                    || asset.name != (string)sources[i % 2]["name"]
+                    || layer.GetSiblingIndex() != box.GetSiblingIndex() + (i % 2 == 0 ? -1 : 1))
+                    throw new InvalidDataException(layer.name);
+
+                var particles = asset.GetComponentsInChildren<ParticleSystem>(true);
+                if (particles.Length != (i % 2 == 0 ? 2 : 3))
+                    throw new InvalidDataException(asset.name);
+
+                foreach (var particle in particles.Skip(1))
+                {
+                    var material = particle.GetComponent<ParticleSystemRenderer>().sharedMaterial;
+                    var sheet = particle.textureSheetAnimation;
+                    if (!material || !material.shader || material.passCount < 1
+                        || !material.mainTexture && !(sheet.enabled && sheet.spriteCount > 0 && sheet.GetSprite(0)))
+                        throw new InvalidDataException(particle.name);
+
+                    ShaderUtil.CompilePass(material, 0, true);
+                    if (ShaderUtil.ShaderHasError(material.shader))
+                        throw new InvalidDataException(material.name);
+
+                    report.Add(new JObject { ["layer"] = layer.name, ["emitter"] = particle.name,
+                        ["material"] = material.name, ["shader"] = material.shader.name });
+                }
+            }
+        }
+
+        return new JObject { ["ok"] = true, ["mode"] = mode, ["bindings"] = report };
+    }
+
+    /// <summary>Keep each back and front layer on opposite sides of its button.</summary>
+    /// <param name="root">Isolated daily page contents.</param>
+    /// <param name="preview">Skip dependencies until they have been imported.</param>
+    private static void BindChestEffects(GameObject root, bool preview)
+    {
+        var widget = root.GetComponent<UIDailyTask>();
+        var boxes = new SerializedObject(widget).FindProperty("boxes");
+        var layers = new RectTransform[boxes.arraySize * 2];
+        for (int i = 0; i < layers.Length; i++)
+        {
+            var box = (Button)boxes.GetArrayElementAtIndex(i / 2).objectReferenceValue;
+            string name = box.name + "Effect" + i % 2;
+            var old = box.transform.parent.Find(name);
+            if (old)
+                Object.DestroyImmediate(old.gameObject);
+
+            var rect = Rect(box.transform.parent, name, 288, 288);
+            rect.gameObject.SetActive(false);
+            rect.anchorMin = rect.anchorMax = Vector2.up;
+            rect.SetSiblingIndex(box.transform.GetSiblingIndex() + i % 2);
+            rect.gameObject.AddComponent<RawImage>().raycastTarget = false;
+            var fields = new SerializedObject(rect.gameObject.AddComponent<BuildingUpgradeEffect>());
+            if (!preview)
+            {
+                string path = folder + "Effects/ef_baoxiang_kelingqu_" + (i % 2 + 1) + ".prefab";
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+                if (!prefab)
+                    throw new InvalidDataException(path);
+
+                fields.FindProperty("effectPrefab").objectReferenceValue = prefab;
+            }
+
+            fields.FindProperty("pixelsPerUnit").floatValue = 156 * 1.5f;
+            fields.FindProperty("stagePosition").vector3Value = new Vector3(23400 + i * 50, 11000, 0);
+            fields.ApplyModifiedPropertiesWithoutUndo();
+            layers[i] = rect;
+        }
+
+        Set(widget, "chestEffects", layers);
     }
 
     /// <summary>Changes only the reward arrow tint and the original bag pivot.</summary>
