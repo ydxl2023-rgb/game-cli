@@ -9,7 +9,7 @@ using Oathx.Avatar;
 public sealed class HomeLumberView
 {
     /// <summary>Worker root on the repaired mill.</summary>
-    private readonly Transform worker;
+    internal readonly Transform worker;
 
     /// <summary>Authored standing points and their parent trees.</summary>
     private readonly Transform[] anchors;
@@ -232,6 +232,9 @@ public sealed class HomeLumberView
     public void Present(HomeWorker.Sample sample, float interpolation, float deltaTime, bool resting)
     {
         var next = resting ? HomeWorker.Phase.Hidden : sample.phase;
+        if (next == HomeWorker.Phase.Arriving)
+            next = HomeWorker.Phase.Walk;
+
         if (action != next)
         {
             ground.Swing(workerTree, 0);

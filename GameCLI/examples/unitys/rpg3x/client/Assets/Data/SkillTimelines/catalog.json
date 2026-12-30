@@ -1,6 +1,55 @@
 {
   "battlePresentation": {
+    "talentAuras": {
+      "27004": "effects/configs/common/lu_war13",
+      "26012": "effects/configs/common/buff_accelerate",
+      "25012": "effects/configs/common/lu_war05"
+    },
+    "talents": {
+      "25001": {"effect": "effects/configs/common/lu_war04_feedback", "seconds": 0.8, "shape": "Mark", "color": "#FF593B", "duration": 0.42, "size": 0.48},
+      "25002": {"effect": "effects/configs/common/lu_war15", "seconds": 1, "shape": "Shield", "color": "#85D6FF", "duration": 0.53, "size": 0.49},
+      "25003": {"shape": "Impact", "color": "#FFBE4D", "duration": 0.23, "size": 0.73},
+      "25005": {"effect": "effects/configs/common/lu_war12", "seconds": 1, "shape": "Break", "color": "#FFA153", "duration": 0.36, "size": 0.47},
+      "25006": {"shape": "Sweep", "color": "#FFC853", "duration": 0.32, "size": 1.65},
+      "25007": {"effect": "effects/configs/common/lu_war10_initiative", "seconds": 0.85, "shape": "Shout", "color": "#FF5125", "duration": 0.54, "size": 3.3},
+      "25009": {"shape": "Riposte", "color": "#FFA34D", "duration": 0.24, "size": 0.81},
+      "25010": {"effect": "effects/configs/common/lu_war01", "seconds": 1.2, "shape": "Rescue", "color": "#FF7762", "duration": 0.72, "size": 0.87},
+      "25013": {"effect": "effects/configs/common/buff_anger", "seconds": 1, "shape": "Rage", "color": "#F04730", "duration": 0.42, "size": 0.63},
+      "25014": {"effect": "effects/configs/common/buff_shockwave", "seconds": 0.85, "shape": "Roar", "color": "#F28536", "duration": 0.47, "size": 2.15},
+      "25016": {"effect": "effects/configs/common/effect_surround03_thunder", "seconds": 1, "shape": "Thunder", "color": "#8CDAFF", "duration": 0.4, "size": 2.48},
+      "25018": {"shape": "Stars", "color": "#FFD352", "duration": 0.56, "size": 0.58},
+      "25019": {"shape": "Cleave", "color": "#FF9E45", "duration": 0.25, "size": 0.74},
+      "25020": {"effect": "effects/configs/common/buff_trample", "seconds": 0.78, "shape": "Slam", "color": "#FFD461", "duration": 0.4, "size": 0.87},
+      "26001": {"shape": "Slash", "color": "#B88CFF", "duration": 0.2, "size": 0.66},
+      "26004": {"effect": "effects/configs/common/lu_war08", "seconds": 0.95, "shape": "Kick", "color": "#61EAFF", "duration": 0.32, "size": 0.65},
+      "26005": {"shape": "Cross", "color": "#F25384", "duration": 0.31, "size": 0.88},
+      "26006": {"effect": "effects/configs/common/lu_war11", "seconds": 0.9, "shape": "Haste", "color": "#90EDFF", "duration": 0.46, "size": 0.86},
+      "26014": {"shape": "Flurry", "color": "#BF7FFF", "duration": 0.49, "size": 1.41},
+      "26016": {"effect": "effects/configs/common/lu_war02", "seconds": 0.65, "shape": "Fade", "color": "#9690D9", "duration": 0.46, "size": 0.77},
+      "26020": {"effect": "effects/configs/common/lu_war16", "seconds": 1.15, "shape": "Frenzy", "color": "#FF4E89", "duration": 0.62, "size": 1.0},
+      "27001": {"effect": "effects/configs/common/skill_effect_addhp_once", "seconds": 1, "shape": "Heal", "color": "#70FFB6", "duration": 0.49, "size": 0.36},
+      "27002": {"effect": "effects/configs/common/buff_addhp", "seconds": 1.4, "shape": "Renew", "color": "#83F79C", "duration": 0.74, "size": 0.58},
+      "27005": {"shape": "Link", "color": "#64FFC1", "duration": 0.44, "size": 0.66},
+      "27009": {"effect": "effects/configs/common/effect_surround01", "seconds": 1.1, "shape": "Rescue", "color": "#FFF4A1", "duration": 0.72, "size": 0.95},
+      "27012": {"effect": "effects/configs/common/buff_disperse_hit", "seconds": 0.72, "shape": "Cleanse", "color": "#89F9FF", "duration": 0.54, "size": 0.81},
+      "27013": {"effect": "effects/configs/common/lu_war03", "seconds": 1, "shape": "Shield", "color": "#FFEFB0", "duration": 0.5, "size": 0.32},
+      "27014": {"shape": "Prayer", "color": "#94FFCA", "duration": 0.68, "size": 2.14},
+      "27015": {"effect": "effects/configs/common/buff_magic", "seconds": 1, "shape": "Focus", "color": "#A9C5FF", "duration": 0.63, "size": 0.47},
+      "27019": {"shape": "Penance", "color": "#FFF4A5", "duration": 1.5, "size": 0.45},
+      "27020": {"effect": "effects/configs/common/effect_surround02", "seconds": 1.3, "shape": "Dawn", "color": "#FFE071", "duration": 0.92, "size": 2.78}
+    },
     "effects": {
+      "effects/configs/common/buff_magic": [{"id": 1, "path": "Assets/Data/Resources/Effects/Prefabs/Common/buff_magic.prefab", "bone": "6", "follow": 1, "duration": 0.0}],
+      "effects/configs/common/buff_shockwave": [{"id": 1, "path": "Assets/Data/Resources/Effects/Prefabs/Common/buff_shockwave.prefab", "bone": "6", "follow": 0, "duration": 0.0}],
+      "effects/configs/common/buff_trample": [{"id": 1, "path": "Assets/Data/Resources/Effects/Prefabs/Common/buff_trample.prefab", "bone": "6", "follow": 0, "duration": 0.0}],
+      "effects/configs/common/buff_disperse_hit": [{"id": 1, "path": "Assets/Data/Resources/Effects/Prefabs/Common/buff_disperse_hit.prefab", "bone": "6", "follow": 1, "duration": 0.0}],
+      "effects/configs/common/buff_accelerate": [{"id": 1, "path": "Assets/Data/Resources/Effects/Prefabs/Common/buff_accelerate.prefab", "bone": "6", "follow": 1, "duration": 0.0}],
+      "effects/configs/common/buff_anger": [{"id": 1, "path": "Assets/Data/Resources/Effects/Prefabs/Common/buff_anger.prefab", "bone": "6", "follow": 1, "duration": 0.0}],
+      "effects/configs/common/lu_war16": [{"id": 1, "path": "Assets/Data/Resources/Effects/Prefabs/Common/lu_war16.prefab", "bone": "6", "follow": 1, "duration": 0.0}],
+      "effects/configs/common/lu_war15": [{"id": 1, "path": "Assets/Data/Resources/Effects/Prefabs/Common/lu_war15.prefab", "bone": "6", "follow": 1, "duration": 0.0}],
+      "effects/configs/common/lu_war12": [{"id": 1, "path": "Assets/Data/Resources/Effects/Prefabs/Common/lu_war12.prefab", "bone": "6", "follow": 1, "duration": 0.0}],
+      "effects/configs/common/lu_war10_initiative": [{"id": 1, "path": "Assets/Data/Resources/Effects/Prefabs/Common/lu_war10_initiative.prefab", "bone": "6", "follow": 1, "duration": 0.0}],
+      "effects/configs/common/lu_war04_feedback": [{"id": 1, "path": "Assets/Data/Resources/Effects/Prefabs/Common/lu_war04_feedback.prefab", "bone": "6", "follow": 1, "duration": 0.0}],
       "effects/configs/common/buff_addhp": [
         {
           "id": 1,
@@ -176,6 +225,7 @@
         {
           "id": 1,
           "path": "Assets/Data/Resources/Effects/Prefabs/Common/skill_effect_stun.prefab",
+          "overheadOffset": 1.52,
           "bone": "7",
           "follow": 1,
           "duration": 0.0

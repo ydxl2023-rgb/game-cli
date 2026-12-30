@@ -133,17 +133,26 @@ public abstract partial class PartyVirtualWorld
             return;
 
         if (direct && Below(unit, 35))
-            amount *= f64.Ratio(100 + 8 * state[27017], 100);
+            amount *= f64.Ratio(100 + 8 * (state[27017] + state[29001]), 100);
 
         var chance = Stat(priest, UnitProperty.CriticalRate) + f64.FromInt(state[27003] + (direct && state.focused ? 25 : 0));
         if (f64.FromInt(damageRandom.Next(0, 10000)) < chance * f64.FromInt(100))
         {
             amount *= f64.Ratio(3, 2);
             if (direct && state[27013] > 0)
+            {
                 Give(priest, unit, 27013, 6, f64.FromInt(2 * state[27013]));
+                ShowTalent(27013, priest, unit);
+            }
         }
 
         Pulse(priest, unit, f64.Max(f64.One, f64.Floor(amount)));
+        if (direct && state[28201] > 0)
+        {
+            var nearby = Patients(priest, 12).FirstOrDefault(ally => ally != unit && Below(ally, 100));
+            if (nearby != null && Ready(state, 28201, 4))
+                Pulse(priest, nearby, f64.Max(f64.One, f64.Floor(amount * f64.Ratio(state[28201], 10))));
+        }
     }
 
     private void HolyPulse(IActor priest, IActor unit, TalentBuff buff)
@@ -174,9 +183,11 @@ public abstract partial class PartyVirtualWorld
         {
             case quickHeal:
                 Treat(priest, target, state, power * f64.Ratio(100 + 10 * state[27001], 100));
+                ShowTalent(27001, priest, target);
                 break;
             case renew:
                 Give(priest, target, 27002, 8, power * f64.Ratio(9 + 3 * state[27002], 100)).pulse = f64.FromInt(2);
+                ShowTalent(27002, priest, target);
                 break;
             case holyShield:
                 if (Aura(target, 27104) != null)
@@ -189,7 +200,7 @@ public abstract partial class PartyVirtualWorld
                 var line = frames.First(value => value.kind == BattleEffectKind.HealChain);
                 var chain = new List<IActor> { priest };
                 var amount = power * f64.Ratio(90 + 10 * state[27005], 100);
-                foreach (var ally in Patients(priest, 8).Where(value => Below(value, 100)).Take(line.count))
+                foreach (var ally in Patients(priest, f64.CeilToInt(spell.skill.maxDistance)).Where(value => Below(value, 100)).Take(line.count))
                 {
                     Treat(priest, ally, state, amount);
                     amount *= f64.Ratio(75 + 3 * state[27010], 100);
@@ -198,11 +209,13 @@ public abstract partial class PartyVirtualWorld
                 }
 
                 effects.PresentHealingChain(priest, source, line, chain);
+                ShowTalent(27005, priest, priest);
                 BattleEffect.Execute(effects, target, priest, source, id, spell.effects.effects);
 
                 return;
             case desperatePrayer:
                 Pulse(priest, priest, Percent(priest, 30, UnitProperty.MaxHp));
+                ShowTalent(27009, priest, priest);
                 break;
             case dispelMagic:
                 foreach (int key in policy.dispel)
@@ -210,6 +223,7 @@ public abstract partial class PartyVirtualWorld
                     if (effects.FindHostileBuff(target, key) is EffectBuff debuff)
                     {
                         effects.RemoveBuff(debuff);
+                        ShowTalent(27012, priest, target);
                         break;
                     }
                 }
@@ -217,7 +231,8 @@ public abstract partial class PartyVirtualWorld
             case healingPrayer:
             case dawnPrayer:
                 bool dawn = id == dawnPrayer;
-                foreach (var ally in Patients(priest, 8).Where(value => Below(value, 100)).Take(dawn ? int.MaxValue : 6))
+                ShowTalent(dawn ? 27020 : 27014, priest, priest);
+                foreach (var ally in Patients(priest, f64.CeilToInt(spell.skill.maxDistance)).Where(value => Below(value, 100)).Take(dawn ? int.MaxValue : 6))
                 {
                     Treat(priest, ally, state, power * f64.Ratio(dawn ? 120 : 90, 100));
                     if (dawn)
@@ -231,6 +246,7 @@ public abstract partial class PartyVirtualWorld
                 var channel = Give(priest, target, 27019, 2, power * f64.Ratio(65, 100));
                 channel.remainingDuration = f64.Ratio(3, 2);
                 channel.pulse = f64.Ratio(1, 2);
+                ShowTalent(27019, priest, target);
                 break;
         }
 

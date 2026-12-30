@@ -48,6 +48,7 @@ public sealed partial class HomeSystem
         foreach (var balance in response.balances)
             master.ApplyBalance(balance);
 
+        world.ReceiveWallets(response);
         world.ReceiveOrder(response.order);
         world.ReceiveShops(response);
         if (response.payment != null)
@@ -119,6 +120,9 @@ public sealed partial class HomeSystem
                 storyLetter = default;
             }
         }
+
+        if (mail && world.TrySalaryPost(out int hero))
+            SendMail(MailAction.RequestSalary, VillageMailData.SalaryLetter(hero));
 
         mailTimer -= deltaTime;
         if (mail && mailTimer <= 0f)

@@ -329,6 +329,13 @@ public sealed class TownProduct
     /// <summary>Ingredients consumed per batch.</summary>
     public TaskResource[] costs;
 
+    /// <summary>Only repeat a story recipe when its ingredients match ordinary production.</summary>
+    public bool Matches(IReadOnlyList<TaskResource> ingredients)
+    {
+        return costs.Length == ingredients.Count && costs.All(cost =>
+            ingredients.Any(item => item.id == cost.id && item.number == cost.number));
+    }
+
     /// <summary>Ordered hostile effects eligible for removal.</summary>
     public int[] cleanse;
 }

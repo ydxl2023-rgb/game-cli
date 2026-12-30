@@ -57,6 +57,8 @@ public sealed class UICharacterInfo : MonoBehaviour
             {
                 Portrait = "Assets/Data/Widgets/Skill/Icons/" + Path.GetFileName(config.HeadUrl) + ".png"
             });
+            HeroBook.NamePortrait(cell.transform, entity, level.font);
+
             cell.GetComponent<Button>().onClick.AddListener(() => select(entity.heroId));
             portraits.Add(entity.heroId, cell);
         }

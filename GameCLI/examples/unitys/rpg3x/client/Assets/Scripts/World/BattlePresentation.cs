@@ -40,6 +40,58 @@ namespace Oathx.Battle.Render
             findShape = lookup;
         }
 
+        /// <summary>Negative identities are private to the display and never overlap simulation leases.</summary>
+        private long nextCue;
+
+        /// <summary>Use a pooled particle cue when available and a mesh during heavy bursts.</summary>
+        public bool TryPlayTalent(RenderCommand command)
+        {
+            if (!catalog.talents.TryGetValue(command.talentId, out var style) || string.IsNullOrEmpty(style.effect))
+                return false;
+
+            int count = 0;
+            foreach (var pair in visuals)
+            {
+                if (pair.Key >= 0)
+                    continue;
+
+                var cue = pair.Value;
+                if (cue.command.targetActorId == command.actorId && cue.command.path == style.effect && cue.elapsed < 0.1f)
+                    return true;
+
+                count++;
+            }
+
+            if (count >= 12)
+                return false;
+
+            Apply(new BattleVisualCommand
+            {
+                kind = BattleVisualKind.Effect,
+                visualId = --nextCue,
+                sourceActorId = command.sourceActorId,
+                targetActorId = command.actorId,
+                path = style.effect
+            });
+            visuals[nextCue].duration = style.seconds;
+
+            return true;
+        }
+
+        /// <summary>Keep the authored effect attached until the simulation removes this buff.</summary>
+        public void PlayTalentAura(RenderCommand command)
+        {
+            Apply(new BattleVisualCommand
+            {
+                kind = BattleVisualKind.Effect,
+                visualId = command.executionId,
+                sourceActorId = command.sourceActorId,
+                targetActorId = command.actorId,
+                path = catalog.talentAuras[command.talentId],
+                duration = f64.FromInt(-1)
+            });
+        }
+
         /// <summary>Apply a logical presentation command.</summary>
         /// <param name="command">Immutable logical command.</param>
         public void Apply(BattleVisualCommand command)
@@ -99,8 +151,20 @@ namespace Oathx.Battle.Render
                     var options = catalog.effects[command.path];
                     var effect = options[command.level > 0 ? command.level - 1 : 0];
                     var prefab = (GameObject)resources[effect.path];
-                    var bone = findShape(command.targetActorId).GetBoneNogPoint(effect.bone);
+                    var target = findShape(command.targetActorId);
+                    var bone = target.GetBoneNogPoint(effect.bone);
                     var instance = EffectPool.GetSingleton().Attach(prefab, visual.root.transform);
+                    if (effect.overheadOffset > 0f)
+                    {
+                        // Keep overhead markers upright and independent of imported bone scales.
+                        var anchor = visual.root.transform;
+                        anchor.SetPositionAndRotation(bone.position + Vector3.up * effect.overheadOffset, Quaternion.identity);
+                        anchor.SetParent(target.transform, true);
+                        visual.duration = -1f;
+
+                        break;
+                    }
+
                     var settings = instance.GetComponent<LegacyEffectSettings>();
                     bool follow = effect.follow == 1 && !(settings && settings.forceUnfollow);
                     if (follow)

@@ -1,6 +1,6 @@
 # 英雄技能与天赋
 
-[五职业三系设计](CLASSIC-TALENTS.md) · [版式参考](hero-book.html)
+[当前七职业与 21 位雇佣英雄](gryphon-specialists.md) · [旧版五职业三系设计](CLASSIC-TALENTS.md) · [版式参考](hero-book.html)
 
 ## 界面
 

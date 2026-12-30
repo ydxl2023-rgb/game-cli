@@ -126,7 +126,7 @@ public abstract partial class PartyVirtualWorld
         EmitCommand(RenderCommand.CreateHealth(target.actorId, target.GetPropertyValue((int)UnitProperty.Hp),
             target.GetPropertyValue((int)UnitProperty.MaxHp)));
         if (result.dead)
-            PublishDeath(target);
+            PublishDeath(target, source: caster.actorId, skill: skill.skill.skillId, damage: f64.CeilToInt(-result.hpChange));
 
         BattleEffect.Execute(effects, target, caster, effects.AllocateSourceId(),
             skill.skill.skillId, skill.effects.effects);
@@ -138,6 +138,9 @@ public abstract partial class PartyVirtualWorld
             {
                 var enemies = GuardTargets(guardPolicy.sweepRadius)
                     .Where(unit => unit != target).Take(guardPolicy.sweepTargets).ToArray();
+
+                if (enemies.Length > 0)
+                    ShowTalent(25006, actor, target);
 
                 foreach (var enemy in enemies)
                     ApplyDamage(actor, enemy, skill, executionId, entry, sweepRank: talents[25006]);

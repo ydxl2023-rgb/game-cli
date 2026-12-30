@@ -73,13 +73,13 @@ public static class DirectorSystem
             return fire.buildingId;
 
         int id = step.requiredFacilityId;
-        if (id == 0 && step.pickupRadius == 0 && (step.activity || step.partySize > 0))
+        if (id == 0 && !step.outdoor && step.pickupRadius == 0 && (step.activity || step.partySize > 0))
             id = step.facilityId;
 
         return id > 0 && Config.Excel.facilityConfig.TryGetValue(id, out var facility) ? facility.BuildingId : 0;
     }
 
-    /// <summary>Only an empty task bar or a configured idle task admits random errands.</summary>
+    /// <summary>Only an empty task bar or an idle placeholder accepts a director assignment.</summary>
     public static bool IsIdle(TaskData task)
     {
         return task == null || TaskParameters.Definition(task.taskId).type == TaskType.Idle;
@@ -149,7 +149,8 @@ public static class DirectorSystem
                 if (rule != null)
                     score = rule.Interrupt == 0 ? -1 : rule.Priority;
 
-                if (current == null || score > priority)
+                if (current == null || (IsIdle(current) && !IsIdle(task))
+                    || IsIdle(current) == IsIdle(task) && score > priority)
                 {
                     current = task;
                     priority = score;

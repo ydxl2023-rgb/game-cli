@@ -92,6 +92,7 @@ public abstract partial class PartyVirtualWorld
     {
         int id = member.actorId;
         navigation.AddAgent(id, point, member.GetPropertyValue((int)UnitProperty.Speed));
+        navigation.SetCrowdWeight(id, 1);
         navigation.SetPassingGroup(id, campId);
         SetActorPosition(id, point);
         EmitCommand(RenderCommand.CreatePose(id, point, F64Vector3D.Zero));

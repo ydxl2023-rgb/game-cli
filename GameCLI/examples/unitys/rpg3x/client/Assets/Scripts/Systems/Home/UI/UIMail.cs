@@ -251,7 +251,14 @@ public sealed class UIMail : MonoBehaviour
 
         startTask.onClick.AddListener(() =>
         {
-            if (offer?.id == selected)
+            var letterToPay = visible.Find(item => item.id == selected && item.type == VillageMailType.Salary);
+            if (letterToPay != null)
+            {
+                submitted = selected;
+                startTask.interactable = false;
+                send(MailAction.PaySalary, selected, 0, letterToPay.sent);
+            }
+            else if (offer?.id == selected)
             {
                 startTask.interactable = false;
                 accept(offer.taskId);
@@ -473,9 +480,19 @@ public sealed class UIMail : MonoBehaviour
             var entry = visible[i];
             int id = (int)entry.id;
             stories.TryGetValue(id, out var story);
+            if (entry.type == VillageMailType.Salary)
+            {
+                captions[i].text = "工资申请";
+                senders[i].text = CommonText.GetConfigured(entry.sender) + " · " + (entry.stage == MailStage.Pending ? "待发放" : "已发放");
+                times[i].text = $"{entry.sent / 60 % 24:00}:{entry.sent % 60:00}";
+                pictures[i].texture = icons[0];
+
+                continue;
+            }
+
             captions[i].text = story?.subject ?? titles[id];
             senders[i].text = entry.type == VillageMailType.Approval
-                ? story.author + (entry.stage == MailStage.Pending ? " · 招募申请" : " · 已批准")
+                ? story.author + (entry.stage == MailStage.Pending ? " · 雇佣申请" : " · 已批准")
                 : entry.type == VillageMailType.Task
                 ? story.author + (entry == offer ? " · 任务邮件" : " · 已接取")
                 : story != null ? story.author + " · 通知"
@@ -491,7 +508,8 @@ public sealed class UIMail : MonoBehaviour
     /// <param name="entry">Selected letter or empty page.</param>
     private void Select(VillageMailData entry)
     {
-        bool pending = entry != null && stage == MailStage.Pending && entry.type != VillageMailType.Approval;
+        bool salary = entry?.type == VillageMailType.Salary;
+        bool pending = entry != null && stage == MailStage.Pending && entry.type != VillageMailType.Approval && !salary;
         for (int i = 0; i < visible.Count; i++)
             rows[i].image.color = visible[i] == entry ? highlight : Color.clear;
 
@@ -503,10 +521,11 @@ public sealed class UIMail : MonoBehaviour
         var step = entry?.type == VillageMailType.Task && entry != offer && entry.stage == MailStage.Receipt
             ? master.tasks.PendingStep(story) : null;
         bool resume = step != null && step.taskId == master.tasks.GetCurrentTask()?.taskId;
-        startTask.gameObject.SetActive((entry != null && entry == offer) || resume);
+        startTask.interactable = submitted == default;
+        startTask.gameObject.SetActive((entry != null && entry == offer) || resume || salary && stage == MailStage.Pending);
         if (startTask.gameObject.activeSelf)
             startTask.GetComponentInChildren<Text>(true).text = resume ? "继续任务"
-                : entry.type == VillageMailType.Approval ? "批准招募" : "开始任务";
+                : entry.type == VillageMailType.Approval ? "批准雇佣" : "开始任务";
 
         confirm.gameObject.SetActive(pending);
         decline.gameObject.SetActive(pending);
@@ -514,6 +533,23 @@ public sealed class UIMail : MonoBehaviour
         hint.text = step != null && !resume && !step.waitingForNpc ? "请先完成当前任务。" : string.Empty;
         outcome.text = "";
         heading.text = story == null ? pages[(int)stage] : "村民来信";
+        if (salary)
+        {
+            selected = entry.id;
+            subject.text = "工资申请";
+            string hero = CommonText.GetConfigured(entry.sender);
+            body.text = $"村长，我的饭钱用完了，请给我发放 {-entry.gold} 金币的工资。\n\n{hero}";
+            if (stage == MailStage.Pending)
+            {
+                startTask.GetComponentInChildren<Text>(true).text = "发放工资";
+                hint.text = $"小镇金币 {master.GetResourceValue(70001)}　发放 {-entry.gold}";
+            }
+            else
+                outcome.text = $"已向{hero}发放 {-entry.gold} 金币";
+
+            return;
+        }
+
         subject.text = entry == null ? "暂无" + heading.text : story?.subject ?? titles[id];
         body.text = entry == null ? (awaitingPickup ? "办公室门口有新信，靠近邮箱即可收取。" : "有新消息时，村民会寄信给您。")
             : story?.message ?? messages[id];

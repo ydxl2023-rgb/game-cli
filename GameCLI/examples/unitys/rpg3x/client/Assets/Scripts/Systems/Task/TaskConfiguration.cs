@@ -152,6 +152,12 @@ public sealed class TaskParameters
     /// <summary>Objectives inserted with this event in chapter order.</summary>
     public int[] followUps { get; set; }
 
+    /// <summary>Standalone outdoor interactions do not require a functioning building.</summary>
+    public bool outdoor { get; set; }
+
+    /// <summary>Milestone for regular shop visitors, independent of the timber buyer.</summary>
+    public int businessAfter { get; set; }
+
     /// <summary>Regular businesses served by this village trade route.</summary>
     public TownBusiness[] businesses { get; set; } = System.Array.Empty<TownBusiness>();
 
@@ -164,9 +170,20 @@ public sealed class TaskParameters
     /// <summary>Currency collected for the service.</summary>
     public int currencyId { get; set; }
 
-    /// <summary>Start minutes from midnight and grace period for returning guards.</summary>
-    public int[] mealMinutes { get; set; }
-    public int mealWindow { get; set; }
+    /// <summary>Only heroes strictly below this satiety percentage may buy meals.</summary>
+    public int mealBelow { get; set; }
+
+    /// <summary>Personal coins granted to each recruit.</summary>
+    public int startingGold { get; set; }
+
+    /// <summary>Coins transferred by one approved wage request.</summary>
+    public int salary { get; set; }
+
+    /// <summary>Compare the unrounded simulation value against the configured percentage.</summary>
+    public bool NeedsMeal(HeroNutrition food)
+    {
+        return food.units * 100 < HeroNutrition.capacity * mealBelow;
+    }
 
     /// <summary>Currency paid to the village for each served portion.</summary>
     public int mealFee { get; set; }
@@ -183,8 +200,14 @@ public sealed class TaskParameters
     public int reservedQuantity => (int)Definition(reserveTaskId).costs
         .Where(cost => cost.id == materialId).Sum(cost => cost.number);
 
+    /// <summary>Named cargo dropped by the final enemy of the objective room.</summary>
+    public string monsterCargo { get; set; }
+
     /// <summary>Supply consumed by the business issuing a procurement letter.</summary>
     public int materialId { get; set; }
+
+    /// <summary>Require the named product even when other recipes are available.</summary>
+    public bool specificStock { get; set; }
 
     /// <summary>Recruit who falls with the first defeated member of this wave.</summary>
     public int raidCasualtyRecruitId { get; set; }
@@ -416,6 +439,16 @@ public sealed class TaskParameters
     /// <summary>Skill required by a learning or environmental task.</summary>
     public int skillId
     { get; set; }
+
+    /// <summary>Station listing and independent progression for this contract.</summary>
+    public string job { get; set; }
+    public string specialization { get; set; }
+    public int specializationTitle { get; set; }
+    public string duty { get; set; }
+    public string profile { get; set; }
+    public int appearanceId { get; set; }
+    public bool freeHire { get; set; }
+    public int[] plan { get; set; }
 
     /// <summary>Character template for the recruited hero.</summary>
     public int heroConfigId

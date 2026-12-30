@@ -6,7 +6,7 @@ using Oathx.Pathfinder;
 namespace Oathx.MapGen
 {
     /// <summary>Build a connected strip of clearings before placing obstacles.</summary>
-    public sealed class MapGen
+    public sealed partial class MapGen
     {
         private readonly MapData map;
         private readonly MapRandom random;
@@ -133,6 +133,11 @@ namespace Oathx.MapGen
                 }
             }
 
+            return ValidatePaths(data, destinations);
+        }
+
+        public static int ValidatePaths(MapData data, IEnumerable<MapPoint> destinations)
+        {
             var service = new PathfinderService(data.CreateGrid(), new PathfinderOptions
             {
                 avoidance = false,

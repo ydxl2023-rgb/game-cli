@@ -12,6 +12,9 @@ namespace Oathx.Pathfinder
         /// <summary>World units travelled per simulation second.</summary>
         internal f64 movementSpeed { get; private set; }
 
+        /// <summary>Resting separation must not turn the unit toward its correction.</summary>
+        internal bool separated { get; set; }
+
         /// <summary>Nonzero group of agents allowed to pass slower members.</summary>
         internal int passingGroup { get; set; }
 

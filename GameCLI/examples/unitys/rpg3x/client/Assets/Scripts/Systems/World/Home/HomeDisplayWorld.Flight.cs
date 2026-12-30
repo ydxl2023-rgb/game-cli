@@ -9,6 +9,41 @@ public sealed partial class HomeDisplayWorld
 {
     private readonly Dictionary<string, GameObject> taskTemplates = new Dictionary<string, GameObject>();
     private VisitorFlight flight;
+    private readonly Dictionary<int, TaskAction> stationRoutes = new Dictionary<int, TaskAction>();
+    private VisitorFlight hireFlight;
+    private ActorShape hireRider;
+
+    /// <summary>Share station flight settings with story visitors, keeping their lifecycle independent.</summary>
+    internal bool TryLandHire(TaskParameters contract, out Vector3 point)
+    {
+        var station = Config.Excel.facilityConfig[contract.facilityId];
+        point = new Vector3(station.X, station.Y, station.Z);
+        if (hireFlight == null)
+        {
+            if (!stationRoutes.TryGetValue(station.ID, out var route))
+                return true;
+
+            if (!TryGetView(actorId, out var chief))
+                return false;
+
+            hireRider = ShapePool.GetSingleton().Rent(GetMonsterTemplate(contract.heroConfigId), root.transform);
+            hireRider.SetPosition(point);
+            hireRider.transform.gameObject.SetActive(true);
+
+            var mount = Object.Instantiate(taskTemplates[route.prefab], root.transform);
+            hireFlight = new VisitorFlight(this, route, mount.transform, hireRider, chief);
+        }
+
+        if (!hireFlight.landed || hireFlight.released)
+            return false;
+
+        point = hireRider.transform.position;
+        hireFlight.released = true;
+        ShapePool.GetSingleton().Release(hireRider);
+        hireRider = null;
+
+        return true;
+    }
 
     /// <summary>Finish the action only after the rider has reached the ground.</summary>
     internal bool TryLandVisitor(int id, TaskAction route)

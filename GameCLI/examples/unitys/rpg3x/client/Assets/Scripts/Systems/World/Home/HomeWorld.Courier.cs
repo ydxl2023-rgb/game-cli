@@ -67,6 +67,9 @@ public sealed partial class HomeWorld
         /// <summary>Time until another path or delivery attempt.</summary>
         private f64 retry;
 
+        /// <summary>Announce a missing product once before walking to the mailbox.</summary>
+        private TaskParameters announcement;
+
         /// <summary>Whether the attendant is heading home.</summary>
         private bool returning;
 
@@ -101,6 +104,8 @@ public sealed partial class HomeWorld
             else
             {
                 home = Config.Excel.facilityConfig[task.facilityId];
+                if (task.materialId > 0 && !string.IsNullOrEmpty(task.speech))
+                    announcement = task;
                 origin = new F64Vector3D(ToFixed(home.X), ToFixed(home.Y), ToFixed(home.Z));
             }
 
@@ -158,6 +163,17 @@ public sealed partial class HomeWorld
 
                 if (retry > f64.Zero || home != null && !display.ClinicReady(home.ID))
                     return false;
+
+                if (announcement != null)
+                {
+                    var product = TownProducts.current.products[announcement.materialId];
+                    var text = CommonText.GetConfigured(announcement.speech).Replace("{product}", product.name);
+                    display.ShowFacilitySpeech(home.ID, text);
+                    retry = f64.FromInt(announcement.duration);
+                    announcement = null;
+
+                    return false;
+                }
             }
 
             if (sent)

@@ -182,6 +182,23 @@ public sealed class UIHome : UIWidget<VMHome>
     /// <summary>Read collected letters without returning to the mailbox.</summary>
     public System.Func<bool> openMail { private get; set; }
 
+    /// <summary>Browse the current expedition chapter from the exploration entry.</summary>
+    internal System.Func<bool> openExpedition;
+
+    /// <summary>Resolve a roster portrait from the shared Home icon collection.</summary>
+    internal Sprite ExpeditionPortrait(HeroEntity hero)
+    {
+        return ExpeditionPortrait(hero.configurationId);
+    }
+
+    /// <summary>Resolve the configured portrait before an offer has a persistent hero.</summary>
+    internal Sprite ExpeditionPortrait(int characterId)
+    {
+        var name = System.IO.Path.GetFileName(Config.Excel.characterConfig[characterId].HeadUrl);
+
+        return icons.FirstOrDefault(icon => icon && icon.name == name);
+    }
+
     /// <summary>Show only committed gains, including bag overflow and level changes.</summary>
     /// <param name="player">Updated player.</param>
     /// <param name="rewards">Server receipt.</param>
@@ -745,6 +762,10 @@ public sealed class UIHome : UIWidget<VMHome>
                     overflow.SetActive(false);
                     openMail();
                 });
+            }
+            else if (button.name == "探索")
+            {
+                button.onClick.AddListener(() => openExpedition());
             }
             else
                 button.onClick.AddListener(() => ShowSkillFeedback(unavailable.text));

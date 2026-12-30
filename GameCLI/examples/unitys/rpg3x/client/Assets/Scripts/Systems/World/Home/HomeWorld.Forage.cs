@@ -40,7 +40,7 @@ public sealed partial class HomeWorld
             if (point != BushPoint(i))
                 continue;
 
-            if (logic.chiefSatiety >= HeroNutrition.capacity)
+            if (logic.chiefSatiety >= HeroNutrition.capacity && !NeedRevivalFood())
                 return ShowTaskFeedback("已经吃饱了");
 
             if (logic.chiefInRange)
@@ -149,11 +149,12 @@ public sealed partial class HomeWorld
             return;
 
         int before = logic.chiefSatiety;
-        if (logic.EatFruit(forageSlot))
+        bool reserve = NeedRevivalFood();
+        if (logic.EatFruit(forageSlot, reserve))
         {
             presentation.berries.SetRipe(forageSlot, false);
             int gain = (logic.chiefSatiety - before + 59) / 60;
-            ShowTaskFeedback($"{crop.name}  饱食度 +{gain}");
+            ShowTaskFeedback(reserve ? $"{crop.name}  复活食物 +1" : $"{crop.name}  饱食度 +{gain}");
         }
 
         CancelTaskRoute();

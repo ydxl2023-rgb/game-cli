@@ -94,8 +94,8 @@ public class PartyVirtualWorldConfigure : WorldConfigure
 
     /// <summary>Dining schedule and service point resolved before simulation starts.</summary>
     public (int facilityId, int buildingId, F64Vector3D point) diningPost { get; set; }
-    public int[] mealMinutes { get; set; }
-    public int mealWindow { get; set; }
+    public TaskParameters diningRules { get; set; }
+    public F64Vector3D salaryPost { get; set; }
     public int mealTicks { get; set; }
     public f64 mealRadius { get; set; }
 

@@ -74,11 +74,48 @@ public sealed class HeroBook : MonoBehaviour
                 ? new Color32(255, 218, 111, 255) : new Color32(145, 124, 102, 255);
             button.transform.Find("Mask/Face").GetComponent<Image>().sprite = Icon(config.HeadUrl);
 
+            NamePortrait(button.transform, hero, heading.font);
             button.onClick.AddListener(() => choose(hero));
         }
 
         for (int i = heroes.Length + 1; i < content.childCount; i++)
             content.GetChild(i).gameObject.SetActive(false);
+    }
+
+    /// <summary>Display a single non-interactive portrait for a station offer.</summary>
+    internal void Preview(int characterId)
+    {
+        OnRectTransformDimensionsChange();
+
+        var button = Cell(portrait, 0);
+        button.transform.Find("Mask/Face").GetComponent<Image>().sprite = Icon(Excel.characterConfig[characterId].HeadUrl);
+        button.enabled = false;
+    }
+
+    /// <summary>Different specialists can share the same portrait artwork.</summary>
+    internal static void NamePortrait(Transform parent, HeroEntity hero, Font font)
+    {
+        var child = parent.Find("HireName");
+        if (!child)
+        {
+            var label = new GameObject("HireName", typeof(RectTransform), typeof(Text)).GetComponent<Text>();
+            var area = label.rectTransform;
+            area.SetParent(parent, false);
+            area.anchorMin = new Vector2(0, .02f);
+            area.anchorMax = new Vector2(1, .32f);
+            area.offsetMin = area.offsetMax = Vector2.zero;
+            label.font = font;
+            label.alignment = TextAnchor.MiddleCenter;
+            label.resizeTextForBestFit = true;
+            label.resizeTextMinSize = 14;
+            label.resizeTextMaxSize = 27;
+            label.raycastTarget = false;
+            label.gameObject.AddComponent<Outline>().effectDistance = new Vector2(2, -2);
+            child = area;
+        }
+
+        child.GetComponent<Text>().text = hero.recruitTaskId > 0
+            ? TaskParameters.Definition(hero.recruitTaskId).heroName : "村长";
     }
 
     /// <summary>Reuse each instantiated list item and replace the previous selection handler.</summary>

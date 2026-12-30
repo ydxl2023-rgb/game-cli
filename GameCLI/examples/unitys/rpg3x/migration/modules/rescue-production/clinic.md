@@ -5,7 +5,7 @@
 | 环节 | 第一章示例 | 配置 |
 | --- | --- | --- |
 | 救援 | 59005 | patientX/Z 指定伐木场石拱门中间的伤员坐标，standX/Z 和 standRadius 指定靠村内的包扎点。移动伤员时同步调整首封信和任务描述。useItemId 对应首封信奖励的绷带 1000022，按 propItem 的 UseSkill 调用技能 30012。移动中断不扣道具，完成后扣一卷。 |
-| 救援后对话 | 62018 | FinishTalk 的 speech 先显示感谢气泡，再按 dialogue 顺序播放。读完后进入医院灭火任务 59004 |
+| 救援点邀请 | 59006 | 包扎后留在加伦身边对话。joinAtRescue 使用 59005 的站位，受伤入队，治疗完成前不出战。 |
 | 修复前拾木 | 59031 | CollectRepairWood 的 Target 同时定义全村修复木材费用，旧档按 skipIf 跳过 |
 | 通知伤员 | 62020 | FinishTalk 的 guideAfterRepair 指向医院。医师到岗后自动走到 rescueTaskId 的 standX/Z；最后一句读完再进入 AdmitGuest。已入院的存档通过 skipIf 跳过 |
 | 入院 | 59027 | AdmitGuest 的 careTaskId 指向末尾的 TreatGuest。伤员自行走到该治疗任务的 entranceX、entranceZ，按 walkSpeed 前进。无需村长陪同 |
@@ -13,10 +13,9 @@
 | 采药 | 59029 | GatherHerb 用 pickupX、pickupZ 放置宁神花，进入 pickupRadius 自动俯身采集，duration 配置持续秒数，当前为 2 秒。移动打断后需要重新采集。服务端按花的位置校验，Rewards 发放宁神花 77001 |
 | 制药 | 59030 | BrewMedicine 用 deliveryProductId 选中药房配方，村长点击交付材料后交花，costs 消耗一株花，Rewards 发放微效药剂 77101 |
 | 出院 | 59009 | TreatGuest 设置 walkOut 后，治疗结束从门口走到医师身边，再由服务端检查药剂、扣除并结算一次 |
-| 致谢 | 59032 | FinishTalk 在付费动画结束且村长靠近后展示 dialogue。读完最后一句才推进到招募，旧档按 skipIf 跳过 |
-| 招募 | 59006 | ReceiveFreeHero 以 careTaskId 的完成回执为前置。招募时用 patrolX、patrolZ 指定首个巡逻点，speech 在新英雄头顶显示一次。途中遇敌先应战，战后继续前往村口。刷怪由独立守村任务触发 |
 | 备柴与点火 | 59021、59022 | 林区只留修医院所需的两块木板。砍够三份木材，点火用两份。 |
-| 寻找口粮 | 62027 | 点火后加伦提起旅店地窖里的存粮。 |
+| 复活后对话 | 62027 | 加伦提出雇佣牧师，skipIf 指向 62004。 |
+| 解锁驿站 | 62004 | 复活对话后解锁驿站，吹哨寻找牧师。已解锁的旧档保留进度。 |
 | 旅店储粮 | 59003、62001 | 先灭火。helperRecruitId 指定共同伐木的英雄。repairWood 为 12，修好发放 4 份食物和 10 金币。 |
 | 食物危机 | 62025 | 旅店修好后加伦投递任务信 9，提醒村长为存粮吃完后做准备。 |
 | 播种 | 62026 | SowCrop 引导打水、修田和播种。已有小麦时直接进入守村。生长期由 CONST_HOME_FARM 的 growMinutes 配置。 |
@@ -40,7 +39,7 @@
 
 - GatherHerb 的第一项 Rewards 指定采集资源，pickupX、pickupZ 和 pickupRadius 决定拾取位置与半径。BrewMedicine 的 costs 消耗对应材料，产出与 TreatGuest 的 costs 一致。
 - TreatGuest 通过 facilityId 选择有医师的设施。用 entranceX、entranceZ、walkSpeed、duration 和 walkOut 设置出入院。Rewards 决定实收物资和付款动画。无奖励时不播放付款。
-- FinishTalk 使用 facilityId、rescueTaskId、careTaskId 和 dialogue。每句用 speaker、text 配置。可省略此任务直接进入招募。旧档需要跳过时将 skipIf 指向招募任务。
+- FinishTalk 使用 facilityId、rescueTaskId、careTaskId 和 dialogue。每句用 speaker、text 配置。可省略此任务直接进入雇佣。旧档需要跳过时将 skipIf 指向雇佣任务。
 - ReceiveFreeHero 的 raidGroupId 对应 propWorldEvent 的刷怪组，零或省略时不刷怪。raidMessage 为可选提醒。
 - UIHome.prefab 的 deliveries 按资源 ID 绑定 icon 和可选 prefab。作为地面采集物时必须绑定三维预制，作为付款或交付物时绑定图标。未绑定的付款资源仍按表结算，但没有对应飞行图标。
 
@@ -48,19 +47,19 @@
 
 ## 交互前对话和任务路线
 
-付款后的致谢是独立的 FinishTalk 步骤。招募邀请放在 propTask 的 ReceiveFreeHero 参数 dialogue 中。复用时为需要点击的活动配置有序数组，例如 `[{"speaker":"村长","text":"愿意加入巡逻队吗？"},{"speaker":"守卫","text":"我愿意。"}]`。点击交互按钮展示第一句，读完后重新检查当前任务与距离，再走原活动提交和结算流程。不配该字段的招募保持直接办理。
+付款后的致谢是独立的 FinishTalk 步骤。雇佣邀请放在 propTask 的 ReceiveFreeHero 参数 dialogue 中。复用时为需要点击的活动配置有序数组，例如 `[{"speaker":"村长","text":"愿意加入巡逻队吗？"},{"speaker":"守卫","text":"我愿意。"}]`。点击交互按钮展示第一句，读完后重新检查当前任务与距离，再走原活动提交和结算流程。不配该字段的雇佣保持直接办理。
 
 HomeWorld.TryTaskPoint 同时给终点光圈和任务栏前往提供目标，目标格受阻时在交互范围内查找可达位置。邮箱、最近的可拾取木板、采集点、火堆和设施分别从现有配置或场景取点。新建地点型活动应提供对应的位置和交互半径。光圈只在需要走动时显示，进入范围后由现场交互接替。
 
-## 复活后的招募审批
+## 复活后的雇佣审批
 
-调度规则 2 检查 HasHeroDied(senderRecruitId)、HasHeroRevived(senderRecruitId) 和支线未完成。加伦必须先战死，再从阵亡名单中移除。服务器按 HeroRevived 的 senderRecruitId 核对身份。跨天、村长或其他英雄复活均不能触发。存档升级到 28 时撤回没有战死任务记录的未批准申请，已获批或已完成的进度保留。首次复活插入申请和 followUps 列出的后续任务，由 TaskChapter.TaskIDs 决定执行顺序。完成后返回原任务。旧存档保留已招募的牧师，未领取的医院招募入口移至这条支线。
+调度规则 2 检查 HasHeroDied(senderRecruitId)、HasHeroRevived(senderRecruitId) 和支线未完成。加伦必须先战死，再从阵亡名单中移除。服务器按 HeroRevived 的 senderRecruitId 核对身份。跨天、村长或其他英雄复活均不能触发。存档升级到 28 时撤回没有战死任务记录的未批准申请，已获批或已完成的进度保留。首次复活插入申请和 followUps 列出的后续任务，由 TaskChapter.TaskIDs 决定执行顺序。完成后返回原任务。旧存档保留已雇佣的牧师，未领取的医院雇佣入口移至这条支线。
 
 | 任务 | 规则 |
 | --- | --- |
-| 62021 | 加伦（招募记录 59006）完成复活后的恢复，再到邮箱投信。途遇村长可当面交付。7 号信使用 Approval，收件进入待批，批准后归入回执。 |
-| 62022 | 伊芙按 visitorTaskId 引用 59019 的外观与站位，暂时不参与战斗。她投递 8 号任务信，送达后原路返回医院旁。 |
+| 62021 | 加伦（雇佣记录 59006）完成复活后的恢复，再到邮箱投信。途遇村长可当面交付。7 号信使用 Approval，收件进入待批，批准后归入回执。 |
+| 62022 | 伊芙按 visitorTaskId 引用 59019 的外观与站位，暂时不参与战斗。她投递 8 号任务信，送达后返回狮鹫驿站。 |
 | 62023 | 接取后前往水井采集一株宁神花，使用 GatherHerb 的持续采集和移动取消规则。 |
-| 59019 | 村长在伊芙身边点击任务按钮交付一株宁神花，服务端校验位置和库存后将伊芙加入队伍。 |
+| 59019 | 村长在狮鹫驿站的伊芙身边点击任务按钮交付一株宁神花，服务端校验位置和库存后将伊芙加入队伍。 |
 
 验收时分别在待批、已批准和已入队状态重登。检查重复复活不重发、审批不直接发放英雄、交付只扣一次、原主线进度保留。

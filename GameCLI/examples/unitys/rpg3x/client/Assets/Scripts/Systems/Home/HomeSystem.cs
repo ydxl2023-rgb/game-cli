@@ -16,6 +16,22 @@ public sealed partial class HomeSystem : RuntimeSystem
     /// </summary>
     private HomeWorld world;
 
+    /// <summary>Notify the visible expedition of its herb receipt.</summary>
+    /// <param name="success">Whether storage accepted the herb.</param>
+    internal void ReceivePlant(bool success)
+    {
+        world?.ReceivePlant(success);
+    }
+
+    /// <summary>Forward the server checkpoint before enabling the next camp.</summary>
+    internal bool ReceiveLevelClear(TaskResponse result)
+    {
+        if (result != null)
+            XEntityManager.GetSingleton().QueryEntity<MasterEntity>().UpdateChapter(result.chapter);
+
+        return world != null && world.ReceiveLevelClear(result);
+    }
+
 #if UNITY_EDITOR
     /// <summary>Request a detached sample at the next safe frame boundary.</summary>
     public PlayerStatistics StatisticsForEditor()
@@ -45,6 +61,7 @@ public sealed partial class HomeSystem : RuntimeSystem
         Subscribe<HomeEntered>(OnHomeEntered);
         Subscribe<HeroSkillsChanged>(OnHeroSkillsChanged);
         Subscribe<HomeKillsSettled>(OnKillsSettled);
+        Subscribe<HomeRevivalSettled>(OnRevivalSettled);
         Subscribe<HomeMealServed>(OnMealServed);
         Subscribe<HomeMedicineSold>(OnMedicineSold);
         Subscribe<HeroTalentsChanged>(OnTalentsChanged);
@@ -122,10 +139,20 @@ public sealed partial class HomeSystem : RuntimeSystem
         world?.Shutdown();
     }
 
+    private bool OnRevivalSettled(HomeRevivalSettled message)
+    {
+        return world != null && world.FinishRevival(message.receipt);
+    }
+
     /// <summary>Deliver the receipt to the active Home simulation.</summary>
     private bool OnMealServed(HomeMealServed receipt)
     {
-        return world != null && world.ShowMeal(receipt.heroId, receipt.productId);
+        if (world == null)
+            return false;
+
+        SendMail(MailAction.Sync);
+
+        return world.ShowMeal(receipt.heroId, receipt.productId);
     }
 
     /// <summary>Supply a waiting patient after the sale is confirmed.</summary>
@@ -191,6 +218,7 @@ public sealed partial class HomeSystem : RuntimeSystem
                 widget.dayStartHour = world.dayStartHour;
                 widget.cast = world.RequestSkillSlot;
                 widget.openMail = world.OpenMail;
+                widget.openExpedition = world.OpenExpedition;
                 InstallMail(widget, master);
                 world.InstallCampfire(widget);
                 widget.Invalidate(master);
@@ -273,7 +301,7 @@ public sealed partial class HomeSystem : RuntimeSystem
     private bool OnTaskChanged(TaskChanged result)
     {
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
-        world?.RefreshFacilities();
+        world?.RefreshFacilities(result.deliveredPortions, result.hireTaskId);
         int resting = master.tasks.restingFacility;
         if (mail && startingMailTask != 0 && result.task?.taskId != startingMailTask)
         {
@@ -303,20 +331,20 @@ public sealed partial class HomeSystem : RuntimeSystem
         widget.Invalidate(master);
         bool changed = resting != notifiedFacility;
         notifiedFacility = resting;
+        if (result.expeditionId > 0)
+        {
+            var mission = TaskParameters.Definition(result.expeditionId);
+            var shops = ((HomeDisplayWorld)world.displayWorld).tradeRoute.businesses;
+            string rewards = UILevelExpedition.Rewards(result.expeditionId, shops);
+
+            return widget.ShowSkillFeedback($"第 {mission.levelNumber} 关胜利    {rewards}");
+        }
+
         if (resting != 0 && (changed || result.task == null
             || TaskParameters.Definition(result.task.taskId).guide == "Raid"))
             return widget.ShowSkillFeedback(widget.RestNotice(resting));
 
-        if (result.expeditionId > 0)
-        {
-            var config = Config.Excel.taskConfig[result.expeditionId];
-            var mission = TaskParameters.Read(result.expeditionId);
-            var shops = ((HomeDisplayWorld)world.displayWorld).tradeRoute.businesses;
-            var shop = Array.Find(shops, item => item.materialId == mission.materialId);
-            var cargo = config.Rewards.Find(item => item.Id == mission.materialId);
-            widget.ShowSkillFeedback($"第 {mission.levelNumber} 关胜利，{shop.materialName} +{cargo.Num} 已入库");
-        }
-        else if (result.status == TaskStatus.Ready)
+        if (result.status == TaskStatus.Ready)
             widget.ShowSkillFeedback("任务条件已完成，点击任务按钮领取奖励并解锁。");
         else if (result.task == null)
             widget.ShowSkillFeedback("暂时没有急事，留意来信和夜间火堆。");
