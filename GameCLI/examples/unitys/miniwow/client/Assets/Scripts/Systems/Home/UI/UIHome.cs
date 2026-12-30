@@ -149,6 +149,10 @@ public sealed partial class UIHome : UIWidget<VMHome>
     [SerializeField]
     private GameObject taskCompleted;
 
+    /// <summary>Original notice displayed when every released chapter reward has been claimed.</summary>
+    [SerializeField]
+    private GameObject taskTerminal;
+
     /// <summary>Existing task control revealed after the priest introduction.</summary>
     [SerializeField]
     private GameObject taskControl;
@@ -308,6 +312,7 @@ public sealed partial class UIHome : UIWidget<VMHome>
         displayedStatus = task?.status ?? TaskStatus.Active;
         taskControl.SetActive((task != null || finished) && opening.phase >= HomeOpeningPhase.CarryWater);
         taskCompleted.SetActive(task != null && task.status == TaskStatus.Completed);
+        taskTerminal.SetActive(finished);
         if (displayedOpening != opening.phase)
         {
             displayedOpening = opening.phase;
@@ -322,9 +327,7 @@ public sealed partial class UIHome : UIWidget<VMHome>
         if (task == null)
         {
             vm.TaskProgress = string.Empty;
-            vm.TaskChapter = finished
-                ? string.Format(CommonText.Get(Config.Excel.TEXT_TASK_CHAPTER_LABEL), tasks.chapterId)
-                : string.Empty;
+            vm.TaskChapter = string.Empty;
 
             return;
         }
@@ -608,12 +611,10 @@ public sealed partial class UIHome : UIWidget<VMHome>
     /// <returns>Whether the request was sent.</returns>
     private bool OnTaskClick(Button button)
     {
-        if (taskClickFrame == Time.frameCount)
+        if (displayedTask == 0 || taskClickFrame == Time.frameCount)
             return false;
 
         taskClickFrame = Time.frameCount;
-        if (displayedTask == 0)
-            return Send(new ReqChapterTaskOpen());
 
         return Send(new ReqHomeShortcut {
             route = HomeShortcut.Task,

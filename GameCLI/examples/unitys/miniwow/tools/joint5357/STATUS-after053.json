@@ -1,0 +1,43 @@
+{
+  "tickets": 87,
+  "status": {
+    "done": 81,
+    "planned": 6
+  },
+  "changes": {
+    "MW-053": {
+      "status": "done",
+      "updated": "2026-12-30T11:53:52.122Z",
+      "definition": "f85a81b6a081531b74f13d681dd1b2c9cf6cb7fa92aacdeaaeb6ed2a4977fc81",
+      "dependencies": [
+        "MW-050",
+        "MW-059",
+        "MW-042"
+      ],
+      "added": {
+        "tools/joint5357/ACCEPTANCE-R2.md": "4c296b11b9d7977ca67a3167e5fb6b8ade0f62e383c42508fcf0491482c73134",
+        "tools/joint5357/ACCEPTANCE-R2.json": "fa8e6a916345deda4925753b786150500b9d2b4ac961cd6222ae77343c1568a9",
+        "tools/joint5357/MEDIA-R2.md": "b4e6ed79d059dddff091b0c3b18a131e35a687b8cc9bcb50ba78f64110a7aa0d",
+        "tools/joint5357/DELIVERY.md": "73c785b25f8093d31744e694a0ab13eb94b07d7011c89cbeb5a9d32ed53028dc",
+        "tools/joint5357/source.md": "0cec3fe37e4fd45c8b14c3951777b07ad9212e5912207d5c9932a14cfc3eeb42",
+        "tools/joint5357/ledger.csv": "dcb88e6ac86aa31cf881dfb264b51046e91bd71b3648315e946412ef08d2c587",
+        "tools/joint5357/movies.csv": "1e20b5952512aeb1f626ade7333998cae1ac01c9db92409d457648ec6857ed35",
+        "tools/joint5357/hits.csv": "ae4fc127aa3d1075bb467a2012c9c660e01781740158ade234abf2976774f6a1",
+        "tools/joint5357/audit/revised/criteria.csv": "9eb7cb22255bbee1062b16a799ab47a11d140223f2dfd05cecde382b628d85db",
+        "tools/joint5357/audit/revised/mainline.csv": "0fae382ac4dbe96a346d4f8c3c40ce7f8d47ff7fb9aa65fa01bbfc8c7cc1ece5",
+        "tools/joint5357/audit/revised/validation.json": "89caefee3572e695a6317c38172485cd03376bf1568583380838a03ebf673d77",
+        "tools/joint5357/R2.json": "9d5bfc4dca91124899f5b9c69e6f5f68b17b09c61d7fd7012054543197522144"
+      }
+    }
+  },
+  "pending": {
+    "MW-057": "验收全主线能力覆盖与最终章界",
+    "MW-081": "支线派发、触发奖励及六条支线联接",
+    "MW-084": "宠物捕捉及支线业务来源",
+    "MW-085": "专精书抄录及支线业务来源",
+    "MW-086": "商队奖励预览及支线业务来源",
+    "MW-087": "基础系统外围待核功能与背包扩展分流"
+  },
+  "baseline": "4eea2c17967781d6bf16a03eb2198376c65c2a6c504ee55411389bf5a833110e",
+  "readback": "d39bd729f2a124da667cb9f77cbac338af40e10dcd99cf8b9fc9f713aa267a4b"
+}

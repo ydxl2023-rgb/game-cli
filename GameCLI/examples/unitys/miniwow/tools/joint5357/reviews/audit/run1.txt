@@ -1,0 +1,11 @@
+80 32 verified
+Counter({'MW-052': 418, 'MW-056': 145, 'MW-055': 88, 'MW-054': 63, 'MW-078': 33, 'MW-057': 7})
+True 19 1 19
+False 207 45 63
+Counter({'ClearDesignatedDungeonChapter': 22, 'ManorGatherResourceTimes': 21, 'CumulativePVPTimes': 3, 'HaveStatueNumber': 3, 'OpenSystem': 2, 'CumulativeStatueUpGrade': 2, 'ManorPlunderResourceTimes': 2, 'ReceiveSevenDaySignReward': 1, 'ReceiveTrialOfGrowthReward': 1, 'SweepDungeon': 1, 'ManorHasGatheredResource': 1, 'MysticRealmCompleteStage': 1, 'CampaignCompleteStage': 1, 'UpBlessTotalTimes': 1, 'ManorCheerOthersWinTimes': 1, 'PVPTimes': 1})
+relic-system/closeout/replay_time.py PASS  ['restart, skip, paid one, completed, switch, zero balance OK']
+mw080/replay.py PASS movies.csv,hits.csv ['20 9255 940 128']
+joint3740/check.py PASS  ['window transactions, restarts and insets verified']
+joint3740/daily/verify.py PASS  ['PASS 8 staged cases, 16 Mono processes, 200 checks and 8 reopened SQLite stores']
+joint3740/growth/verify.py PASS matrix.csv,summary.json ['PASS 85 projections 3654 assertions']
+joint4282/check.py PASS checks.json all assertions

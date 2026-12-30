@@ -92,9 +92,11 @@ def check():
         if task in SCOPE:
             print(task, day_by_task.get(task, "daily"), condition["name"],
                   runtime["FinishValue"], runtime["GuideID"])
-    assert workbook_rows("Task", "TaskChapter", {113})[113]["NextChapterID"] == 0
-    assert export("TaskChapter")["113"]["NextChapterID"] == 0
-    print("PASS 11 daily + 85 trial, 3 feature gates, 113 -> 0")
+    chapters = workbook_rows("Task", "TaskChapter", {113, 114})
+    runtime_chapters = export("TaskChapter")
+    for chapter, successor in ((113, 114), (114, 0)):
+        assert chapters[chapter]["NextChapterID"] == runtime_chapters[str(chapter)]["NextChapterID"] == successor, chapter
+    print("PASS 11 daily + 85 trial, 3 feature gates, 113 -> 114 -> 0")
 
 
 if __name__ == "__main__":

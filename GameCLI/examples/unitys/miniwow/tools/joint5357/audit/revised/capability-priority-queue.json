@@ -1,0 +1,1639 @@
+{
+  "head": "1e78f7277c64686a7fd47fc29d7b5aaa11e193f3",
+  "groups": [
+    {
+      "name": "任务、对话与引导",
+      "first": 60001,
+      "chapter": 1,
+      "position": 1,
+      "count": 18,
+      "batches": [
+        "MW-054",
+        "MW-078",
+        "MW-055",
+        "MW-056"
+      ],
+      "systems": [
+        "S18",
+        "S21",
+        "S22"
+      ],
+      "evidence": "continuous-01-14/results/delivery-96.csv#60001",
+      "history": "自然段：已领|0|原链 MW054/natural-r2/20261214-104119/039-initial-collected-60001.json",
+      "chapter114": [],
+      "producer": "HomeOpeningRuntime.Rescue",
+      "mechanism": "救火救援、吹哨或已完成NPC对话",
+      "proof": "mainline-history-closure/REVIEW.md|mainline-preflight-mw053/REVIEW.md",
+      "related": "MW-002|MW-010|MW-011|MW-015|MW-054"
+    },
+    {
+      "name": "英雄招募",
+      "first": 60004,
+      "chapter": 1,
+      "position": 4,
+      "count": 14,
+      "batches": [
+        "MW-054",
+        "MW-078",
+        "MW-055",
+        "MW-056",
+        "MW-057"
+      ],
+      "systems": [
+        "S06"
+      ],
+      "evidence": "continuous-01-14/results/delivery-96.csv#60004",
+      "history": "自然段：已领|0|原链 MW054/natural-r2/20261214-104119/071-initial-collected-60004.json",
+      "chapter114": [
+        64225
+      ],
+      "producer": "HomeVillageEntity.Progress→VillageTaskObservations.ReportProgress",
+      "mechanism": "按免费英雄归属与完成收据",
+      "proof": "hero-system/completion/acceptance/REVIEW-TOTAL06.md|mainline-final-prerequisites/REVIEW.md|mainline-history-closure/REVIEW.md",
+      "related": "MW-010|MW-014|MW-015|MW-017|MW-054|MW-069|MW-070"
+    },
+    {
+      "name": "建筑与村庄成长",
+      "first": 60101,
+      "chapter": 1,
+      "position": 5,
+      "count": 122,
+      "batches": [
+        "MW-054",
+        "MW-078",
+        "MW-055",
+        "MW-056",
+        "MW-052"
+      ],
+      "systems": [
+        "S04"
+      ],
+      "evidence": "continuous-01-14/results/delivery-96.csv#60101",
+      "history": "自然段：已领|1|原链 MW054/natural-r2/20261214-104119/077-60101-collected-60101.json",
+      "chapter114": [],
+      "producer": "VillageTaskObservations.ReportProgress",
+      "mechanism": "当前等级",
+      "proof": "mainline-history-closure/REVIEW.md",
+      "related": "MW-002|MW-010|MW-016|MW-017|MW-054|MW-065|MW-067"
+    },
+    {
+      "name": "商店与物品购买",
+      "first": 60102,
+      "chapter": 1,
+      "position": 6,
+      "count": 3,
+      "batches": [
+        "MW-054",
+        "MW-078"
+      ],
+      "systems": [
+        "S08"
+      ],
+      "evidence": "continuous-01-14/results/delivery-96.csv#60102",
+      "history": "自然段：已领|1|原链 MW054/natural-r2/20261214-104119/089-60102-collected-60102.json",
+      "chapter114": [],
+      "producer": "ShopSystem",
+      "mechanism": "按已购道具ID累计",
+      "proof": "mainline-history-closure/REVIEW.md",
+      "related": "MW-018|MW-054|MW-075"
+    },
+    {
+      "name": "生产、服务与经营收入",
+      "first": 60103,
+      "chapter": 1,
+      "position": 7,
+      "count": 5,
+      "batches": [
+        "MW-054"
+      ],
+      "systems": [
+        "S01",
+        "S02"
+      ],
+      "evidence": "continuous-01-14/results/delivery-96.csv#60103",
+      "history": "自然段：已领|1|原链 MW054/natural-r2/20261214-105502/012-60103-collected-60103.json",
+      "chapter114": [],
+      "producer": "HospitalSystem",
+      "mechanism": "按产物ID累计已生产量",
+      "proof": "mainline-history-closure/REVIEW.md",
+      "related": "MW-019|MW-054|MW-065"
+    },
+    {
+      "name": "区域探索",
+      "first": 60105,
+      "chapter": 1,
+      "position": 9,
+      "count": 191,
+      "batches": [
+        "MW-054",
+        "MW-078",
+        "MW-055",
+        "MW-056",
+        "MW-052"
+      ],
+      "systems": [
+        "S03"
+      ],
+      "evidence": "continuous-01-14/results/delivery-96.csv#60105",
+      "history": "自然段：已领|1|原链 MW054/natural-r2/20261214-105502/028-60105-collected-60105.json",
+      "chapter114": [],
+      "producer": "ExploreSystem",
+      "mechanism": "事件类型后累计，观察已提交结果",
+      "proof": "mainline-history-closure/REVIEW.md",
+      "related": "MW-020|MW-054|MW-066"
+    },
+    {
+      "name": "固定关卡与集结战斗",
+      "first": 60111,
+      "chapter": 1,
+      "position": 18,
+      "count": 200,
+      "batches": [
+        "MW-054",
+        "MW-078",
+        "MW-055",
+        "MW-056",
+        "MW-052"
+      ],
+      "systems": [
+        "S05"
+      ],
+      "evidence": "continuous-01-14/results/delivery-96.csv#60111",
+      "history": "自然段：已领|1|原链 MW078/natural/20261215-035405/60111-claimed-natural-preferences.json",
+      "chapter114": [],
+      "producer": "BattleSystem saved.passedStages",
+      "mechanism": "历史首通",
+      "proof": "mainline-history-closure/REVIEW.md",
+      "related": "MW-023|MW-024|MW-054|MW-068"
+    },
+    {
+      "name": "随机副本、搜索与税金",
+      "first": 60330,
+      "chapter": 4,
+      "position": 2,
+      "count": 26,
+      "batches": [
+        "MW-054",
+        "MW-078",
+        "MW-055",
+        "MW-056",
+        "MW-057"
+      ],
+      "systems": [
+        "S03",
+        "S07"
+      ],
+      "evidence": "continuous-01-14/results/delivery-96.csv#60330",
+      "history": "自然段：已领|1|原链 MW078/natural/20261215-035405/interrupted-natural-preferences.json",
+      "chapter114": [
+        64221
+      ],
+      "producer": "BattleSystem.ReportProgress",
+      "mechanism": "历史随机胜次，BattleSystem.ReportProgress",
+      "proof": "mainline-final-prerequisites/REVIEW.md|mainline-history-closure/REVIEW.md|random-dungeon-system/acceptance/CANDIDATE03.md",
+      "related": "MW-028|MW-054|MW-061|MW-068|MW-072"
+    },
+    {
+      "name": "装备制造、交易与打造",
+      "first": 60434,
+      "chapter": 4,
+      "position": 4,
+      "count": 104,
+      "batches": [
+        "MW-054",
+        "MW-078",
+        "MW-055",
+        "MW-056",
+        "MW-052",
+        "MW-057"
+      ],
+      "systems": [
+        "S09"
+      ],
+      "evidence": "continuous-01-14/results/delivery-96.csv#60434",
+      "history": "自然段：已领|1|原链 MW078/natural/20261215-041012/60434-claimed-natural-preferences.json",
+      "chapter114": [
+        64227
+      ],
+      "producer": "TaskEntity.GetObservedProgress→saved.sold",
+      "mechanism": "saved.sold按ConditionItems.Id去重，Num为0",
+      "proof": "equipment-system/STATUS.md|forge-task-verification/REVIEW.md|mainline-final-prerequisites/REVIEW.md|mainline-history-closure/REVIEW.md",
+      "related": "MW-028|MW-054|MW-062|MW-077"
+    },
+    {
+      "name": "英雄阵容与升星",
+      "first": 60754,
+      "chapter": 6,
+      "position": 2,
+      "count": 9,
+      "batches": [
+        "MW-054",
+        "MW-055",
+        "MW-056"
+      ],
+      "systems": [
+        "S05",
+        "S06"
+      ],
+      "evidence": "continuous-01-14/results/delivery-96.csv#60754",
+      "history": "自然段：已领|1|原链 MW078/natural/20261215-041259/60754-claimed-natural-preferences.json",
+      "chapter114": [],
+      "producer": "BattleSystem.ReportProgress deployment.slots.Count",
+      "mechanism": "实际上阵人数，减员时须核回落",
+      "proof": "mainline-history-closure/REVIEW.md",
+      "related": "MW-029|MW-054|MW-063"
+    },
+    {
+      "name": "签到与成长活动",
+      "first": 61421,
+      "chapter": 14,
+      "position": 6,
+      "count": 2,
+      "batches": [
+        "MW-078"
+      ],
+      "systems": [
+        "S19",
+        "S20"
+      ],
+      "evidence": "continuous-01-14/results/delivery-96.csv#61421",
+      "history": "自然段：未发|0|没有领取证据；辅助段：20261215-064517-5b5643a2/00056 0 状态0|{\"70001\":10}",
+      "chapter114": [],
+      "producer": "七日签到页面和领奖收据",
+      "mechanism": "成功领取",
+      "proof": "mainline-final-prerequisites/REVIEW.md|mainline-history-closure/REVIEW.md",
+      "related": "MW-039|MW-078"
+    },
+    {
+      "name": "竞技场",
+      "first": 61502,
+      "chapter": 15,
+      "position": 2,
+      "count": 4,
+      "batches": [
+        "MW-055",
+        "MW-057"
+      ],
+      "systems": [
+        "S13"
+      ],
+      "evidence": "mainline-chapters-15-26/matrix/MW055-summary10.csv#61502",
+      "history": "已领(1)|历史承接|",
+      "chapter114": [
+        64226
+      ],
+      "producer": "历史累计｜arena.participation，实战扣票并生成战报，回放不计",
+      "mechanism": "历史累计",
+      "proof": "joint4282/ACCEPTANCE-R1.md|mainline-history-closure/REVIEW.md",
+      "related": "MW-042|MW-055"
+    },
+    {
+      "name": "圣印之塔与扫荡",
+      "first": 61507,
+      "chapter": 15,
+      "position": 4,
+      "count": 23,
+      "batches": [
+        "MW-055",
+        "MW-056",
+        "MW-052"
+      ],
+      "systems": [
+        "S11"
+      ],
+      "evidence": "mainline-chapters-15-26/matrix/MW055-summary10.csv#61507",
+      "history": "已领(1)|历史承接|",
+      "chapter114": [],
+      "producer": "历史胜利｜tower.victories 含指定层ID，首奖和随机实例分账",
+      "mechanism": "历史胜层",
+      "proof": "joint4282/ACCEPTANCE-R1.md|mainline-history-closure/REVIEW.md|tower-system/independent/R2.md",
+      "related": "MW-043|MW-055|MW-082"
+    },
+    {
+      "name": "圣印装配与强化",
+      "first": 61505,
+      "chapter": 15,
+      "position": 5,
+      "count": 5,
+      "batches": [
+        "MW-055"
+      ],
+      "systems": [
+        "S12"
+      ],
+      "evidence": "mainline-chapters-15-26/matrix/MW055-summary10.csv#61505",
+      "history": "已领(1)|历史承接|",
+      "chapter114": [],
+      "producer": "当前装配｜totems.inStatue，Tier≥P1 且 Quality整除2≥P2",
+      "mechanism": "按参数筛选已装配数量",
+      "proof": "mainline-history-closure/REVIEW.md|statue-system/independent/R3.md",
+      "related": "MW-044|MW-055"
+    },
+    {
+      "name": "领地采集、秘境、战役与交互",
+      "first": 62702,
+      "chapter": 27,
+      "position": 2,
+      "count": 28,
+      "batches": [
+        "MW-056",
+        "MW-052",
+        "MW-057"
+      ],
+      "systems": [
+        "S14",
+        "S15",
+        "S16",
+        "S17"
+      ],
+      "evidence": "mainline-chapters-27-40/evidence/delivery.csv#62702",
+      "history": "历史实领已复算|Manor-R2|20261216-145820-e2fbc69c|00008|00009|81001=96+3=99",
+      "chapter114": [
+        64222,
+        64223,
+        64224
+      ],
+      "producer": "HomeVillageEntity.ManorProgressFor",
+      "mechanism": "真实成功采集",
+      "proof": "mainline-history-closure/REVIEW.md|manor-campaign/independent/R2.md|manor-plunder-cheer/independent/R6.md|manor-resource-system/independent/R4.md",
+      "related": "MW-048|MW-056"
+    }
+  ],
+  "conditionFirstAppearances": [
+    {
+      "name": "FinishTalk",
+      "first": 60001,
+      "chapter": 1,
+      "position": 1,
+      "count": 16,
+      "batches": [
+        "MW-054",
+        "MW-055",
+        "MW-056"
+      ],
+      "systems": [
+        "S22"
+      ],
+      "evidence": "continuous-01-14/results/delivery-96.csv#60001",
+      "history": "自然段：已领|0|原链 MW054/natural-r2/20261214-104119/039-initial-collected-60001.json",
+      "chapter114": [],
+      "producer": "HomeOpeningRuntime.Rescue",
+      "mechanism": "救火救援、吹哨或已完成NPC对话",
+      "proof": "mainline-history-closure/REVIEW.md|mainline-preflight-mw053/REVIEW.md",
+      "related": "MW-002|MW-010|MW-011|MW-015|MW-054"
+    },
+    {
+      "name": "ReceiveFreeHero",
+      "first": 60004,
+      "chapter": 1,
+      "position": 4,
+      "count": 3,
+      "batches": [
+        "MW-054"
+      ],
+      "systems": [
+        "S06"
+      ],
+      "evidence": "continuous-01-14/results/delivery-96.csv#60004",
+      "history": "自然段：已领|0|原链 MW054/natural-r2/20261214-104119/071-initial-collected-60004.json",
+      "chapter114": [],
+      "producer": "HomeVillageEntity.Progress→VillageTaskObservations.ReportProgress",
+      "mechanism": "按免费英雄归属与完成收据",
+      "proof": "hero-system/completion/acceptance/REVIEW-TOTAL06.md|mainline-final-prerequisites/REVIEW.md|mainline-history-closure/REVIEW.md",
+      "related": "MW-010|MW-014|MW-015|MW-017|MW-054|MW-069|MW-070"
+    },
+    {
+      "name": "BuildingUpLevelTo",
+      "first": 60101,
+      "chapter": 1,
+      "position": 5,
+      "count": 84,
+      "batches": [
+        "MW-054",
+        "MW-078",
+        "MW-055",
+        "MW-056",
+        "MW-052"
+      ],
+      "systems": [
+        "S04"
+      ],
+      "evidence": "continuous-01-14/results/delivery-96.csv#60101",
+      "history": "自然段：已领|1|原链 MW054/natural-r2/20261214-104119/077-60101-collected-60101.json",
+      "chapter114": [],
+      "producer": "VillageTaskObservations.ReportProgress",
+      "mechanism": "当前等级",
+      "proof": "mainline-history-closure/REVIEW.md",
+      "related": "MW-002|MW-010|MW-016|MW-017|MW-054|MW-065|MW-067"
+    },
+    {
+      "name": "CumulativeItemPurchaseCount",
+      "first": 60102,
+      "chapter": 1,
+      "position": 6,
+      "count": 2,
+      "batches": [
+        "MW-054"
+      ],
+      "systems": [
+        "S08"
+      ],
+      "evidence": "continuous-01-14/results/delivery-96.csv#60102",
+      "history": "自然段：已领|1|原链 MW054/natural-r2/20261214-104119/089-60102-collected-60102.json",
+      "chapter114": [],
+      "producer": "ShopSystem",
+      "mechanism": "按已购道具ID累计",
+      "proof": "mainline-history-closure/REVIEW.md",
+      "related": "MW-018|MW-054|MW-075"
+    },
+    {
+      "name": "CumulativeBuildItemTimes",
+      "first": 60103,
+      "chapter": 1,
+      "position": 7,
+      "count": 2,
+      "batches": [
+        "MW-054"
+      ],
+      "systems": [
+        "S01",
+        "S02"
+      ],
+      "evidence": "continuous-01-14/results/delivery-96.csv#60103",
+      "history": "自然段：已领|1|原链 MW054/natural-r2/20261214-105502/012-60103-collected-60103.json",
+      "chapter114": [],
+      "producer": "HospitalSystem",
+      "mechanism": "按产物ID累计已生产量",
+      "proof": "mainline-history-closure/REVIEW.md",
+      "related": "MW-019|MW-054|MW-065"
+    },
+    {
+      "name": "UseCostItem",
+      "first": 60104,
+      "chapter": 1,
+      "position": 8,
+      "count": 2,
+      "batches": [
+        "MW-054"
+      ],
+      "systems": [
+        "S01",
+        "S02"
+      ],
+      "evidence": "continuous-01-14/results/delivery-96.csv#60104",
+      "history": "自然段：已领|1|原链 MW054/natural-r2/20261214-105502/022-60104-collected-60104.json",
+      "chapter114": [],
+      "producer": "HospitalSystem",
+      "mechanism": "按实际建筑服务消耗",
+      "proof": "mainline-history-closure/REVIEW.md",
+      "related": "MW-020|MW-054|MW-065"
+    },
+    {
+      "name": "AdventureEventTimes",
+      "first": 60105,
+      "chapter": 1,
+      "position": 9,
+      "count": 1,
+      "batches": [
+        "MW-054"
+      ],
+      "systems": [
+        "S03"
+      ],
+      "evidence": "continuous-01-14/results/delivery-96.csv#60105",
+      "history": "自然段：已领|1|原链 MW054/natural-r2/20261214-105502/028-60105-collected-60105.json",
+      "chapter114": [],
+      "producer": "ExploreSystem",
+      "mechanism": "事件类型后累计，观察已提交结果",
+      "proof": "mainline-history-closure/REVIEW.md",
+      "related": "MW-020|MW-054|MW-066"
+    },
+    {
+      "name": "PassedBattleId",
+      "first": 60111,
+      "chapter": 1,
+      "position": 18,
+      "count": 192,
+      "batches": [
+        "MW-054",
+        "MW-078",
+        "MW-055",
+        "MW-056",
+        "MW-052"
+      ],
+      "systems": [
+        "S05"
+      ],
+      "evidence": "continuous-01-14/results/delivery-96.csv#60111",
+      "history": "自然段：已领|1|原链 MW078/natural/20261215-035405/60111-claimed-natural-preferences.json",
+      "chapter114": [],
+      "producer": "BattleSystem saved.passedStages",
+      "mechanism": "历史首通",
+      "proof": "mainline-history-closure/REVIEW.md",
+      "related": "MW-023|MW-024|MW-054|MW-068"
+    },
+    {
+      "name": "ReceiveBuildingGold",
+      "first": 60212,
+      "chapter": 2,
+      "position": 1,
+      "count": 1,
+      "batches": [
+        "MW-054"
+      ],
+      "systems": [
+        "S02"
+      ],
+      "evidence": "continuous-01-14/results/delivery-96.csv#60212",
+      "history": "自然段：已领|1|原链 MW078/natural/20261215-035405/60212-claimed-natural-preferences.json",
+      "chapter114": [],
+      "producer": "HospitalSystem / HomeVillageEntity.ReceiveHospitalIncome",
+      "mechanism": "医院实收收据",
+      "proof": "mainline-history-closure/REVIEW.md",
+      "related": "MW-026|MW-054|MW-065"
+    },
+    {
+      "name": "TotalHeroRecruitmentCount",
+      "first": 60219,
+      "chapter": 2,
+      "position": 4,
+      "count": 10,
+      "batches": [
+        "MW-054",
+        "MW-078",
+        "MW-055",
+        "MW-056"
+      ],
+      "systems": [
+        "S06"
+      ],
+      "evidence": "continuous-01-14/results/delivery-96.csv#60219",
+      "history": "自然段：已领|1|原链 MW078/natural/20261215-035405/60219-claimed-natural-preferences.json",
+      "chapter114": [],
+      "producer": "HomeVillageEntity.HeroProgressFor",
+      "mechanism": "regularCount历史累计，免费英雄及奖励激活不递增",
+      "proof": "hero-system/completion/acceptance/REVIEW-TOTAL06.md|mainline-final-prerequisites/REVIEW.md|mainline-history-closure/REVIEW.md",
+      "related": "MW-026|MW-054|MW-069|MW-070"
+    },
+    {
+      "name": "AssembleTargetFixBossTimes",
+      "first": 60220,
+      "chapter": 2,
+      "position": 5,
+      "count": 8,
+      "batches": [
+        "MW-054",
+        "MW-078"
+      ],
+      "systems": [
+        "S05"
+      ],
+      "evidence": "continuous-01-14/results/delivery-96.csv#60220",
+      "history": "自然段：已领|1|原链 MW078/natural/20261215-035405/60220-claimed-natural-preferences.json",
+      "chapter114": [],
+      "producer": "BattleSystem saved.assemblies",
+      "mechanism": "按固定关卡已提交集结计数",
+      "proof": "mainline-history-closure/REVIEW.md",
+      "related": "MW-026|MW-054|MW-068"
+    },
+    {
+      "name": "GuildLevelTo",
+      "first": 60325,
+      "chapter": 3,
+      "position": 2,
+      "count": 38,
+      "batches": [
+        "MW-054",
+        "MW-055",
+        "MW-056",
+        "MW-052"
+      ],
+      "systems": [
+        "S04"
+      ],
+      "evidence": "continuous-01-14/results/delivery-96.csv#60325",
+      "history": "自然段：已领|1|原链 MW078/natural/20261215-035405/60325-claimed-natural-preferences.json",
+      "chapter114": [],
+      "producer": "VillageTaskObservations.ReportProgress",
+      "mechanism": "当前等级",
+      "proof": "mainline-history-closure/REVIEW.md",
+      "related": "MW-027|MW-054|MW-058|MW-067"
+    },
+    {
+      "name": "AssembleRandomBossTimes",
+      "first": 60330,
+      "chapter": 4,
+      "position": 2,
+      "count": 17,
+      "batches": [
+        "MW-054",
+        "MW-078",
+        "MW-055",
+        "MW-056"
+      ],
+      "systems": [
+        "S07"
+      ],
+      "evidence": "continuous-01-14/results/delivery-96.csv#60330",
+      "history": "自然段：已领|1|原链 MW078/natural/20261215-035405/interrupted-natural-preferences.json",
+      "chapter114": [],
+      "producer": "BattleSystem.ReportProgress",
+      "mechanism": "历史随机胜次，BattleSystem.ReportProgress",
+      "proof": "mainline-final-prerequisites/REVIEW.md|mainline-history-closure/REVIEW.md|random-dungeon-system/acceptance/CANDIDATE03.md",
+      "related": "MW-028|MW-054|MW-061|MW-068|MW-072"
+    },
+    {
+      "name": "TaxTime",
+      "first": 60431,
+      "chapter": 4,
+      "position": 3,
+      "count": 4,
+      "batches": [
+        "MW-054",
+        "MW-078",
+        "MW-055",
+        "MW-056"
+      ],
+      "systems": [
+        "S07"
+      ],
+      "evidence": "continuous-01-14/results/delivery-96.csv#60431",
+      "history": "自然段：已领|1|原链 MW078/natural/20261215-040311/interrupted-natural-preferences.json",
+      "chapter114": [],
+      "producer": "TaxSystem",
+      "mechanism": "TaxSystem 真实税金领取累计",
+      "proof": "mainline-final-prerequisites/REVIEW.md|mainline-history-closure/REVIEW.md|random-dungeon-system/acceptance/CANDIDATE03.md",
+      "related": "MW-028|MW-054|MW-061|MW-072"
+    },
+    {
+      "name": "TradeEquipmentTimes",
+      "first": 60434,
+      "chapter": 4,
+      "position": 4,
+      "count": 2,
+      "batches": [
+        "MW-054"
+      ],
+      "systems": [
+        "S09"
+      ],
+      "evidence": "continuous-01-14/results/delivery-96.csv#60434",
+      "history": "自然段：已领|1|原链 MW078/natural/20261215-041012/60434-claimed-natural-preferences.json",
+      "chapter114": [],
+      "producer": "TaskEntity.GetObservedProgress→saved.sold",
+      "mechanism": "saved.sold按ConditionItems.Id去重，Num为0",
+      "proof": "equipment-system/STATUS.md|forge-task-verification/REVIEW.md|mainline-final-prerequisites/REVIEW.md|mainline-history-closure/REVIEW.md",
+      "related": "MW-028|MW-054|MW-062|MW-077"
+    },
+    {
+      "name": "HeroEquipmentLevel",
+      "first": 60540,
+      "chapter": 5,
+      "position": 2,
+      "count": 66,
+      "batches": [
+        "MW-054",
+        "MW-078",
+        "MW-055",
+        "MW-056"
+      ],
+      "systems": [
+        "S09"
+      ],
+      "evidence": "continuous-01-14/results/delivery-96.csv#60540",
+      "history": "自然段：已领|1|原链 MW078/natural/20261215-041259/60540-claimed-natural-preferences.json",
+      "chapter114": [],
+      "producer": "BlacksmithEntity.CountEquippedHeroes",
+      "mechanism": "按三参数统计当前装备人数",
+      "proof": "equipment-system/STATUS.md|forge-task-verification/REVIEW.md|mainline-final-prerequisites/REVIEW.md|mainline-history-closure/REVIEW.md",
+      "related": "MW-029|MW-054|MW-063|MW-077"
+    },
+    {
+      "name": "EquipHeroTimes",
+      "first": 60754,
+      "chapter": 6,
+      "position": 2,
+      "count": 8,
+      "batches": [
+        "MW-054",
+        "MW-055",
+        "MW-056"
+      ],
+      "systems": [
+        "S05"
+      ],
+      "evidence": "continuous-01-14/results/delivery-96.csv#60754",
+      "history": "自然段：已领|1|原链 MW078/natural/20261215-041259/60754-claimed-natural-preferences.json",
+      "chapter114": [],
+      "producer": "BattleSystem.ReportProgress deployment.slots.Count",
+      "mechanism": "实际上阵人数，减员时须核回落",
+      "proof": "mainline-history-closure/REVIEW.md",
+      "related": "MW-029|MW-054|MW-063"
+    },
+    {
+      "name": "AreaExploreLevelTo",
+      "first": 60757,
+      "chapter": 7,
+      "position": 2,
+      "count": 171,
+      "batches": [
+        "MW-054",
+        "MW-078",
+        "MW-055",
+        "MW-056",
+        "MW-052"
+      ],
+      "systems": [
+        "S03"
+      ],
+      "evidence": "continuous-01-14/results/delivery-96.csv#60757",
+      "history": "自然段：已领|1|原链 MW078/natural/20261215-042832/0017-claimed-60757-natural-preferences.json",
+      "chapter114": [],
+      "producer": "ExploreSystem level.Level",
+      "mechanism": "当前等级",
+      "proof": "mainline-history-closure/REVIEW.md",
+      "related": "MW-032|MW-054|MW-066"
+    },
+    {
+      "name": "CumulativeBuildEquipmentConditionTimes",
+      "first": 60861,
+      "chapter": 7,
+      "position": 4,
+      "count": 1,
+      "batches": [
+        "MW-054"
+      ],
+      "systems": [
+        "S09"
+      ],
+      "evidence": "continuous-01-14/results/delivery-96.csv#60861",
+      "history": "自然段：已领|1|原链 MW078/natural/20261215-042832/0083-claimed-60861-natural-preferences.json",
+      "chapter114": [],
+      "producer": "VillageTaskObservations.ReportEquipment",
+      "mechanism": "BlacksmithEntity.CountEquipment 已制按三参数过滤",
+      "proof": "equipment-system/STATUS.md|forge-task-verification/REVIEW.md|mainline-final-prerequisites/REVIEW.md|mainline-history-closure/REVIEW.md",
+      "related": "MW-033|MW-054|MW-077"
+    },
+    {
+      "name": "CumulativeTradeEquipmentConditionTimes",
+      "first": 60862,
+      "chapter": 7,
+      "position": 5,
+      "count": 4,
+      "batches": [
+        "MW-054",
+        "MW-078"
+      ],
+      "systems": [
+        "S09"
+      ],
+      "evidence": "continuous-01-14/results/delivery-96.csv#60862",
+      "history": "自然段：已领|1|原链 MW078/natural/20261215-042832/0095-claimed-60862-natural-preferences.json",
+      "chapter114": [],
+      "producer": "VillageTaskObservations.ReportEquipment",
+      "mechanism": "BlacksmithEntity.CountEquipment 已售按三参数过滤",
+      "proof": "equipment-system/STATUS.md|forge-task-verification/REVIEW.md|mainline-final-prerequisites/REVIEW.md|mainline-history-closure/REVIEW.md",
+      "related": "MW-033|MW-054|MW-077"
+    },
+    {
+      "name": "AssembleHeroUpStar",
+      "first": 60646,
+      "chapter": 9,
+      "position": 2,
+      "count": 1,
+      "batches": [
+        "MW-054"
+      ],
+      "systems": [
+        "S06"
+      ],
+      "evidence": "continuous-01-14/results/delivery-96.csv#60646",
+      "history": "自然段：未发|0|没有领取证据；辅助段：20261215-061400-93962393/00011 0 状态0|{\"70001\":10}",
+      "chapter114": [],
+      "producer": "HomeVillageEntity.HeroProgressFor",
+      "mechanism": "已上阵英雄星级相对初星的差额",
+      "proof": "hero-system/completion/acceptance/REVIEW-TOTAL06.md|mainline-final-prerequisites/REVIEW.md|mainline-history-closure/REVIEW.md",
+      "related": "MW-035|MW-054|MW-069|MW-070"
+    },
+    {
+      "name": "OpenSystem",
+      "first": 61201,
+      "chapter": 11,
+      "position": 5,
+      "count": 2,
+      "batches": [
+        "MW-078"
+      ],
+      "systems": [
+        "S18",
+        "S21"
+      ],
+      "evidence": "continuous-01-14/results/delivery-96.csv#61201",
+      "history": "自然段：未发|0|没有领取证据；辅助段：20261215-062237-872cfa77/00021 0 状态0|{\"70001\":10}",
+      "chapter114": [],
+      "producer": "TaskProxy.RequestOpenSystem",
+      "mechanism": "4 首充礼包，1 每日任务，需真实页面打开",
+      "proof": "mainline-final-prerequisites/REVIEW.md|mainline-history-closure/REVIEW.md",
+      "related": "MW-036|MW-078"
+    },
+    {
+      "name": "ItemPurchaseCount",
+      "first": 61418,
+      "chapter": 14,
+      "position": 2,
+      "count": 1,
+      "batches": [
+        "MW-078"
+      ],
+      "systems": [
+        "S08"
+      ],
+      "evidence": "continuous-01-14/results/delivery-96.csv#61418",
+      "history": "自然段：未发|0|没有领取证据；辅助段：20261215-064517-5b5643a2/00056 0 状态0|{\"81001\":3}",
+      "chapter114": [],
+      "producer": "ShopSystem setting.FreeHornOfferID",
+      "mechanism": "免费商品购买成功记录",
+      "proof": "mainline-history-closure/REVIEW.md",
+      "related": "MW-038|MW-075|MW-078"
+    },
+    {
+      "name": "ReceiveSevenDaySignReward",
+      "first": 61421,
+      "chapter": 14,
+      "position": 6,
+      "count": 1,
+      "batches": [
+        "MW-078"
+      ],
+      "systems": [
+        "S19"
+      ],
+      "evidence": "continuous-01-14/results/delivery-96.csv#61421",
+      "history": "自然段：未发|0|没有领取证据；辅助段：20261215-064517-5b5643a2/00056 0 状态0|{\"70001\":10}",
+      "chapter114": [],
+      "producer": "七日签到页面和领奖收据",
+      "mechanism": "成功领取",
+      "proof": "mainline-final-prerequisites/REVIEW.md|mainline-history-closure/REVIEW.md",
+      "related": "MW-039|MW-078"
+    },
+    {
+      "name": "ReceiveTrialOfGrowthReward",
+      "first": 61423,
+      "chapter": 14,
+      "position": 9,
+      "count": 1,
+      "batches": [
+        "MW-078"
+      ],
+      "systems": [
+        "S20"
+      ],
+      "evidence": "continuous-01-14/results/delivery-96.csv#61423",
+      "history": "assisted/20261215-071511-5a02107a/00003.json claimed-61423 / joint3740/ACCEPTANCE-R1.md",
+      "chapter114": [],
+      "producer": "成长试炼页面和领奖收据",
+      "mechanism": "成功领取",
+      "proof": "joint3740/ACCEPTANCE-R1.md|mainline-history-closure/REVIEW.md",
+      "related": "MW-040|MW-078"
+    },
+    {
+      "name": "CumulativeAdventureSelectArea",
+      "first": 61428,
+      "chapter": 14,
+      "position": 12,
+      "count": 19,
+      "batches": [
+        "MW-078",
+        "MW-055",
+        "MW-056",
+        "MW-052"
+      ],
+      "systems": [
+        "S03"
+      ],
+      "evidence": "continuous-01-14/results/delivery-96.csv#61428",
+      "history": "自然段：未发|0|没有领取证据；辅助段：20261215-064517-5b5643a2/00056 0 状态0|{\"70001\":2000}",
+      "chapter114": [],
+      "producer": "ExploreSystem saved.explore.areaSelections",
+      "mechanism": "历史选区",
+      "proof": "mainline-history-closure/REVIEW.md",
+      "related": "MW-041|MW-066|MW-078"
+    },
+    {
+      "name": "CumulativePVPTimes",
+      "first": 61502,
+      "chapter": 15,
+      "position": 2,
+      "count": 3,
+      "batches": [
+        "MW-055"
+      ],
+      "systems": [
+        "S13"
+      ],
+      "evidence": "mainline-chapters-15-26/matrix/MW055-summary10.csv#61502",
+      "history": "已领(1)|历史承接|",
+      "chapter114": [],
+      "producer": "历史累计｜arena.participation，实战扣票并生成战报，回放不计",
+      "mechanism": "历史累计",
+      "proof": "joint4282/ACCEPTANCE-R1.md|mainline-history-closure/REVIEW.md",
+      "related": "MW-042|MW-055"
+    },
+    {
+      "name": "ClearDesignatedDungeonChapter",
+      "first": 61507,
+      "chapter": 15,
+      "position": 4,
+      "count": 22,
+      "batches": [
+        "MW-055",
+        "MW-056",
+        "MW-052"
+      ],
+      "systems": [
+        "S11"
+      ],
+      "evidence": "mainline-chapters-15-26/matrix/MW055-summary10.csv#61507",
+      "history": "已领(1)|历史承接|",
+      "chapter114": [],
+      "producer": "历史胜利｜tower.victories 含指定层ID，首奖和随机实例分账",
+      "mechanism": "历史胜层",
+      "proof": "joint4282/ACCEPTANCE-R1.md|mainline-history-closure/REVIEW.md|tower-system/independent/R2.md",
+      "related": "MW-043|MW-055|MW-082"
+    },
+    {
+      "name": "HaveStatueNumber",
+      "first": 61505,
+      "chapter": 15,
+      "position": 5,
+      "count": 3,
+      "batches": [
+        "MW-055"
+      ],
+      "systems": [
+        "S12"
+      ],
+      "evidence": "mainline-chapters-15-26/matrix/MW055-summary10.csv#61505",
+      "history": "已领(1)|历史承接|",
+      "chapter114": [],
+      "producer": "当前装配｜totems.inStatue，Tier≥P1 且 Quality整除2≥P2",
+      "mechanism": "按参数筛选已装配数量",
+      "proof": "mainline-history-closure/REVIEW.md|statue-system/independent/R3.md",
+      "related": "MW-044|MW-055"
+    },
+    {
+      "name": "CumulativeStatueUpGrade",
+      "first": 61802,
+      "chapter": 18,
+      "position": 2,
+      "count": 2,
+      "batches": [
+        "MW-055"
+      ],
+      "systems": [
+        "S12"
+      ],
+      "evidence": "mainline-chapters-15-26/matrix/MW055-summary10.csv#61802",
+      "history": "已领(1)|库存辅助|MW055-R5/20261216-121942-bbbbe6da",
+      "chapter114": [],
+      "producer": "历史累计｜statueUpgrades，按已支付部位强化增量，晋升不计",
+      "mechanism": "历史累计",
+      "proof": "mainline-history-closure/REVIEW.md|statue-system/independent/R3.md",
+      "related": "MW-045|MW-055"
+    },
+    {
+      "name": "AssembleAreaQualityRandomBoss",
+      "first": 62102,
+      "chapter": 21,
+      "position": 2,
+      "count": 4,
+      "batches": [
+        "MW-055",
+        "MW-056",
+        "MW-057"
+      ],
+      "systems": [
+        "S07"
+      ],
+      "evidence": "mainline-chapters-15-26/matrix/MW055-summary10.csv#62102",
+      "history": "已领(1)|库存辅助|MW055-R6/20261216-123023-696c3ad5",
+      "chapter114": [
+        64221
+      ],
+      "producer": "历史累计｜randomEvents.victories，实例区=P1且定义品质=P2",
+      "mechanism": "地区历史胜次",
+      "proof": "joint4282/ACCEPTANCE-R1.md|mainline-final-prerequisites/REVIEW.md|mainline-history-closure/REVIEW.md|random-dungeon-system/acceptance/CANDIDATE03.md",
+      "related": "MW-046|MW-055|MW-068|MW-072|MW-082"
+    },
+    {
+      "name": "CumulativeExpeditionRefreshTimes",
+      "first": 62107,
+      "chapter": 21,
+      "position": 6,
+      "count": 1,
+      "batches": [
+        "MW-055"
+      ],
+      "systems": [
+        "S03"
+      ],
+      "evidence": "mainline-chapters-15-26/matrix/MW055-summary10.csv#62107",
+      "history": "已领(1)|库存辅助|MW055-R6/20261216-123023-696c3ad5",
+      "chapter114": [],
+      "producer": "历史累计｜explore.search.purchases，成功手动付费请求去重",
+      "mechanism": "成功搜索购买收据数",
+      "proof": "mainline-final-prerequisites/REVIEW.md|mainline-history-closure/REVIEW.md|random-dungeon-system/acceptance/CANDIDATE03.md",
+      "related": "MW-046|MW-055|MW-072"
+    },
+    {
+      "name": "SweepDungeon",
+      "first": 62602,
+      "chapter": 26,
+      "position": 2,
+      "count": 1,
+      "batches": [
+        "MW-055"
+      ],
+      "systems": [
+        "S11"
+      ],
+      "evidence": "mainline-chapters-15-26/matrix/MW055-summary10.csv#62602",
+      "history": "已领(1)|库存和英雄辅助|MW055-R9/20261216-132127-61c7ec17",
+      "chapter114": [],
+      "producer": "激活后累计｜tower.activeCounts[任务]，成功扣钥匙并入库，按数量",
+      "mechanism": "资格通过且完成扫荡",
+      "proof": "mainline-history-closure/REVIEW.md|tower-system/independent/R2.md",
+      "related": "MW-047|MW-055"
+    },
+    {
+      "name": "ManorHasGatheredResource",
+      "first": 62702,
+      "chapter": 27,
+      "position": 2,
+      "count": 1,
+      "batches": [
+        "MW-056"
+      ],
+      "systems": [
+        "S14"
+      ],
+      "evidence": "mainline-chapters-27-40/evidence/delivery.csv#62702",
+      "history": "历史实领已复算|Manor-R2|20261216-145820-e2fbc69c|00008|00009|81001=96+3=99",
+      "chapter114": [],
+      "producer": "HomeVillageEntity.ManorProgressFor",
+      "mechanism": "真实成功采集",
+      "proof": "mainline-history-closure/REVIEW.md|manor-campaign/independent/R2.md|manor-plunder-cheer/independent/R6.md|manor-resource-system/independent/R4.md",
+      "related": "MW-048|MW-056"
+    },
+    {
+      "name": "ManorGatherResourceTimes",
+      "first": 62809,
+      "chapter": 28,
+      "position": 9,
+      "count": 21,
+      "batches": [
+        "MW-056",
+        "MW-052",
+        "MW-057"
+      ],
+      "systems": [
+        "S14"
+      ],
+      "evidence": "mainline-chapters-27-40/evidence/delivery.csv#62809",
+      "history": "历史实领已复算|Mystic-Preflight5|20261217-025355-dcac1312|00033|00034|70001=823467+10=823477",
+      "chapter114": [
+        64222
+      ],
+      "producer": "HomeVillageEntity.ManorProgressFor",
+      "mechanism": "激活后按点",
+      "proof": "mainline-history-closure/REVIEW.md|manor-campaign/independent/R2.md|manor-plunder-cheer/independent/R6.md|manor-resource-system/independent/R4.md",
+      "related": "MW-049|MW-056"
+    },
+    {
+      "name": "MysticRealmCompleteStage",
+      "first": 62810,
+      "chapter": 28,
+      "position": 10,
+      "count": 1,
+      "batches": [
+        "MW-056"
+      ],
+      "systems": [
+        "S15"
+      ],
+      "evidence": "mainline-chapters-27-40/evidence/delivery.csv#62810",
+      "history": "历史实领已复算|Mystic-Entry|20261217-030051-69192d59|00009|00010|70001=823477+10=823487",
+      "chapter114": [],
+      "producer": "HomeVillageEntity.ManorProgressFor",
+      "mechanism": "难度1第1层",
+      "proof": "mainline-history-closure/REVIEW.md|manor-campaign/independent/R2.md",
+      "related": "MW-049|MW-056"
+    },
+    {
+      "name": "CampaignCompleteStage",
+      "first": 62811,
+      "chapter": 28,
+      "position": 11,
+      "count": 1,
+      "batches": [
+        "MW-056"
+      ],
+      "systems": [
+        "S16"
+      ],
+      "evidence": "mainline-chapters-27-40/evidence/delivery.csv#62811",
+      "history": "历史实领已复算|Campaign-R2Main|20261217-044451-75994808|00010|00011|70001=823487+10=823497",
+      "chapter114": [],
+      "producer": "HomeVillageEntity.ManorProgressFor",
+      "mechanism": "关卡1",
+      "proof": "mainline-history-closure/REVIEW.md|manor-campaign/independent/R2.md",
+      "related": "MW-049|MW-056"
+    },
+    {
+      "name": "UpBlessTotalTimes",
+      "first": 63302,
+      "chapter": 33,
+      "position": 2,
+      "count": 1,
+      "batches": [
+        "MW-056"
+      ],
+      "systems": [
+        "S14"
+      ],
+      "evidence": "mainline-chapters-27-40/evidence/delivery.csv#63302",
+      "history": "历史实领已复算|Plunder-R5Main|20261217-085710-a7bf465a|00207|00208|70001=1464176+20000=1484176 190004=0+1=1",
+      "chapter114": [],
+      "producer": "HomeVillageEntity.ManorProgressFor",
+      "mechanism": "历史累计30次",
+      "proof": "mainline-history-closure/REVIEW.md|manor-campaign/independent/R2.md|manor-plunder-cheer/independent/R6.md|manor-resource-system/independent/R4.md|relic-system/closeout/ACCEPTANCE-C1.md",
+      "related": "MW-050|MW-056|MW-079"
+    },
+    {
+      "name": "ManorPlunderResourceTimes",
+      "first": 62908,
+      "chapter": 33,
+      "position": 5,
+      "count": 2,
+      "batches": [
+        "MW-056",
+        "MW-057"
+      ],
+      "systems": [
+        "S17"
+      ],
+      "evidence": "mainline-chapters-27-40/evidence/delivery.csv#62908",
+      "history": "历史实领已复算|Plunder-R5Main|20261217-085710-a7bf465a|00279|00280|70001=1484186+10=1484196",
+      "chapter114": [
+        64223
+      ],
+      "producer": "HomeVillageEntity.ManorProgressFor",
+      "mechanism": "激活后按点",
+      "proof": "mainline-history-closure/REVIEW.md|manor-plunder-cheer/independent/R6.md",
+      "related": "MW-050|MW-056"
+    },
+    {
+      "name": "ForgeAnyEquipment",
+      "first": 63828,
+      "chapter": 41,
+      "position": 4,
+      "count": 31,
+      "batches": [
+        "MW-052",
+        "MW-057"
+      ],
+      "systems": [
+        "S09"
+      ],
+      "evidence": "forge-task-verification/forge-tasks.csv#63828",
+      "history": "机制证据，非逐项实领|forge-task-verification/forge-tasks.csv#63828",
+      "chapter114": [
+        64227
+      ],
+      "producer": "BlacksmithEntity.Forge→ActivateForgeTasks(签发基线) / ReportEquipment→TaskEntity",
+      "mechanism": "激活后按件",
+      "proof": "mainline-chapters-41-113/evidence-reuse.csv#ForgeAnyEquipment",
+      "related": "MW-051|MW-052|MW-077"
+    },
+    {
+      "name": "ManorCheerOthersWinTimes",
+      "first": 64224,
+      "chapter": 114,
+      "position": 4,
+      "count": 1,
+      "batches": [
+        "MW-057"
+      ],
+      "systems": [
+        "S17"
+      ],
+      "evidence": "Home/HomeVillageEntity.ManorPlunder.cs#DeliverManor",
+      "history": "配置保留，未派发",
+      "chapter114": [
+        64224
+      ],
+      "producer": "HomeVillageEntity.ManorPlunder→RecordManorTask(帮助别人且胜)",
+      "mechanism": "激活后按点",
+      "proof": "mainline-preflight-mw053/DELIVERY.md (仅机制，正式派发按本批独立证据)",
+      "related": "MW-053|MW-057"
+    },
+    {
+      "name": "HeroRecruitmentCount",
+      "first": 64225,
+      "chapter": 114,
+      "position": 5,
+      "count": 1,
+      "batches": [
+        "MW-057"
+      ],
+      "systems": [
+        "S06"
+      ],
+      "evidence": "Recruit/RecruitEntity.Dynamic.cs#RecordCallTaskProgress",
+      "history": "配置保留，未派发",
+      "chapter114": [
+        64225
+      ],
+      "producer": "RecruitEntity.RecordCallTaskProgress→taskCalls(按单)",
+      "mechanism": "激活后按单",
+      "proof": "mainline-preflight-mw053/DELIVERY.md (仅机制，正式派发按本批独立证据)",
+      "related": "MW-053|MW-057|MW-069|MW-070"
+    },
+    {
+      "name": "PVPTimes",
+      "first": 64226,
+      "chapter": 114,
+      "position": 6,
+      "count": 1,
+      "batches": [
+        "MW-057"
+      ],
+      "systems": [
+        "S13"
+      ],
+      "evidence": "Home/HomeVillageEntity.Arena.cs#SettleArena",
+      "history": "配置保留，未派发",
+      "chapter114": [
+        64226
+      ],
+      "producer": "ArenaSave.activeCounts(胜负均计)→ArenaProgressFor",
+      "mechanism": "激活后参战",
+      "proof": "mainline-preflight-mw053/DELIVERY.md (仅机制，正式派发按本批独立证据)",
+      "related": "MW-053|MW-057"
+    }
+  ],
+  "batches": [
+    {
+      "ticket": "MW-054",
+      "count": 63,
+      "status": "done",
+      "dependencies": [
+        "MW-031",
+        "MW-032",
+        "MW-033",
+        "MW-035",
+        "MW-038",
+        "MW-041",
+        "MW-070",
+        "MW-072",
+        "MW-076",
+        "MW-077"
+      ],
+      "acceptance": [
+        "全部任务条件/奖励/导航/开放/资源引用通过静态检查。",
+        "63项按原数组全量自动核对。60003、60004、60112、60113、60114、60218按原作自动领取，其余手领。分段核真实业务状态、奖励到账、收据和后继，覆盖不足、重复、取消、章界及完整重启。",
+        "同类任务仅配已验契约内参数及同类型资源；发现缺失机制退回076或所属玩法基础，补齐并独立验收后恢复受影响内容，不新增任务ID分支。",
+        "2026-12-13门禁：英雄遗漏基础机制须由MW-070完整收口，未实现的新招募/升级/交互/效果/播放不得在章节配表时补代码；所用英雄资源按MW-071台账核实际就绪，资源铺量不代替基础机制验收。",
+        "2026-12-13门禁：072先完整收口随机副本/搜索/金币物资税等基础；未实现机制不得交给资源或配表。装备来源核实际持续材料及到账契约，章节所需资产按073就绪项验证；独立挂机基础074不在内容阶段首次开发。",
+        "2026-12-14两阶段门禁：076任务/对话/引导基础已独立验收done，条件与参数、真实观察、领奖/AutoUse、任务页、对话/导航/引导及保存有证据；本阶段配置章节顺序/目标/奖励/文本节点参数/已有动作目标及资源并分段验证真实业务。需要新增业务代码或消费者须退回基础工单，不以待配表签收，不换号重置既有轮次。",
+        "2026-12-14门禁：077完整装备须补齐三槽/制造与一次性图纸、真实三店柜台、锁定分解/强化词条、转售及42属性消费者、ForgeAnyEquipment激活基线与四材限定补给；未实现机制不留资源或配表。原034/051按各自定义独立核收口，旧轮次及已验成果保留。",
+        "第8章及第10章前按MW-034原定义核两店开放、NPC对话、配方、交易、穿戴与属性消费，复用077有效证据。缺机制按原归属独立补验，未使用的后续玩法不阻断本批。",
+        "检验第6章末档及部分代表任务的进行中、待领取、已领取状态，保留实际进度、激活基线、领奖状态与经济收据。验证第10章末重启后不提前开放下章。",
+        "完整工具链预检通过再整批交接。新内容最多3轮，全过即止，基础轮次单独沿用原台账。独立功能、UI动态、规范与存档安全验收通过，最新用户完整原档及原生命名空间逐值及哈希恢复通过才可结案。",
+        "2026-12-18 主线开发验收：100% 自动检查任务配置、条件参数、奖励与 AutoUse、开放、导航引导和资源引用。按机制代表实测，UI 与动态复用有效证据、差异补验。合法检查点分段核领取、章界、真实扣奖、收据防重与关键重启。仅隔离副本可补给资源和就绪英雄并按玩法养成战力，禁止改任务或伪造结果。取消同档连续通章要求，自然经济和成长节奏转后期平衡专项，Android 真机暂缓。详见 DEVELOPMENT-WORKFLOW.md。"
+      ],
+      "evidence": [
+        "tools/mainline-chapters-11-14/DELIVERY.md",
+        "tools/mainline-preflight-mw053/DELIVERY.md",
+        "tools/mainline-preflight-mw053/REVIEW.md",
+        "tools/mainline-preflight-mw053/validation.json",
+        "tools/mainline-preflight-mw053/BLOCKERS.md",
+        "tools/mainline-preflight-mw053/HANDOFF.md",
+        "tools/mainline-history-closure/DELIVERY.md",
+        "tools/mainline-history-closure/REVIEW.md",
+        "tools/mainline-history-closure/runs.json",
+        "tools/mainline-history-closure/architecture/README.md",
+        "tools/mainline-history-closure/arena/README.md",
+        "tools/mainline-history-closure/search/README.md"
+      ],
+      "scope": "第1～10章共63项。复核MW-031覆盖的前41项，正式接续第7～10章22项，核对全部章界、开放、导航、对话与引导、资源、实际交易及恢复。第十章全领后停止，61194为末位置，保留后续原表，不开放第11章。"
+    },
+    {
+      "ticket": "MW-078",
+      "count": 33,
+      "status": "done",
+      "dependencies": [
+        "MW-054",
+        "MW-032",
+        "MW-033",
+        "MW-035",
+        "MW-038",
+        "MW-041",
+        "MW-070",
+        "MW-072",
+        "MW-076",
+        "MW-077"
+      ],
+      "acceptance": [
+        "全部任务条件/奖励/导航/开放/资源引用通过静态检查。",
+        "代表性首尾、章界和特殊机制真实运行，正常/不足/重启/重复奖励边界有证据。",
+        "同类任务仅配已验契约内参数及同类型资源；发现缺失机制退回076或所属玩法基础，补齐并独立验收后恢复受影响内容，不新增任务ID分支。",
+        "2026-12-13门禁：英雄遗漏基础机制须由MW-070完整收口，未实现的新招募/升级/交互/效果/播放不得在章节配表时补代码；所用英雄资源按MW-071台账核实际就绪，资源铺量不代替基础机制验收。",
+        "2026-12-13门禁：072先完整收口随机副本/搜索/金币物资税等基础；未实现机制不得交给资源或配表。装备来源核实际持续材料及到账契约，章节所需资产按073就绪项验证；独立挂机基础074不在内容阶段首次开发。",
+        "2026-12-14两阶段门禁：076任务/对话/引导基础已独立验收done，条件与参数、真实观察、领奖/AutoUse、任务页、对话/导航/引导及保存有证据；本阶段配置章节顺序/目标/奖励/文本节点参数/已有动作目标及资源并分段验证真实业务。需要新增业务代码或消费者须退回基础工单，不以待配表签收，不换号重置既有轮次。",
+        "2026-12-14门禁：077完整装备须补齐三槽/制造与一次性图纸、真实三店柜台、锁定分解/强化词条、转售及42属性消费者、ForgeAnyEquipment激活基线与四材限定补给；未实现机制不留资源或配表。原034/051按各自定义独立核收口，旧轮次及已验成果保留。",
+        "按首次使用核验61201首充礼包查看（MW-036）、61431每日任务（037）、61418免费商品（038）、61421七日签到（039）、61423成长试炼（040）、61428选区（041）。独立挂机074按实际依赖核查。未完成的基础机制先由原工单补齐验收，不能用占位页面替代。",
+        "2026-12-18 主线开发验收：100% 自动检查任务配置、条件参数、奖励与 AutoUse、开放、导航引导和资源引用。按机制代表实测，UI 与动态复用有效证据、差异补验。合法检查点分段核领取、章界、真实扣奖、收据防重与关键重启。仅隔离副本可补给资源和就绪英雄并按玩法养成战力，禁止改任务或伪造结果。取消同档连续通章要求，自然经济和成长节奏转后期平衡专项，Android 真机暂缓。详见 DEVELOPMENT-WORKFLOW.md。"
+      ],
+      "evidence": [
+        "tools/mainline-chapters-11-14/DELIVERY.md",
+        "tools/mainline-preflight-mw053/DELIVERY.md",
+        "tools/mainline-preflight-mw053/REVIEW.md",
+        "tools/mainline-preflight-mw053/validation.json",
+        "tools/mainline-preflight-mw053/BLOCKERS.md",
+        "tools/mainline-preflight-mw053/HANDOFF.md",
+        "tools/mainline-history-closure/DELIVERY.md",
+        "tools/mainline-history-closure/REVIEW.md",
+        "tools/mainline-history-closure/runs.json",
+        "tools/mainline-history-closure/architecture/README.md",
+        "tools/mainline-history-closure/arena/README.md",
+        "tools/mainline-history-closure/search/README.md"
+      ],
+      "scope": "第11～14章共33项。承接第10章末，按原数组顺序集中配置，核对关卡、装备、活动、切图、升级、实际交易及存档恢复。仅登记后继，不随第一批开放。"
+    },
+    {
+      "ticket": "MW-055",
+      "count": 88,
+      "status": "done",
+      "dependencies": [
+        "MW-078",
+        "MW-070",
+        "MW-072",
+        "MW-076",
+        "MW-077"
+      ],
+      "acceptance": [
+        "全部任务条件/奖励/导航/开放/资源引用通过静态检查。",
+        "代表性首尾、章界和特殊机制真实运行，正常/不足/重启/重复奖励边界有证据。",
+        "同类任务仅配已验契约内参数及同类型资源；发现缺失机制退回076或所属玩法基础，补齐并独立验收后恢复受影响内容，不新增任务ID分支。",
+        "2026-12-13门禁：英雄遗漏基础机制须由MW-070完整收口，未实现的新招募/升级/交互/效果/播放不得在章节配表时补代码；所用英雄资源按MW-071台账核实际就绪，资源铺量不代替基础机制验收。",
+        "2026-12-13门禁：072先完整收口随机副本/搜索/金币物资税等基础；未实现机制不得交给资源或配表。装备来源核实际持续材料及到账契约，章节所需资产按073就绪项验证；独立挂机基础074不在内容阶段首次开发。",
+        "2026-12-14两阶段门禁：076任务/对话/引导基础已独立验收done，条件与参数、真实观察、领奖/AutoUse、任务页、对话/导航/引导及保存有证据；本阶段配置章节顺序/目标/奖励/文本节点参数/已有动作目标及资源并分段验证真实业务。需要新增业务代码或消费者须退回基础工单，不以待配表签收，不换号重置既有轮次。",
+        "2026-12-14门禁：077完整装备须补齐三槽/制造与一次性图纸、真实三店柜台、锁定分解/强化词条、转售及42属性消费者、ForgeAnyEquipment激活基线与四材限定补给；未实现机制不留资源或配表。原034/051按各自定义独立核收口，旧轮次及已验成果保留。",
+        "按章节原顺序进入集中配置。开工仅表示可准备首段。每段配置前核实其实际使用的玩法、奖励、页面、引导和资源已验。缺项阻断受影响内容及依赖它的自然推进，不跳关、不在内容批补代码。 本批按首次使用核对 MW-042、MW-043、MW-044、MW-045、MW-046、MW-047、MW-074。整批结案须有全部相关能力和章界衔接证据。",
+        "2026-12-18 主线开发验收：100% 自动检查任务配置、条件参数、奖励与 AutoUse、开放、导航引导和资源引用。按机制代表实测，UI 与动态复用有效证据、差异补验。合法检查点分段核领取、章界、真实扣奖、收据防重与关键重启。仅隔离副本可补给资源和就绪英雄并按玩法养成战力，禁止改任务或伪造结果。取消同档连续通章要求，自然经济和成长节奏转后期平衡专项，Android 真机暂缓。详见 DEVELOPMENT-WORKFLOW.md。"
+      ],
+      "evidence": [
+        "tools/mainline-chapters-15-26/DELIVERY.md",
+        "tools/mainline-chapters-15-26/ROUNDS.md",
+        "tools/mainline-chapters-15-26/matrix/tasks.csv",
+        "tools/mainline-chapters-15-26/assistance.json",
+        "tools/mainline-chapters-15-26/matrix/MW055-summary.csv",
+        "tools/mainline-chapters-15-26/independent/R4.md",
+        "tools/mainline-chapters-15-26/independent/R5.md",
+        "tools/mainline-chapters-15-26/independent/R6.md",
+        "tools/mainline-chapters-15-26/independent/media-R6.md",
+        "tools/mainline-chapters-15-26/matrix/MW055-summary9.csv",
+        "tools/mainline-chapters-15-26/roster7.json",
+        "tools/mainline-chapters-15-26/independent/R7.md",
+        "tools/mainline-chapters-15-26/independent/R8.md",
+        "tools/mainline-chapters-15-26/independent/R9.md",
+        "tools/mainline-chapters-15-26/independent/media-R9.md",
+        "tools/mainline-chapters-15-26/matrix/MW055-summary10.csv",
+        "tools/mainline-chapters-15-26/matrix/MW055-R10-facilities.csv",
+        "tools/mainline-chapters-15-26/independent/R10.md",
+        "tools/mainline-chapters-15-26/independent/media-R10.md",
+        "tools/mainline-chapters-15-26/REPAIRS.md",
+        "tools/mainline-chapters-15-26/candidates/R11.json",
+        "tools/mainline-chapters-15-26/candidates/R12.json",
+        "tools/mainline-chapters-15-26/matrix/MW055-repairs.csv",
+        "tools/mainline-chapters-15-26/matrix/MW055-repair-checks.json",
+        "tools/mainline-chapters-15-26/independent/restore-R11.md",
+        "tools/mainline-chapters-15-26/independent/restore-R12.md",
+        "tools/mainline-chapters-15-26/independent/media-R11.md",
+        "tools/mainline-chapters-15-26/independent/media-R12.md",
+        "tools/mainline-chapters-15-26/supplement.py",
+        "tools/mainline-chapters-15-26/repair.py",
+        "tools/mainline-chapters-15-26/matrix/MW055-cold.py",
+        "tools/mainline-preflight-mw053/DELIVERY.md",
+        "tools/mainline-preflight-mw053/REVIEW.md",
+        "tools/mainline-preflight-mw053/validation.json",
+        "tools/mainline-preflight-mw053/BLOCKERS.md",
+        "tools/mainline-preflight-mw053/HANDOFF.md",
+        "tools/mainline-history-closure/DELIVERY.md",
+        "tools/mainline-history-closure/REVIEW.md",
+        "tools/mainline-history-closure/runs.json",
+        "tools/mainline-history-closure/architecture/README.md",
+        "tools/mainline-history-closure/arena/README.md",
+        "tools/mainline-history-closure/search/README.md"
+      ],
+      "scope": "第15～26章88项；复用通用玩法，检查数值、资源、系统开放和真实奖励衔接。 2026-12-14明确：本工单属于主线内容配置/功能验收阶段，必须先通过076任务、对话与引导基础；新增条件/奖励执行/对话引导动作/导航页面或保存机制退回所属基础系统，不留配表。"
+    },
+    {
+      "ticket": "MW-056",
+      "count": 145,
+      "status": "done",
+      "dependencies": [
+        "MW-055",
+        "MW-070",
+        "MW-072",
+        "MW-076",
+        "MW-077"
+      ],
+      "acceptance": [
+        "全部任务条件/奖励/导航/开放/资源引用通过静态检查。",
+        "代表性首尾、章界和特殊机制真实运行，正常/不足/重启/重复奖励边界有证据。",
+        "同类任务仅配已验契约内参数及同类型资源；发现缺失机制退回076或所属玩法基础，补齐并独立验收后恢复受影响内容，不新增任务ID分支。",
+        "2026-12-13门禁：英雄遗漏基础机制须由MW-070完整收口，未实现的新招募/升级/交互/效果/播放不得在章节配表时补代码；所用英雄资源按MW-071台账核实际就绪，资源铺量不代替基础机制验收。",
+        "2026-12-13门禁：072先完整收口随机副本/搜索/金币物资税等基础；未实现机制不得交给资源或配表。装备来源核实际持续材料及到账契约，章节所需资产按073就绪项验证；独立挂机基础074不在内容阶段首次开发。",
+        "2026-12-14两阶段门禁：076任务/对话/引导基础已独立验收done，条件与参数、真实观察、领奖/AutoUse、任务页、对话/导航/引导及保存有证据；本阶段配置章节顺序/目标/奖励/文本节点参数/已有动作目标及资源并分段验证真实业务。需要新增业务代码或消费者须退回基础工单，不以待配表签收，不换号重置既有轮次。",
+        "2026-12-14门禁：077完整装备须补齐三槽/制造与一次性图纸、真实三店柜台、锁定分解/强化词条、转售及42属性消费者、ForgeAnyEquipment激活基线与四材限定补给；未实现机制不留资源或配表。原034/051按各自定义独立核收口，旧轮次及已验成果保留。",
+        "按章节原顺序进入集中配置。开工仅表示可准备首段。每段配置前核实其实际使用的玩法、奖励、页面、引导和资源已验。缺项阻断受影响内容及依赖它的自然推进，不跳关、不在内容批补代码。 本批按首次使用核对 MW-048、MW-049、MW-050、MW-074。整批结案须有全部相关能力和章界衔接证据。",
+        "2026-12-18 主线开发验收：100% 自动检查任务配置、条件参数、奖励与 AutoUse、开放、导航引导和资源引用。按机制代表实测，UI 与动态复用有效证据、差异补验。合法检查点分段核领取、章界、真实扣奖、收据防重与关键重启。仅隔离副本可补给资源和就绪英雄并按玩法养成战力，禁止改任务或伪造结果。取消同档连续通章要求，自然经济和成长节奏转后期平衡专项，Android 真机暂缓。详见 DEVELOPMENT-WORKFLOW.md。"
+      ],
+      "evidence": [
+        "tools/manor-resource-system/CHAPTER.md",
+        "tools/manor-resource-system/ROUNDS.md",
+        "tools/manor-resource-system/independent/R1.md",
+        "tools/manor-resource-system/independent/R2.md",
+        "tools/manor-mystic-realm/DELIVERY.md",
+        "tools/manor-mystic-realm/ROUNDS.md",
+        "tools/manor-mystic-realm/independent/ledger.csv",
+        "tools/manor-mystic-realm/independent/media.csv",
+        "tools/manor-mystic-realm/CHAPTER.md",
+        "tools/manor-mystic-realm/conditions.csv",
+        "tools/manor-mystic-realm/independent/CHAPTER-MEDIA-R1.md",
+        "tools/manor-mystic-realm/independent/R3.md",
+        "tools/manor-campaign/DELIVERY.md",
+        "tools/manor-campaign/ROUNDS.md",
+        "tools/manor-campaign/CONTRACT.md",
+        "tools/manor-campaign/conditions.csv",
+        "tools/manor-campaign/independent/R2.md",
+        "tools/manor-campaign/candidates/R2.json",
+        "tools/manor-plunder-cheer/ROUNDS.md",
+        "tools/manor-plunder-cheer/DELIVERY.md",
+        "tools/manor-plunder-cheer/PROGRESS.md",
+        "tools/manor-plunder-cheer/EVIDENCE.md",
+        "tools/manor-plunder-cheer/independent/R3.md",
+        "tools/manor-plunder-cheer/CHAPTER.md",
+        "tools/manor-plunder-cheer/conditions.csv",
+        "tools/manor-plunder-cheer/independent/media-manor-R4.md",
+        "tools/manor-plunder-cheer/independent/media-main-R4.md",
+        "tools/manor-plunder-cheer/independent/R4.md",
+        "tools/manor-plunder-cheer/independent/R5.md",
+        "tools/manor-plunder-cheer/independent/media-manor-R5.md",
+        "tools/manor-plunder-cheer/independent/media-main-f-R5.md",
+        "tools/manor-plunder-cheer/independent/media-main-h-R5.md",
+        "tools/manor-plunder-cheer/independent/media-manor-R6.md",
+        "tools/manor-plunder-cheer/independent/media-main-R6.md",
+        "tools/manor-plunder-cheer/isolated/result-r5.txt",
+        "tools/manor-plunder-cheer/independent/R6.md",
+        "tools/mainline-chapters-27-40/DELIVERY.md",
+        "tools/mainline-chapters-27-40/ROUNDS.md",
+        "tools/mainline-chapters-27-40/SOURCES.md",
+        "tools/mainline-chapters-27-40/evidence/delivery.csv",
+        "tools/mainline-chapters-27-40/evidence/new.csv",
+        "tools/mainline-chapters-27-40/evidence/sessions.csv",
+        "tools/mainline-chapters-27-40/evidence/events.csv",
+        "tools/mainline-chapters-27-40/evidence/battles.csv",
+        "tools/mainline-chapters-27-40/evidence/deliveries.csv",
+        "tools/mainline-chapters-27-40/evidence/supplements.json",
+        "tools/mainline-chapters-27-40/evidence/segments.csv",
+        "tools/mainline-chapters-27-40/evidence/clips.csv",
+        "tools/mainline-chapters-27-40/evidence/cli.csv",
+        "tools/mainline-chapters-27-40/independent/restore/history.csv",
+        "tools/mainline-chapters-27-40/independent/restore/R1.md",
+        "tools/mainline-chapters-27-40/independent/restore/R2.md",
+        "tools/mainline-chapters-27-40/independent/restore/R3.md",
+        "tools/mainline-chapters-27-40/independent/restore/terminal.txt",
+        "tools/mainline-chapters-27-40/independent/media/R1-sample.md",
+        "tools/mainline-chapters-27-40/independent/media/R2.md",
+        "tools/mainline-chapters-27-40/independent/media/R3.md",
+        "tools/mainline-chapters-27-40/R4.md",
+        "tools/mainline-chapters-27-40/candidates/R4.json",
+        "tools/mainline-chapters-27-40/evidence/R4.csv",
+        "tools/mainline-chapters-27-40/evidence/R4-checks.json",
+        "tools/mainline-chapters-27-40/evidence/finish056.txt",
+        "tools/mainline-chapters-27-40/independent/restore/R4.md",
+        "tools/mainline-chapters-27-40/independent/restore/R4-side.csv",
+        "tools/mainline-chapters-27-40/independent/restore/R4-static.txt",
+        "tools/mainline-chapters-27-40/independent/media/R4.md",
+        "tools/mainline-chapters-27-40/R5.md",
+        "tools/mainline-chapters-27-40/candidates/R5.json",
+        "tools/mainline-chapters-27-40/evidence/R5.csv",
+        "tools/mainline-chapters-27-40/evidence/R5-checks.json",
+        "tools/mainline-chapters-27-40/route/reopen056.py",
+        "tools/mainline-chapters-27-40/independent/restore/R5.md",
+        "tools/mainline-chapters-27-40/evidence/index5.py",
+        "tools/mainline-chapters-27-40/independent/restore/R5-side.csv",
+        "tools/mainline-chapters-27-40/independent/restore/R5-static.txt",
+        "tools/mainline-chapters-27-40/independent/media/R5.md",
+        "tools/mainline-preflight-mw053/DELIVERY.md",
+        "tools/mainline-preflight-mw053/REVIEW.md",
+        "tools/mainline-preflight-mw053/validation.json",
+        "tools/mainline-preflight-mw053/BLOCKERS.md",
+        "tools/mainline-preflight-mw053/HANDOFF.md",
+        "tools/mainline-history-closure/DELIVERY.md",
+        "tools/mainline-history-closure/REVIEW.md",
+        "tools/mainline-history-closure/runs.json",
+        "tools/mainline-history-closure/architecture/README.md",
+        "tools/mainline-history-closure/arena/README.md",
+        "tools/mainline-history-closure/search/README.md"
+      ],
+      "scope": "第27～40章145项；扩展区域、领地、关卡和养成数据，检查经济/资源闭环。 2026-12-14明确：本工单属于主线内容配置/功能验收阶段，必须先通过076任务、对话与引导基础；新增条件/奖励执行/对话引导动作/导航页面或保存机制退回所属基础系统，不留配表。"
+    },
+    {
+      "ticket": "MW-052",
+      "count": 418,
+      "status": "done",
+      "dependencies": [
+        "MW-056",
+        "MW-070",
+        "MW-072",
+        "MW-076",
+        "MW-077"
+      ],
+      "acceptance": [
+        "全部任务条件/奖励/导航/开放/资源引用通过静态检查。",
+        "代表性首尾、章界和特殊机制真实运行，正常/不足/重启/重复奖励边界有证据。",
+        "同类任务仅配已验契约内参数及同类型资源；发现缺失机制退回076或所属玩法基础，补齐并独立验收后恢复受影响内容，不新增任务ID分支。",
+        "2026-12-13门禁：英雄遗漏基础机制须由MW-070完整收口，未实现的新招募/升级/交互/效果/播放不得在章节配表时补代码；所用英雄资源按MW-071台账核实际就绪，资源铺量不代替基础机制验收。",
+        "2026-12-13门禁：072先完整收口随机副本/搜索/金币物资税等基础；未实现机制不得交给资源或配表。装备来源核实际持续材料及到账契约，章节所需资产按073就绪项验证；独立挂机基础074不在内容阶段首次开发。",
+        "2026-12-14两阶段门禁：076任务/对话/引导基础已独立验收done，条件与参数、真实观察、领奖/AutoUse、任务页、对话/导航/引导及保存有证据；本阶段配置章节顺序/目标/奖励/文本节点参数/已有动作目标及资源并分段验证真实业务。需要新增业务代码或消费者须退回基础工单，不以待配表签收，不换号重置既有轮次。",
+        "2026-12-14门禁：077完整装备须补齐三槽/制造与一次性图纸、真实三店柜台、锁定分解/强化词条、转售及42属性消费者、ForgeAnyEquipment激活基线与四材限定补给；未实现机制不留资源或配表。原034/051按各自定义独立核收口，旧轮次及已验成果保留。",
+        "按章节原顺序进入集中配置。开工仅表示可准备首段。每段配置前核实其实际使用的玩法、奖励、页面、引导和资源已验。缺项阻断受影响内容及依赖它的自然推进，不跳关、不在内容批补代码。 本批按首次使用核对 MW-051、MW-074。整批结案须有全部相关能力和章界衔接证据。",
+        "2026-12-18 主线开发验收：100% 自动检查任务配置、条件参数、奖励与 AutoUse、开放、导航引导和资源引用。按机制代表实测，UI 与动态复用有效证据、差异补验。合法检查点分段核领取、章界、真实扣奖、收据防重与关键重启。仅隔离副本可补给资源和就绪英雄并按玩法养成战力，禁止改任务或伪造结果。取消同档连续通章要求，自然经济和成长节奏转后期平衡专项，Android 真机暂缓。详见 DEVELOPMENT-WORKFLOW.md。"
+      ],
+      "evidence": [
+        "tools/mainline-chapters-41-113/DELIVERY.md",
+        "tools/mainline-chapters-41-113/REVIEW.md",
+        "tools/mainline-chapters-41-113/ROUNDS.md",
+        "tools/mainline-chapters-41-113/BLOCKERS.md",
+        "tools/mainline-chapters-41-113/HANDOFF.md",
+        "tools/mainline-chapters-41-113/validation.json",
+        "tools/mainline-chapters-41-113/acceptance.csv",
+        "tools/mainline-chapters-41-113/runs.json",
+        "tools/mainline-chapters-41-113/index.html"
+      ],
+      "scope": "第41～113章418项；在076任务/对话/引导基础独立通过后，逐段核实对应玩法已验，按区域/等级段配置已支持条件参数、奖励、对话引导与同类型资源并功能验收；遗漏新效果或机制退回所属基础工单补齐验收，不在本内容工单开发。"
+    },
+    {
+      "ticket": "MW-057",
+      "count": 7,
+      "status": "planned",
+      "dependencies": [
+        "MW-034",
+        "MW-036",
+        "MW-037",
+        "MW-039",
+        "MW-040",
+        "MW-042",
+        "MW-043",
+        "MW-044",
+        "MW-045",
+        "MW-046",
+        "MW-047",
+        "MW-048",
+        "MW-049",
+        "MW-050",
+        "MW-051",
+        "MW-052",
+        "MW-053",
+        "MW-070",
+        "MW-071",
+        "MW-072",
+        "MW-073",
+        "MW-074",
+        "MW-076",
+        "MW-077",
+        "MW-082",
+        "MW-083"
+      ],
+      "acceptance": [
+        "754任务均关联已签收能力与内容批次，缺失/不支持项为零或明确不在交付范围。",
+        "末章7项真实完成、资源/计数/奖励一致；不凭配置推定循环刷新。",
+        "独立验收按系统专属要求及风险差异进行，保留原始证据；不把静态覆盖称作全流程运行。",
+        "2026-12-13门禁：英雄遗漏基础机制须由MW-070完整收口，未实现的新招募/升级/交互/效果/播放不得在章节配表时补代码；所用英雄资源按MW-071台账核实际就绪，资源铺量不代替基础机制验收。",
+        "英雄基础机制完成与57人资源铺量完成分别有当前证据；071全清单及必要批准差异闭合，不能用069原限定范围done代替完整英雄交付。",
+        "2026-12-13门禁：072先完整收口随机副本/搜索/金币物资税等基础；未实现机制不得交给资源或配表。装备来源核实际持续材料及到账契约，章节所需资产按073就绪项验证；独立挂机基础074不在内容阶段首次开发。",
+        "2026-12-14两阶段门禁：076任务/对话/引导基础已独立验收done，条件与参数、真实观察、领奖/AutoUse、任务页、对话/导航/引导及保存有证据；本阶段配置章节顺序/目标/奖励/文本节点参数/已有动作目标及资源并分段验证真实业务。需要新增业务代码或消费者须退回基础工单，不以待配表签收，不换号重置既有轮次。",
+        "2026-12-14门禁：077完整装备须补齐三槽/制造与一次性图纸、真实三店柜台、锁定分解/强化词条、转售及42属性消费者、ForgeAnyEquipment激活基线与四材限定补给；未实现机制不留资源或配表。原034/051按各自定义独立核收口，旧轮次及已验成果保留。",
+        "承担全主线消费者最终签收。逐项核16类64位条件、圣印AutoUse、45键63节点外部目标及后段NPC的真实玩法证据。核62202原映射、难度确认键19节点和两张原附图。未取得原依据或明确批准差异、必要消费者或恢复证据不全时不得签收。基础通过不替代上述验证。",
+        "2026-12-18 主线开发验收：100% 自动检查任务配置、条件参数、奖励与 AutoUse、开放、导航引导和资源引用。按机制代表实测，UI 与动态复用有效证据、差异补验。合法检查点分段核领取、章界、真实扣奖、收据防重与关键重启。仅隔离副本可补给资源和就绪英雄并按玩法养成战力，禁止改任务或伪造结果。取消同档连续通章要求，自然经济和成长节奏转后期平衡专项，Android 真机暂缓。详见 DEVELOPMENT-WORKFLOW.md。",
+        "2026-12-29 递归审计补项。复核079、080经037/040传递的前置，以及082、083。核113锁定预览误导、已领与未领旧档、七项及终止。须另获114授权，053正式联验后再签057，不把支线外延当硬前置。"
+      ],
+      "evidence": [],
+      "scope": "汇总114章754项配置覆盖、能力签收、跨模式/经济/恢复证据；验证最终七项和末章策略。主线覆盖与外围产品范围分别声明。 2026-12-14明确：本工单属于主线内容配置/功能验收阶段，必须先通过076任务、对话与引导基础；新增条件/奖励执行/对话引导动作/导航页面或保存机制退回所属基础系统，不留配表。"
+    }
+  ]
+}

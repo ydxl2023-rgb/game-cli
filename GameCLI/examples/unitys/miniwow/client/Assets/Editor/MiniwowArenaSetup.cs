@@ -661,7 +661,11 @@ public static partial class MiniwowArenaSetup
             Paint(Rect(At(root, "starList"), "Star" + i, 17 + 36 * i, -3, 34, 32));
 
         var selected = Layer(root, "Selected");
-        At(root, "n39").SetParent(selected, false);
+        var shade = At(root, "n39").GetComponent<Image>();
+        var color = shade.color;
+        color.a = (float)controls[shade.transform]["alpha"];
+        shade.color = color;
+        shade.transform.SetParent(selected, false);
         At(root, "n38").SetParent(selected, false);
         Add("guide", Guide(Click(Layer(root, "Choose")), ""));
     }

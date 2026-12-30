@@ -1,0 +1,17 @@
+relic-system/closeout/replay_time.py PASS  ['restart, skip, paid one, completed, switch, zero balance OK']
+mw080/replay.py PASS movies.csv,hits.csv ['20 9255 940 128']
+joint3740/check.py PASS  ['window transactions, restarts and insets verified']
+Traceback (most recent call last):
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\joint83030\audit\recheck.py", line 40, in <module>
+    runpy.run_path(str(path), run_name="__main__")
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\joint3740\daily\verify.py", line 19, in <module>
+    check()
+    ~~~~~^^
+  File "D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\tools\mw080\check_business.py", line 95, in check
+    assert workbook_rows("Task", "TaskChapter", {113})[113]["NextChapterID"] == 0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

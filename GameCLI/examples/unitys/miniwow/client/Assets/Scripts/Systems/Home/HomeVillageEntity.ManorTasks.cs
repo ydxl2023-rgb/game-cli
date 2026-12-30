@@ -72,7 +72,10 @@ public sealed partial class HomeVillageEntity
 
             if (!manor.activeCounts.TryGetValue(task.configuration.ID, out long count))
                 count = task.progress;
-            manor.activeCounts[task.configuration.ID] = checked(count + 1);
+
+            // Several deliveries can settle before the task observes the committed village.
+            if (count < task.configuration.FinishValue)
+                manor.activeCounts[task.configuration.ID] = count + 1;
         }
     }
 
