@@ -3,8 +3,10 @@ from pathlib import Path
 from collections import Counter,defaultdict
 import csv,json,hashlib,subprocess,tempfile,re,os
 if not __debug__: raise RuntimeError('assertions required')
-out=Path(__file__).resolve().parent
-os.chdir(out.parents[1])
+base=Path(__file__).resolve().parent
+os.chdir(base.parents[1])
+out=base/'current'
+out.mkdir(exist_ok=True)
 csv.field_size_limit(50000000)
 inputs={}
 def read(p):
@@ -21,9 +23,12 @@ def save(f,data):
 def cat(it):return '|'.join(map(str,it))
 with tempfile.TemporaryDirectory() as folder:
     p=Path(folder)/'db.json'
-    subprocess.run(['node',str(out/'snapshot.mjs'),str(p)],check=True)
+    subprocess.run(['node',str(base/'snapshot.mjs'),str(p)],check=True)
     db={x['id']:x for x in json.loads(p.read_text(encoding='utf8'))}
-assert len(db)==78
+seed=json.loads(read('tools/development-tasks/tasks.json'))['tasks']
+assert len(seed)==len(db) and {x['id'] for x in seed}==set(db)
+for definition in seed:
+    assert db[definition['id']]['definition']==definition,definition['id']
 memo={}
 def closure(i,path=()):
     if i in memo:return memo[i]
@@ -101,6 +106,7 @@ direct={owner(i) for i in main}
 base=walk(direct|{'S22','S10'})
 assert 'S26' in base and 'S53' not in base
 extra={'S09':'034 051 077','S06':'035 059 069 070 071','S03':'032 041 066','S04':'033 058 067','S12':'044 045','S22':'017 076 057','S14':'048 049 050','S17':'050 053'}
+extra.update(S26='079', S27='084', S28='085', S40='086', S25='004 082 087')
 def jobs(s):
     return ['MW-'+x for x in extra[s].split()] if s in extra else systems[s]['jobs'].split('|') if systems[s]['jobs'] else []
 def state(js):return cat(j+' '+db[j]['status'] for j in sorted(set(js)))
@@ -157,7 +163,8 @@ for i in [*main,*daily,*trial,*side]:
     elif 'MW-053' in js: js.remove('MW-053')
     n=main.get(i,[0])[0]
     batch=next((b for lim,b in [(10,54),(14,78),(26,55),(40,56),(113,52),(114,57)] if n<=lim),None)
-    if i in side:js=[]
+    if i in side:js=['MW-081']+{150001:['MW-086'],150002:['MW-079'],150003:['MW-084'],150004:['MW-085'],150005:['MW-077'],150006:['MW-075']}.get(i,[])
+    if i in obs and (9004003 in actual or i in (90050,90065,90081)):js.append('MW-080')
     if i in main:js.append(f'MW-{batch:03}')
     if i in obs:
         assert obs[i]['condition']==cond(i) and int(obs[i]['guide'])==l['GuideID'] and int(obs[i]['target'])==l['FinishValue']

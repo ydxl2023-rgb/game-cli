@@ -333,11 +333,11 @@ public sealed partial class UIHome : UIWidget<VMHome>
             ? Config.Excel.propLanguageById(taskNameId) : task.configuration.Name;
         vm.TaskProgress = string.Format(CommonText.Get(Config.Excel.TEXT_OPENING_TASK),
             Config.Excel.propLanguageById(int.Parse(task.configuration.Description)),
-            task.progress, task.configuration.FinishValue);
+            " " + task.progress, task.configuration.FinishValue + " ");
         if (task.status == TaskStatus.Completed)
         {
-            string progress = "(" + task.progress + "/" + task.configuration.FinishValue + ")";
-            vm.TaskProgress = vm.TaskProgress.Replace(progress, "<color=#4BD52D>" + progress + "</color>");
+            string progress = "( " + task.progress + "/" + task.configuration.FinishValue + " )";
+            vm.TaskProgress = vm.TaskProgress.Replace(progress, "<color=#4FEC18>" + progress + "</color>");
         }
     }
 
@@ -459,6 +459,12 @@ public sealed partial class UIHome : UIWidget<VMHome>
     public void ShowTrialLock()
     {
         trialNotice.Show(Config.Excel.TEXT_ARENA_LOCK);
+    }
+
+    /// <summary>Show the repair rejection on the common tips strip above scene actors.</summary>
+    public void ShowHospitalShortage()
+    {
+        trialNotice.Show(Config.Excel.TEXT_HOSPITAL_NO_GOLD);
     }
 
     /// <summary>Hides camp controls while a facility uses the town camera.</summary>

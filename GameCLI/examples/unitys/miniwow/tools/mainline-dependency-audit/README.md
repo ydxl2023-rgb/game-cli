@@ -1,3 +1,5 @@
+> 2026-12-29 已将缺口登记到[正式工单](../development-tasks/AUDIT-FOLLOWUP.md)。下文及同目录 CSV 为 12 月 18 日历史快照。重跑结果写入 current/，不覆盖原始记录。
+
 # 第 114 章前的主线递归依赖审计
 
 2026-12-18 · 只读复核 · [逐位台账](tasks.csv) · [系统与前置](systems.csv) · [工单全图](tickets.csv) · [遗留及处置](FINDINGS.md) · [原始输入指纹](validation.json)

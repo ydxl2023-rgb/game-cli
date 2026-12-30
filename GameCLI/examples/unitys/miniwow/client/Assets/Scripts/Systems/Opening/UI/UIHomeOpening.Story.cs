@@ -133,14 +133,21 @@ public sealed partial class UIHomeOpening
     /// <returns>Whether the presentation was closed.</returns>
     private bool OnRecruitCloseClick(Button button)
     {
+        return storyStep == HomeStoryStep.Receive && Send(new ReqHomeVillageAction { heroPageClosed = true });
+    }
+
+    /// <summary>Resumes the priest after the recruitment receipt, including a restart before narration.</summary>
+    private void ShowRecruitmentFollowUp()
+    {
+        if (storyStep >= HomeStoryStep.Narration)
+            return;
+
         recruitPresentation.SetActive(false);
         storyStep = HomeStoryStep.AfterDialogue;
         vm.DialogueVisible = true;
         vm.Speaker = CommonText.Get(Config.Excel.TEXT_OPENING_PRIEST);
         portrait.sprite = priest;
         ShowDialogue(CommonText.Get(openingData.configuration.AfterRecruitTextID));
-
-        return true;
     }
 
     /// <summary>Replays the original half-second fades and three-second narration.</summary>
@@ -150,6 +157,7 @@ public sealed partial class UIHomeOpening
         narrationBackground.gameObject.SetActive(true);
         narrationText.text = CommonText.Get(openingData.configuration.NarrationTextID);
         float elapsed = 0f;
+        bool covered = false;
         while (elapsed < 3f)
         {
             elapsed += Time.unscaledDeltaTime;
@@ -157,13 +165,20 @@ public sealed partial class UIHomeOpening
             float text = elapsed < 2.5f ? EaseFade((elapsed - 0.5f) / 0.5f) : background;
             narrationBackground.color = new Color(0f, 0f, 0f, background);
             narrationText.color = new Color(227f / 255f, 215f / 255f, 182f / 255f, text);
+            if (!covered && elapsed >= 1f)
+            {
+                covered = true;
+
+                Send(new ReqHomeVillageAction { narrationCovered = true });
+            }
+
             yield return null;
         }
 
         narrationBackground.gameObject.SetActive(false);
         storyStep = HomeStoryStep.Finished;
         storyPlayback = null;
-        Send(new ReqHomeVillageAction());
+        Send(new ReqHomeVillageAction { narrationFinished = true });
     }
 
     /// <summary>Evaluates the original quadratic-out alpha transition.</summary>

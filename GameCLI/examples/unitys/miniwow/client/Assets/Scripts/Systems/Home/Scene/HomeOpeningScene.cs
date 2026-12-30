@@ -74,6 +74,14 @@ public sealed class HomeOpeningScene : MonoBehaviour
     [SerializeField]
     private ActorShape garen;
 
+    /// <summary>The temporary HP mount for the unowned rescued hero.</summary>
+    [SerializeField]
+    private GameObject openingHealth;
+
+    /// <summary>The native red foreground of the original opening health display.</summary>
+    [SerializeField]
+    private MeshRenderer openingHealthFill;
+
     /// <summary>Existing entity-bound hotel owner.</summary>
     [SerializeField]
     private ActorShape hotelOwner;
@@ -361,9 +369,6 @@ public sealed class HomeOpeningScene : MonoBehaviour
         secondFires[1].SetActive(!opening.hospitalRescued);
         rescueTarget = rescueTargets[opening.rescue.ID - 1];
         operationBubble = operationBubbles[opening.rescue.ID - 1];
-        bool collected = opening.water > 0 || opening.hospitalRescued;
-        wellAvailable.SetActive(!collected);
-        wellCollected.SetActive(collected);
     }
 
     /// <summary>Applies business construction after the opening presentation is updated.</summary>
@@ -371,6 +376,10 @@ public sealed class HomeOpeningScene : MonoBehaviour
     /// <param name="village">Actual ownership and construction data.</param>
     public void ShowVillage(HomeOpening opening, HomeVillageEntity village)
     {
+        bool collected = opening.water > 0 || opening.hospitalRescued;
+        wellAvailable.SetActive(!village.initialRecruitmentComplete && !collected);
+        wellCollected.SetActive(!village.initialRecruitmentComplete && collected);
+
         buildings = village.buildings;
         foreach (var area in fireAreas)
             area.SetActive(!village.initialRecruitmentComplete);
@@ -380,7 +389,23 @@ public sealed class HomeOpeningScene : MonoBehaviour
 
         RefreshBuildingModels();
 
+        bool injured = opening.phase == HomeOpeningPhase.AwaitRecruit && !village.initialRecruitmentComplete
+            && !village.awaitingRecruitmentConfirmation;
+        if (openingHealth.activeSelf != injured)
+        {
+            if (injured)
+            {
+                var properties = new MaterialPropertyBlock();
+                openingHealthFill.GetPropertyBlock(properties);
+                properties.SetFloat("_Progress", village.configuration.InitialHealthPercent / 100f);
+                openingHealthFill.SetPropertyBlock(properties);
+            }
+
+            openingHealth.SetActive(injured);
+        }
+
         garen.gameObject.SetActive(opening.phase == HomeOpeningPhase.AwaitRecruit
+            && !village.awaitingRecruitmentConfirmation
             && village.recovery != HeroRecoveryPhase.Healing
             && !(village.TryGetInnVisitTiming(village.configuration.HeroID, out var phase, out _, out _)
                 && phase == InnVisitPhase.Dining)

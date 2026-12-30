@@ -1,0 +1,224 @@
+{
+  "routes": {
+    "60001": {},
+    "60002": {},
+    "60003": {},
+    "60004": {},
+    "60101": {
+      "1001004": "Navigate(60018)"
+    },
+    "60102": {
+      "1016001": "Navigate(60019)",
+      "1016002": "GuideFinger(\"Shop/TradeMarketPage/SellItems/1/BuyBtn\")"
+    },
+    "60103": {
+      "1013001": "Navigate(60018)",
+      "1013002": "GuideFinger(\"Consumable/ConsumableShopPage/materialList/0\")"
+    },
+    "60104": {
+      "1000014": "Navigate(60018)"
+    },
+    "60105": {
+      "1018001": "GuideFinger(\"Main/MainPage/ExploreBtn\")"
+    },
+    "60106": {
+      "1000040": "Navigate(60021)"
+    },
+    "60112": {
+      "1000003": "Navigate(60004)"
+    },
+    "60113": {
+      "1000003": "Navigate(60004)"
+    },
+    "60114": {
+      "1000003": "Navigate(60004)"
+    },
+    "60107": {
+      "1001001": "Navigate(60017)"
+    },
+    "60108": {
+      "1016007": "Navigate(60019)",
+      "1016008": "GuideFinger(\"Shop/TradeMarketPage/SellItems/0/BuyBtn\")"
+    },
+    "60109": {
+      "1002001": "Navigate(60017)",
+      "1002002": "GuideFinger(\"Consumable/ConsumableShopPage/materialList/0\")"
+    },
+    "60110": {
+      "1000013": "Navigate(60017)"
+    },
+    "60111": {
+      "1004001": "GuideFinger(\"Main/MainPage/ExploreBtn\")",
+      "1004002": "Wait(0.8)",
+      "1004003": "GuideFinger(\"Level/ExploreMapPage/BossLayer/101001/Button\")",
+      "1004004": "GuideFinger(\"Level/BossListPage/List/0\")"
+    }
+  },
+  "shortage": "金币不足，请前往税收获取",
+  "historicalStates": {
+    "Movie": [
+      60001,
+      "Active",
+      0
+    ],
+    "Introduction": [
+      60001,
+      "Active",
+      0
+    ],
+    "FetchWater": [
+      60001,
+      "Active",
+      0
+    ],
+    "CarryWater": [
+      60001,
+      "Active",
+      10
+    ],
+    "Thanks": [
+      60001,
+      "Completed",
+      0
+    ],
+    "Claim": [
+      60001,
+      "Completed",
+      0
+    ],
+    "FetchSecondWater": [
+      60002,
+      "Active",
+      0
+    ],
+    "CarryHotelWater": [
+      60002,
+      "Active",
+      10
+    ],
+    "HotelThanks": [
+      60002,
+      "Active",
+      5
+    ],
+    "CarryHospitalWater": [
+      60002,
+      "Active",
+      5
+    ],
+    "SecondClaim": [
+      60002,
+      "Completed",
+      0
+    ],
+    "ClearDebris": [
+      60003,
+      "Active",
+      0
+    ],
+    "RescuePerson": [
+      60003,
+      "Active",
+      0
+    ],
+    "AwaitRecruit": [
+      60004,
+      "Active",
+      0
+    ]
+  },
+  "historicalRestarts": [
+    "carrying-first-water",
+    "carrying-second-water",
+    "completed-60001",
+    "completed-60002",
+    "completed-60101",
+    "completed-60102",
+    "completed-60103",
+    "completed-60104",
+    "completed-60105",
+    "completed-60106",
+    "completed-60107",
+    "completed-60108",
+    "completed-60109",
+    "completed-60110",
+    "debris-cleared",
+    "exploration-active",
+    "initial-hero-accepted",
+    "interrupted-movie",
+    "meal-active",
+    "paid-horn-pending",
+    "treatment-active"
+  ],
+  "sha256": {
+    "client/Assets/Data/Jsons/Excels/TaskConfig.bytes": "2323c9bd2bf0fe6cce733b3e1e9e9a68d83a07d92de82cdb85e93f913d3b9a88",
+    "client/Assets/Data/Jsons/Excels/TaskGuideConfig.bytes": "a01165d15be6370c730b96d8b3e963ee0152c284ee175e6ca4f23ddbd8e0835f",
+    "research/config-study/tables/tbtask.json": "7d53a8e02a33ef2cc97bee2ab2cb8a26ba5208edf107d114531f5b108624a4a7",
+    "research/config-study/tables/tbguidetask.json": "5c87361943f9ba492b45424995180b6d088758d601e1af0c0700d44f87ede5c4",
+    "research/config-study/tables/tbchaptertask.json": "bc4ff281eb2d22572e273b187bc342a8b8bb6dc8686e644716f4ff3a19946102",
+    "client/Assets/Data/Jsons/Excels/TaskChapterConfig.bytes": "dea4f153a20595f0a2d15b2a251226181ef2ff3a735e9cb66dc1b454695e64b9",
+    "client/Assets/Data/Jsons/Excels/LanguageConfig.bytes": "e79261aae880f20b10f43302bc448d501ba953972ace7aab0cfec6e955c173d2",
+    "client/Assets/Data/Jsons/Excels/OpeningRescueConfig.bytes": "dbe5ccea146f8a77ca8451d232ea8bdf88f0f42707430273b85213ca9e1337b4",
+    "research/config-study/tables/tbhero.json": "37e0dec20ec43b788fc117e5e6d994685743940a63582b6e42b9c9778d5388db",
+    "research/config-study/tables/tbbuildinglevel.json": "ec5cb0bb267735e70f6b992f4e8be1d0237a81f87c64840a7e3ffb20846a5a12",
+    "client/Assets/Data/Jsons/Excels/CommonTextConfig.bytes": "8e211bde08728e0ebcc782e41551c2a1c8eb84ed87b10de28ca4daeefc6ad213",
+    "client/Assets/Data/Jsons/Excels/HomeBuildingItemConfig.bytes": "113f4f976b102dff7d8712ac6fb2af0505fed2fedb2ef200c67b5d4b61aab810",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/phase-Movie.json": "3728852a5765fe7cb0f3e938f55e29629080c494a4e19dc567b36d50c5de2f83",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/phase-Introduction.json": "836e319ca2f456c23e647d09c0c81bab96a0a27201e995fa07cb5ca07d28a8db",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/phase-FetchWater.json": "bfc4f39532e45ad9c6818ba041743d68e6016f5440dcff243684bb3075f23926",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/phase-CarryWater.json": "63655f1cc67ada67afb02327953265192c70091bc6a06dce35919ab6119bd8ca",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/phase-Thanks.json": "90990f494369b0b53b6a1cb09d4e62f536c1ef6ff0e94e9b9eb5682272e377c0",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/phase-Claim.json": "6868f1c4b3226585f727816ac0c8b89a1391979a7f151bd8a6ab57435e96c924",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/phase-FetchSecondWater.json": "ae44d11655ee12379c6596783c3efabda3bde90c07236fdf9638ac61fd56b6f1",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/phase-CarryHotelWater.json": "82048ecbdb2c9fddcdf73fcb0989032e59a372f8cdfd209bb23e05c34614b43b",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/phase-HotelThanks.json": "95b2333b0438c83ce476605960d373f9bb460722abf54473270a92fab47849f5",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/phase-CarryHospitalWater.json": "431daf2fb8fa538d77991f8c3cca18172db0d95aee31125123102ec8a6fca6ad",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/phase-SecondClaim.json": "09bef07aab931753950b1e803d82baac0ee11d8cd094a88514cdd231bb6ecb76",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/phase-ClearDebris.json": "d09e4f072f8ba431aa258379a476fdbfbd510de63296525e95a2c5d62bb0eb0a",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/phase-RescuePerson.json": "ae2a1688c276f311238a1824fc97eef513e6bf235650e81dbb546fb21dce85cc",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/phase-AwaitRecruit.json": "1ebc41055d2fb1011001925720122ce9ec52575d448784b52464e21454f0b932",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/initial-hero-accepted-before-stop.json": "8c1a6e24f027b9b58b973612415e2f7e637c4808e5b26fa783316d836900f776",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/before-claim-60101.json": "e287760d94eedb0beef9be8b48394233a0cbde0e618383b6ca18c2cb25058063",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/carrying-first-water-before-stop.json": "63655f1cc67ada67afb02327953265192c70091bc6a06dce35919ab6119bd8ca",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/carrying-first-water-after-restart.json": "66d9eff3c43c3b13c56bd6046e15c4989af8206ae03fd8fbc00c92d134be0f68",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/carrying-second-water-before-stop.json": "7f8a214aefe509657deebcd32a3842531c91a39ec44e9361a5e2008f292616d3",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/carrying-second-water-after-restart.json": "8480d25d3be620e2dcfd046c37f4340fb6e6884ca5ff9b48c6ad477c9164c522",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/completed-60001-before-stop.json": "6868f1c4b3226585f727816ac0c8b89a1391979a7f151bd8a6ab57435e96c924",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/completed-60001-after-restart.json": "2c5b8b19d37132020d6dfc563813ded822494ef8c0290a1867db44ed0d912dff",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/completed-60002-before-stop.json": "09bef07aab931753950b1e803d82baac0ee11d8cd094a88514cdd231bb6ecb76",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/completed-60002-after-restart.json": "82245fc6b7efcda64fb3a8297152b7fdf7026422403f1bb252ba87ca8106868c",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/completed-60101-before-stop.json": "e287760d94eedb0beef9be8b48394233a0cbde0e618383b6ca18c2cb25058063",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/completed-60101-after-restart.json": "b43b7a0c8035565a976cf9edf62bc6a40f1cc6249f28f6c668dfe081698a2c5b",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/completed-60102-before-stop.json": "65581c422a05e3eac776d5f702c8ef9b29666b0fa47e65f32d8bc06cc04f5f3b",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/completed-60102-after-restart.json": "f11cecefad306e1338a193a606fee2f7ba3b993a6edb0ad9b801dda3bdb245f7",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/completed-60103-before-stop.json": "ac8b079b72c7c2236e742420d020d1742a24cbd46fa5c5f1f1025ed1357af46e",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/completed-60103-after-restart.json": "63d29b7ca4e688bcd1bb77413a66ad59bdcefa31f809f8cba8dd1dad94c1e3cc",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/completed-60104-before-stop.json": "19009c4450a698cc565c19b883abaa467afe3f52fa4154b0729448b9fa1dad0f",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/completed-60104-after-restart.json": "59e5279a8131f0acc81816486abbb9bee06892cf9c13300d7b488f32f821e67b",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/completed-60105-before-stop.json": "e32aff2d30c7eff6384d2c83790a2e53b4c05d5d7fb2d939e8bc550547611c92",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/completed-60105-after-restart.json": "4628d5b6ce04ba979ed907245d43207a33ee4e5eaf45e6f32256f04e2abe2003",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/completed-60106-before-stop.json": "2e10c642f4be20f9d6cc882d17a67ebde3f275a197c6009dd2a9dc5e38ca0fd9",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/completed-60106-after-restart.json": "c52760a9468618e54c7daa4f4e6cbd230be84783f02d29f8ddff850cb5c7adec",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/completed-60107-before-stop.json": "24b4abe758f11fb4e2ffadd80574795eb5033bebb6504ca05e52f7ea35da6e78",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/completed-60107-after-restart.json": "0fcb2d3f8b8ec7e7e1b464c51adaefb4b2b49b8ef48b39701d4a55cb63d6f912",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/completed-60108-before-stop.json": "4501d31782157e7853a228c1a69e54382646dc8e5a5e541f79737330f8f8cafc",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/completed-60108-after-restart.json": "57579ea3e91bc8b46f3f910f5e025fc0a14712c9fddc7ff52fbdc72f3aeafec4",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/completed-60109-before-stop.json": "be6ea5cecb858cafcb2ae6b8c9b6348abc1d0ba0724fe035990c5820c881f473",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/completed-60109-after-restart.json": "5c8a40916be9f870336d49b10ed930248bcf12c8db44a11e953bc0e6757541f6",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/completed-60110-before-stop.json": "bbfb4e826d1048c51227bb1460d660b337c899748d619781eff616357d2689fe",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/completed-60110-after-restart.json": "0cd120380bd168a29c3e823d075bb5bb68dfb7f26f4a1311389c16163d3aa4b5",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/debris-cleared-before-stop.json": "ae2a1688c276f311238a1824fc97eef513e6bf235650e81dbb546fb21dce85cc",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/debris-cleared-after-restart.json": "362582af910bd3df9835ff38ccab84b0d7c1486ac8f4c5c216f87723f1431ff6",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/exploration-active-before-stop.json": "bf9adb036bf504f9161bc75fc5d8590be39f7f37a5b6f09b8d11812a62123d3c",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/exploration-active-after-restart.json": "631c8aba2c7616e22a9bdbb3cf1b9bcdf07833f8235999327339d4811895fa34",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/initial-hero-accepted-after-restart.json": "bfcddbbdce879d6689a5ea001cfd9420aa715263dfd457bee89d13c63cc2fda4",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/interrupted-movie-before-stop.json": "6d46e30a2a993c630d1a5ea0a8845ff73a8600eda3a834b604c541c3fd78e3d9",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/interrupted-movie-after-restart.json": "9ff6d12f19af2fe622d52ad4d6e791972715d0ca17c874e42daaf636bdbbcfb6",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/meal-active-before-stop.json": "97ac66f89c6dbf82db11b6c2a42062862e2acd75804abd14a6bd55a1b7c5c96a",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/meal-active-after-restart.json": "cf28bf2c0ffcc3e43f64a16ca11528e01c7319a7a0d852be54a7bafc976d597c",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/paid-horn-pending-before-stop.json": "9dc68cdfdab72dc1e8765b0b393cc3037961e6d98da8314607076632eeb5d2d7",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/paid-horn-pending-after-restart.json": "689f379df8c31986839ad7c94b55b7d409ecac5c7fc045b549fc6a848fc772d3",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/treatment-active-before-stop.json": "d17fb79537985da6e65519fe6dc587d782eb4383c5a63ba0c7b9b897f39c9e50",
+    "tools/chapter-one-closeout/acceptance/final-fresh-01/treatment-active-after-restart.json": "c4c8b9a19349ee0eec072023187e3d29b23ac35131b8875147a256a97bcc8543"
+  }
+}

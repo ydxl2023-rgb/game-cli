@@ -1,0 +1,201 @@
+﻿字段,新档实际值,证据性质,赋值与归属
+village.growth,{},本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.heroReceipts,{},本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.heroExperienceReceipts,{},本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.taskCalls,{},本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.graveyard.visits,{},本项目离线持久状态,HomeVillageEntity → GraveyardSave 默认值
+village.graveyard.receipts,[],本项目离线持久状态,HomeVillageEntity → GraveyardSave 默认值
+village.graveyard.nextOrder,0,本项目离线持久状态,HomeVillageEntity → GraveyardSave 默认值
+village.healthPoints,{},本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.hospital.visits,{},本项目离线持久状态,HomeVillageEntity → HospitalEntity.Migrate / HospitalSave 默认值
+village.hospital.crafts,{},本项目离线持久状态,HomeVillageEntity → HospitalEntity.Migrate / HospitalSave 默认值
+village.hospital.treatmentReceipts,[],本项目离线持久状态,HomeVillageEntity → HospitalEntity.Migrate / HospitalSave 默认值
+village.hospital.collectionReceipts,{},本项目离线持久状态,HomeVillageEntity → HospitalEntity.Migrate / HospitalSave 默认值
+village.hospital.treatments,0,本项目离线持久状态,HomeVillageEntity → HospitalEntity.Migrate / HospitalSave 默认值
+village.hospital.automatic,false,本项目离线持久状态,HomeVillageEntity → HospitalEntity.Migrate / HospitalSave 默认值
+village.hospital.workId,null,本项目离线持久状态,HomeVillageEntity → HospitalEntity.Migrate / HospitalSave 默认值
+village.hospital.workProductId,0,本项目离线持久状态,HomeVillageEntity → HospitalEntity.Migrate / HospitalSave 默认值
+village.hospital.workEndTicks,0,本项目离线持久状态,HomeVillageEntity → HospitalEntity.Migrate / HospitalSave 默认值
+village.inn.visits,{},本项目离线持久状态,HomeVillageEntity → InnEntity.Migrate / InnSave 默认值
+village.inn.crafts,{},本项目离线持久状态,HomeVillageEntity → InnEntity.Migrate / InnSave 默认值
+village.inn.mealReceipts,[],本项目离线持久状态,HomeVillageEntity → InnEntity.Migrate / InnSave 默认值
+village.inn.collectionReceipts,{},本项目离线持久状态,HomeVillageEntity → InnEntity.Migrate / InnSave 默认值
+village.inn.automatic,false,本项目离线持久状态,HomeVillageEntity → InnEntity.Migrate / InnSave 默认值
+village.inn.workId,null,本项目离线持久状态,HomeVillageEntity → InnEntity.Migrate / InnSave 默认值
+village.inn.workProductId,0,本项目离线持久状态,HomeVillageEntity → InnEntity.Migrate / InnSave 默认值
+village.inn.workEndTicks,0,本项目离线持久状态,HomeVillageEntity → InnEntity.Migrate / InnSave 默认值
+village.idle.stageId,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.idle.throughMs,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.idle.elapsedMs,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.idle.pending,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.idle.remainder,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.idle.receipts,{},本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.tax.balance,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.tax.collections,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.tax.entries,{},本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.tax.collectionReceipts,{},本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.settlementLevel,1,本项目离线持久状态,HomeVillageEntity → HomeSettlement 最小键
+village.recruit.pendingRewards,[],本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.recruit.completed,[],本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.recruit.heroes,[],本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.recruit.health,{},本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.recruit.pendingHorn,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.recruit.regularCount,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.recruit.pendingCall,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.recruit.callReceipts,[],本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.recruit.pendingCallReceipt,"""""",本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.recruit.pendingCallNewHero,false,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.recruit.pendingCallFragments,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.recruit.pendingCallRuleVersion,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.recruit.randomState,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.recruit.randomInitialized,false,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.recruit.callLevel,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.recruit.callExp,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.recruit.callMultiplier,1,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.recruit.callCandidates,[],本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.recruit.callDrawn,[],本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.recruit.callPoolSequence,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.recruit.callExpiresAt,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.recruit.callDay,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.recruit.callAbandonWarningDay,-1,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.recruit.callFreeRefreshes,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.recruit.callAutomaticRefreshes,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.recruit.callResults,{},本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.recruit.refreshReceipts,{},本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.recruit.pendingCallCandidates,[],本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.recruit.pendingCallMultiplier,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.recruit.pendingCallLevelBefore,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.recruit.pendingCallLevelAfter,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.deployment,null,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.explore.currentAreaId,1,本项目离线持久状态,ExploreEntity.InitializeAreas / ExploreSave 默认值
+village.explore.createdDayTicks,639341568000000000,本项目离线持久状态,ExploreEntity.InitializeAreas / ExploreSave 默认值
+village.explore.unlockedAreas,[1],本项目离线持久状态,ExploreEntity.InitializeAreas / ExploreSave 默认值
+village.explore.viewedAreas,[],本项目离线持久状态,ExploreEntity.InitializeAreas / ExploreSave 默认值
+village.explore.areaSelections,{},本项目离线持久状态,ExploreEntity.InitializeAreas / ExploreSave 默认值
+village.explore.eventReceipts,[],本项目离线持久状态,ExploreEntity.InitializeAreas / ExploreSave 默认值
+village.explore.randomEvents,{},本项目离线持久状态,ExploreEntity.InitializeAreas / ExploreSave 默认值
+village.explore.journeyId,0,本项目离线持久状态,ExploreEntity.InitializeAreas / ExploreSave 默认值
+village.explore.phase,0,本项目离线持久状态,ExploreEntity.InitializeAreas / ExploreSave 默认值
+village.explore.endTicks,0,本项目离线持久状态,ExploreEntity.InitializeAreas / ExploreSave 默认值
+village.explore.counts,{},本项目离线持久状态,ExploreEntity.InitializeAreas / ExploreSave 默认值
+village.explore.completed,[],本项目离线持久状态,ExploreEntity.InitializeAreas / ExploreSave 默认值
+village.blacksmith.nextId,1,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.blacksmith.shelf,[],本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.blacksmith.equipped,{},本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.blacksmith.armor,{},本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.blacksmith.rings,{},本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.blacksmith.randomState,null,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.blacksmith.listings,[],本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.blacksmith.income,{},本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.blacksmith.forged,{},本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.blacksmith.sold,{},本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.blacksmith.revenue,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.items.70001,19000,本项目离线持久状态,"Home.xlsx → Home.json profile.gold → HomeEntity → HomeVillageEntity(initialGold), VillageSetting[1].GoldID"
+village.items.70049,1,本项目离线持久状态,"ShopEntity.Advance → ShopSetting[60019].RefreshItemID, RefreshLimit"
+village.buildings,{},本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.buildingUpgradeReceipts,[],本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.settlementUpgradeReceipts,[],本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.receipts,[],本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.heroId,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.healthPercent,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.heroGold,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.heroGoldById,{},本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.recruitmentAcknowledged,false,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.purchases,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.passedStages,[],本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.assemblies,{},本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.fightReceipts,[],本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.lastFight,null,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.fixedFailureSeen,false,本项目离线持久状态,HomeVillageEntity 新档标记
+village.shopPurchases,{},本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.shop.originTicks,639342215521969531,本项目离线持久状态,ShopEntity.Advance / ShopLedgerSave 默认值
+village.shop.quotaCycle,0,本项目离线持久状态,ShopEntity.Advance / ShopLedgerSave 默认值
+village.shop.marketTicks,639342144000000000,本项目离线持久状态,ShopEntity.Advance / ShopLedgerSave 默认值
+village.shop.generation,1,本项目离线持久状态,ShopEntity.Advance / ShopLedgerSave 默认值
+village.shop.dayTicks,639341568000000000,本项目离线持久状态,ShopEntity.Advance / ShopLedgerSave 默认值
+village.shop.marketUsage,{},本项目离线持久状态,ShopEntity.Advance / ShopLedgerSave 默认值
+village.shop.goldUsage,{},本项目离线持久状态,ShopEntity.Advance / ShopLedgerSave 默认值
+village.shop.receipts,[],本项目离线持久状态,ShopEntity.Advance / ShopLedgerSave 默认值
+village.materialTrades,[],本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.crafts,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.recovery,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.healingEndTicks,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.hospitalRevenue,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.hospitalCollections,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.innEnergyInitialized,true,本项目离线持久状态,HomeVillageEntity → HomeInnSetting[60017]
+village.innMeals,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.energyPercent,0,本项目离线持久状态,HomeInnSetting[60017].InitialEnergyPercent
+village.innRestEndTicks,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.innCrafts,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.innRevenue,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.questValue,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.createdDay,20817,本项目离线持久状态,HomeVillageEntity → HomeVillageSave.dailyDay，实时时钟
+village.daily,null,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.firstRechargePopupDay,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.firstGiftStartTicks,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.firstGiftDays,null,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.growthTrial,null,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.sevenDaySign,null,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.statueParts,{},本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.statueRevision,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.statueUpgrades,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.totems,{},本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.lastTotemId,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.campaign.revision,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.campaign.team,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.campaign.heroes,[],本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.campaign.deadline,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.campaign.pending,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.campaign.speedup,false,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.campaign.victories,{},本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.campaign.claimed,[],本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.campaign.records,[],本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.manor.searchAt,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.manor.rivals,[],本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.manor.results,[],本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.manor.neighborIds,[],本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.manor.raidAt,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.manor.revision,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.manor.now,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.manor.freeAt,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.manor.gathered,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.manor.auraLevel,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.manor.population,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.manor.purchased,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.manor.activeCounts,{},本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.manor.grants,[],本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.manor.rewards,{},本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.manor.receipts,{},本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.manor.points,[],本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.manor.workers,[],本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.manor.level,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.manor.fatigue,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.manor.day,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.manor.woodOutput,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.manor.nextSpawn,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.manor.serial,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.manor.refreshCount,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.mysticRealm.revision,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.mysticRealm.day,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.mysticRealm.exploreTimes,0,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.mysticRealm.maxMainId,1,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.mysticRealm.completed,{},本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.mysticRealm.run,null,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.mysticRealm.record,null,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.mysticRealm.teams,null,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+village.mysticRealm.speedup,false,本项目离线持久状态,HomeVillageSave 及嵌套模型本地默认值
+profile.id,1,本项目界面预设,Home.xlsx → Home.json，只有 gold 作为初始资产传入村庄
+profile.playerName,"""营地见习生""",本项目界面预设,Home.xlsx → Home.json，只有 gold 作为初始资产传入村庄
+profile.guildTitle,"""初级村庄 II""",本项目界面预设,Home.xlsx → Home.json，只有 gold 作为初始资产传入村庄
+profile.power,37000,本项目界面预设,Home.xlsx → Home.json，只有 gold 作为初始资产传入村庄
+profile.gold,19000,本项目界面预设,Home.xlsx → Home.json，只有 gold 作为初始资产传入村庄
+profile.gem,4262,本项目界面预设,Home.xlsx → Home.json，只有 gold 作为初始资产传入村庄
+profile.energy,48,本项目界面预设,Home.xlsx → Home.json，只有 gold 作为初始资产传入村庄
+profile.energyLimit,20,本项目界面预设,Home.xlsx → Home.json，只有 gold 作为初始资产传入村庄
+profile.taskProgress,"""装备蓝色品质的人数（1/3）""",本项目界面预设,Home.xlsx → Home.json，只有 gold 作为初始资产传入村庄
+profile.chat,"""欢迎回来，领主大人！""",本项目界面预设,Home.xlsx → Home.json，只有 gold 作为初始资产传入村庄
+opening.phase,0 Movie,本项目本地存档,MiniwowStore.Opening 旧键缺省 0，Opening/HomeOpening 构造，原作 Story1
+opening.water,0,本项目本地存档,HomeOpening 构造，首阶段不携水
+tasks.chapterId,1,本项目启动设置,TaskSetting[1].InitialChapterID
+tasks.tasks,18 Active,原表顺序与本地派发,tbchaptertask[1].TaskId → TaskCollectionEntity.OpenChapter，见 references.log
+tasks.guideGroups / pendingDialogues,[],本项目本地存档,TaskCollectionEntity 空集合

@@ -401,12 +401,6 @@ public sealed class UIHomeBuildingEntries : UIWidget<VMHomeBuildingEntries>
         return false;
     }
 
-    /// <summary>Shows a failed affordability check without changing the building.</summary>
-    public void ShowMissingGold()
-    {
-        vm.Feedback = CommonText.Get(Config.Excel.TEXT_HOSPITAL_NO_GOLD);
-    }
-
     /// <summary>Plays the cost flight once before requesting the transaction.</summary>
     /// <param name="buildingId">Hospital presentation setting identity.</param>
     public void PlayRepair(int buildingId)

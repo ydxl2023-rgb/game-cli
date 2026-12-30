@@ -249,7 +249,9 @@ public sealed partial class HomeSystem : RuntimeSystem
                 && (HomeVillageAction)step.Action == HomeVillageAction.Recruit)
                 return;
 
-            OnOpeningClaim(new ReqHomeOpeningClaim());
+            var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+            if (!home.village.awaitingRecruitmentConfirmation)
+                OnOpeningClaim(new ReqHomeOpeningClaim());
 
             return;
         }
@@ -518,10 +520,33 @@ public sealed partial class HomeSystem : RuntimeSystem
         if (entity.opening.phase != HomeOpeningPhase.AwaitRecruit || task == null)
             return;
 
+        if (message.narrationFinished)
+        {
+            RefreshOpening();
+
+            return;
+        }
+
         if (village.awaitingRecruitmentConfirmation)
         {
+            if (!Config.Excel.villageTaskConfig.TryGetValue(task.configuration.ID, out var current))
+                return;
+
+            if ((HomeVillageAction)current.Action == HomeVillageAction.Recruit)
+            {
+                if (message.heroPageClosed && task.status == TaskStatus.Completed)
+                    XPluginUtility.FireEvent(new TaskClaimRequested { taskId = task.configuration.ID });
+
+                return;
+            }
+
+            if (!message.narrationCovered || !tasks.IsClaimed(current.RequiredTaskID))
+                return;
+
             village.ConfirmRecruitment();
-            VillageTaskObservations.ReportProgress(village);
+            RefreshOpening();
+
+            return;
         }
         else if (task.status == TaskStatus.Completed)
         {
@@ -790,7 +815,8 @@ public sealed partial class HomeSystem : RuntimeSystem
         bool villagePanel = task != null && opening.phase == HomeOpeningPhase.AwaitRecruit
             && Config.Excel.villageTaskConfig.TryGetValue(task.configuration.ID, out var step)
             && (HomeVillageAction)step.Action == HomeVillageAction.Recruit;
-        villagePanel |= facilityPages.Count > 0;
+        villagePanel |= entity.village.awaitingRecruitmentConfirmation || facilityPages.Count > 0;
+        villagePanel |= overlay && overlay.IsNarrating();
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         villagePanel |= home && home.IsGmOpen();
 #endif
@@ -1147,13 +1173,16 @@ public sealed partial class HomeSystem : RuntimeSystem
     private void OnHospitalRepairPresentation(HospitalRepairPresentationRequested message)
     {
         var ui = UISystem.GetSingleton();
-        if (ui.TryGetWidget<UIHomeBuildingEntries>(out var entry))
+        if (!message.affordable)
         {
-            if (message.affordable)
-                entry.PlayRepair(message.buildingId);
-            else
-                entry.ShowMissingGold();
+            if (ui.TryGetWidget<UIHome>(out var home))
+                home.ShowHospitalShortage();
+
+            return;
         }
+
+        if (ui.TryGetWidget<UIHomeBuildingEntries>(out var entry))
+            entry.PlayRepair(message.buildingId);
     }
 
     /// <summary>Processes explicit inventory operations from the hero, market or shop page.</summary>

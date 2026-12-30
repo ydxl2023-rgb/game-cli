@@ -13,7 +13,20 @@ public sealed class ReqHomeOpeningRescue : UIRequestEvent { }
 public sealed class ReqHomeOpeningClaim : UIRequestEvent { }
 
 /// <summary>Requests the current village interaction or its reward confirmation.</summary>
-public sealed class ReqHomeVillageAction : UIRequestEvent { }
+public sealed class ReqHomeVillageAction : UIRequestEvent
+{
+    /// <summary>The player closed the received hero page.</summary>
+    public bool heroPageClosed
+    { get; set; }
+
+    /// <summary>The opaque narration has reached the original village reset cue.</summary>
+    public bool narrationCovered
+    { get; set; }
+
+    /// <summary>The final village narration finished.</summary>
+    public bool narrationFinished
+    { get; set; }
+}
 
 /// <summary>Displays the original opening movie and entity-owned rescue progress.</summary>
 [Config("Assets/Data/Widgets/Opening/UIHomeOpening.prefab", WidgetLayer.dialog, cacheWidget: false)]
@@ -94,6 +107,13 @@ public sealed partial class UIHomeOpening : UIWidget<VMHomeOpening>
         base.Unref(model);
     }
 
+    /// <summary>Whether the opening overlay still owns pointer input during the camp reveal.</summary>
+    /// <returns>True until the narration has fully faded out.</returns>
+    public bool IsNarrating()
+    {
+        return storyStep == HomeStoryStep.Narration;
+    }
+
     /// <summary>Displays current business progress without mutating it.</summary>
     /// <param name="opening">The first rescue state.</param>
     /// <param name="task">The task selected by the task collection.</param>
@@ -133,7 +153,7 @@ public sealed partial class UIHomeOpening : UIWidget<VMHomeOpening>
             ShowDialogue(CommonText.Get(dialogue.ContentTextID));
             portrait.sprite = intro ? priestWater : phase == HomeOpeningPhase.HotelThanks ? hotelOwner : merchant;
         }
-        else
+        else if (phase != HomeOpeningPhase.AwaitRecruit)
         {
             StopTyping();
             fullText = null;
@@ -160,6 +180,13 @@ public sealed partial class UIHomeOpening : UIWidget<VMHomeOpening>
         villageVisible = Config.Excel.villageTaskConfig.TryGetValue(task?.configuration.ID ?? 0, out var step);
         if (villageVisible && (HomeVillageAction)step.Action != HomeVillageAction.Recruit)
         {
+            if (village.awaitingRecruitmentConfirmation)
+            {
+                ShowRecruitmentFollowUp();
+
+                return;
+            }
+
             villageVisible = false;
             vm.DialogueVisible = false;
             vm.ObjectiveVisible = false;

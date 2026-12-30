@@ -1,0 +1,53 @@
+D:\sv_client\game-cli\GameCLI\examples\unitys\miniwow\client\Library\foundation-check-639342224374267817
+input=Library/GameCLI/Continuous/assisted/20261215-071941-fedb64a9/checkpoints/00001.json 16D07CD2A47D3A96D5756C9284D9B90DC8520FE3642E8B3C20FBF38F58006EFB
+assembly=471EB3FF1078C057C066631F65505A5272FCD40CE1932EFC453A103BABEEBDF9
+﻿﻿PASS isolated database new
+PASS SQL schema and integrity
+PASS initial array order and tracking
+PASS initial gold, no owned lead hero, no opening marker
+initial={"growth":{},"heroReceipts":{},"heroExperienceReceipts":{},"taskCalls":{},"graveyard":{"visits":{},"receipts":[],"nextOrder":0},"healthPoints":{},"hospital":{"visits":{},"crafts":{},"treatmentReceipts":[],"collectionReceipts":{},"treatments":0,"automatic":false,"workId":null,"workProductId":0,"workEndTicks":0},"inn":{"visits":{},"crafts":{},"mealReceipts":[],"collectionReceipts":{},"automatic":false,"workId":null,"workProductId":0,"workEndTicks":0},"idle":{"stageId":0,"throughMs":0,"elapsedMs":0,"pending":0,"remainder":0,"receipts":{}},"tax":{"balance":0,"collections":0,"entries":{},"collectionReceipts":{}},"settlementLevel":1,"recruit":{"pendingRewards":[],"completed":[],"heroes":[],"health":{},"pendingHorn":0,"regularCount":0,"pendingCall":0,"callReceipts":[],"pendingCallReceipt":"","pendingCallNewHero":false,"pendingCallFragments":0,"pendingCallRuleVersion":0,"randomState":0,"randomInitialized":false,"callLevel":0,"callExp":0,"callMultiplier":1,"callCandidates":[],"callDrawn":[],"callPoolSequence":0,"callExpiresAt":0,"callDay":0,"callAbandonWarningDay":-1,"callFreeRefreshes":0,"callAutomaticRefreshes":0,"callResults":{},"refreshReceipts":{},"pendingCallCandidates":[],"pendingCallMultiplier":0,"pendingCallLevelBefore":0,"pendingCallLevelAfter":0},"deployment":null,"explore":{"currentAreaId":1,"createdDayTicks":639341568000000000,"unlockedAreas":[1],"viewedAreas":[],"areaSelections":{},"eventReceipts":[],"randomEvents":{},"journeyId":0,"phase":0,"endTicks":0,"counts":{},"completed":[]},"blacksmith":{"nextId":1,"shelf":[],"equipped":{},"armor":{},"rings":{},"randomState":null,"listings":[],"income":{},"forged":{},"sold":{},"revenue":0},"items":{"70001":19000,"70049":1},"buildings":{},"buildingUpgradeReceipts":[],"settlementUpgradeReceipts":[],"receipts":[],"heroId":0,"healthPercent":0,"heroGold":0,"heroGoldById":{},"recruitmentAcknowledged":false,"purchases":0,"passedStages":[],"assemblies":{},"fightReceipts":[],"lastFight":null,"fixedFailureSeen":false,"shopPurchases":{},"shop":{"originTicks":639342224397888447,"quotaCycle":0,"marketTicks":639342144000000000,"generation":1,"dayTicks":639341568000000000,"marketUsage":{},"goldUsage":{},"receipts":[]},"materialTrades":[],"crafts":0,"recovery":0,"healingEndTicks":0,"hospitalRevenue":0,"hospitalCollections":0,"innEnergyInitialized":true,"innMeals":0,"energyPercent":0,"innRestEndTicks":0,"innCrafts":0,"innRevenue":0,"questValue":0,"createdDay":20817,"daily":null,"firstRechargePopupDay":0,"firstGiftStartTicks":0,"firstGiftDays":null,"growthTrial":null,"sevenDaySign":null,"statueParts":{},"statueRevision":0,"statueUpgrades":0,"totems":{},"lastTotemId":0,"campaign":{"revision":0,"team":0,"heroes":[],"deadline":0,"pending":0,"speedup":false,"victories":{},"claimed":[],"records":[]},"manor":{"searchAt":0,"rivals":[],"results":[],"neighborIds":[],"raidAt":0,"revision":0,"now":0,"freeAt":0,"gathered":0,"auraLevel":0,"population":0,"purchased":0,"activeCounts":{},"grants":[],"rewards":{},"receipts":{},"points":[],"workers":[],"level":0,"fatigue":0,"day":0,"woodOutput":0,"nextSpawn":0,"serial":0,"refreshCount":0},"mysticRealm":{"revision":0,"day":0,"exploreTimes":0,"maxMainId":1,"completed":{},"run":null,"record":null,"teams":null,"speedup":false}}
+PASS active cannot claim 60001
+PASS active cannot claim 60002
+PASS active cannot claim 60003
+PASS active cannot claim 60004
+PASS active cannot claim 60101
+PASS active cannot claim 60102
+PASS active cannot claim 60103
+PASS active cannot claim 60104
+PASS active cannot claim 60105
+PASS active cannot claim 60106
+PASS active cannot claim 60112
+PASS active cannot claim 60113
+PASS active cannot claim 60114
+PASS active cannot claim 60107
+PASS active cannot claim 60108
+PASS active cannot claim 60109
+PASS active cannot claim 60110
+PASS active cannot claim 60111
+﻿PASS isolated database invalid
+PASS rejected JsonReaderException
+﻿PASS isolated database claim
+PASS SQL schema and integrity
+61428 Completed gold=116357 receipt=False
+PASS pending first and legacy balances
+PASS all legacy tasks and opening preserved
+PASS wrong owner and wrong condition ignored
+PASS missing receiver blocked
+PASS reentrant claim blocked
+PASS rejection kept pending
+PASS reentrant claim blocked
+PASS exception restores claimability
+PASS full SQL rollback after ledger fault
+PASS deferred SQL commit failure rolls back both owners
+PASS retry commits 61428 gold+2000
+PASS repeat rejected
+﻿PASS isolated database resume
+PASS SQL schema and integrity
+61428 Claimed gold=118357 receipt=True
+PASS restart does not repeat grant
+﻿PASS isolated database corrupt
+PASS rejected SqlException
+﻿PASS isolated database resume
+PASS SQL schema and integrity
+61428 Claimed gold=118357 receipt=True
+PASS restart does not repeat grant
