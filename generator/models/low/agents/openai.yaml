@@ -1,0 +1,6 @@
+interface:
+  display_name: "Blender LOWPOLY 2000 面建模"
+  short_description: "创建两千三角面的 LOWPOLY 模型，保留所需骨架动作并验证跨工具导出"
+  default_prompt: "使用 $low 在 Blender 中制作默认 2000 个三角面的 LOWPOLY 模型，保留要求的全部动作，并交付经过验证的工程和通用格式。"
+policy:
+  allow_implicit_invocation: true

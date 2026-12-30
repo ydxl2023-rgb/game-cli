@@ -13,7 +13,7 @@ description: RPG3X 项目中维护 com.oathx.pathfinder 统一接口、分区寻
 
 ## 实施
 
-Home 当前为 1024×1024、每格 1 单位，分区大小 32。保留标准 A* 回退、对角防穿角、动态版本重算和 GridCrowd 局部避让。空旷区域直达，wallPenalty 当前取 0，弧线实验已撤回。摇杆走 MoveAgent，死亡立即移除占位。
+Home 当前为 192×192、每格 1 单位，分区大小 32。HomeTerrain 原点为 (-126, 0, -90)，网格与地形的 XZ 范围一致。工具从地图读取原点、宽度和格长，使用 TryWorldToCell 换算。裁切后按世界坐标核对保留区域的通行与高度，并验证村外刷怪点可进镇。保留标准 A* 回退、对角防穿角、动态版本重算和 GridCrowd 局部避让。空旷区域直达，wallPenalty 当前取 0，弧线实验已撤回。摇杆走 MoveAgent，死亡立即移除占位。
 
 Home 单目标入侵使用 PathfinderService.PrepareFlowField、TryFollowFlow 和 IsFollowingFlow。每个寻路服务维护一张局部多源流场，围绕水井的静态攻击位作为终点。动态阻挡变更后按逻辑步重建，旧方向必须再验证才能继续。排队优先选择下坡空位，局部堵塞保留限额绕行。独立目标和巡逻保留 A*，手动方向输入直接移动。
 

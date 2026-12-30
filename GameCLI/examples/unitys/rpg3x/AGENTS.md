@@ -46,4 +46,13 @@ WorldConfigure 位于 Battle，包含 fightId 与 f64 deltaTime，不引用 Unit
 
 ## 购买模型资源工程
 
-模型源工程为 `G:/Cq/egg/My project`（Unity 2022.3.62f2，URP）。Mini Legion Warband HP 源目录为 `G:/Cq/egg/My project/Assets/Mini Legion Warband HP`。源工程作为只读资源参考，客户端按依赖复制至 `client/Assets/Data/Monster`。配置使用工程内 Assets 路径。角色、AI、语言和动作映射见 [Warband](migration/modules/warband/README.md)。
+模型源工程为 `G:/Cq/egg/My project`（Unity 2022.3.62f2，URP）。Mini Legion Warband HP 源目录为 `G:/Cq/egg/My project/Assets/Mini Legion Warband HP`。源工程作为只读资源参考，客户端统一存放于 `client/Assets/Data/Monsters/<角色名>/`；主模型、战斗 Prefab 和覆盖控制器位于角色根目录，原动作放 `Animations/Default`，原始外观预制放 `Prefabs`。共用材质、贴图放 `Monsters/Shared/Materials` 和 `Monsters/Shared/Texture`。不再创建旧的 `Data/Monster` 目录。配置使用工程内 Assets 路径；移动资源通过 AssetDatabase 保留 GUID。角色、AI、语言和动作映射见 [Warband](migration/modules/warband/README.md)。
+
+## 雇佣到岗（2026-12-29）
+
+所有新雇佣角色均乘狮鹫抵达，降落前盘旋一圈。英雄落在村长附近，工人落在对应岗位，落地后才开始工作。复用 Home 的雇佣队列和 FlyTo 配置。读档不重播，保留加伦的救援剧情。见 [任务配置说明](migration/modules/task-system/director.md)。
+
+
+## 本地开发任务看板
+
+批量委托可用 [开发任务 CLI](../../../clis/task-cli/README.md) 将计划保存到本项目的 SQLite 任务库。游戏内任务仍按上方的任务开发工作流处理。通过 `.\tasks.ps1 board` 查看状态，`.\tasks.ps1 claim --plan "计划名" --agent "执行者" --json` 在指定计划内续办或领取下一项。任务进入测试中后，按验收标准实际验证，再用 `done --evidence` 记录结果。中断时记录进展或阻塞原因。只推进本次委托范围内的计划。
