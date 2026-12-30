@@ -88,6 +88,9 @@ internal enum VillageWrite
 
     /// <summary>Own the search records modified by this operation.</summary>
     Search = 1 << 26,
+
+    /// <summary>Own the collection and pending draw receipt.</summary>
+    Relic = 1 << 27,
 }
 
 /// <summary>Creates private transaction roots without initializing unrelated default collections.</summary>
@@ -198,6 +201,9 @@ public sealed partial class HomeVillageEntity
             next.firstGiftDays = VillageCopy.Copy(next.firstGiftDays);
             next.sevenDaySign = VillageCopy.Copy(next.sevenDaySign);
         }
+
+        if ((fields & VillageWrite.Relic) != 0)
+            next.relicDraw = VillageCopy.Copy(next.relicDraw);
 
         if ((fields & VillageWrite.Daily) != 0)
         {

@@ -105,6 +105,14 @@ public sealed class TaskGuideCancelled : IEvent
 {
 }
 
+/// <summary>Read the currently executing guide node without changing its lifetime.</summary>
+public sealed class TaskGuideNodeRequested : IEvent
+{
+    /// <summary>Zero when no guide is running.</summary>
+    public int nodeId
+    { get; set; }
+}
+
 /// <summary>Starts a configured contextual guide independently of task ownership.</summary>
 public sealed class ContextGuideRequested : IEvent
 {

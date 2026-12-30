@@ -119,6 +119,12 @@ public static partial class MiniwowStore
         next.daily = JsonConvert.DeserializeObject<DailyTaskSave>(parts["daily"]);
         next.firstGiftDays = JsonConvert.DeserializeObject<List<int>>(parts["firstGiftDays"]);
         next.growthTrial = JsonConvert.DeserializeObject<GrowthTrialSave>(parts["growthTrial"]);
+        if (parts.TryGetValue("relicDraw", out string relicPayload))
+        {
+            next.relicDraw = JsonConvert.DeserializeObject<RelicDrawSave>(relicPayload);
+            if (!RelicCatalog.ValidateOwnership(next.relicDraw))
+                throw new System.IO.InvalidDataException("Invalid relic collection.");
+        }
         next.sevenDaySign = JsonConvert.DeserializeObject<SevenDaySignSave>(parts["sevenDaySign"]);
         foreach (var entry in sql.Query("SELECT * FROM ledger_statueParts ORDER BY rowid"))
             next.statueParts.Add(checked((int)entry.GetInt64("id")), checked((int)entry.GetInt64("amount")));
@@ -245,6 +251,8 @@ public static partial class MiniwowStore
             Section(sql, "firstGiftDays", next.firstGiftDays);
         if (previous == null || !VillageCopy.Same(previous.growthTrial, next.growthTrial))
             Section(sql, "growthTrial", next.growthTrial);
+        if (next.relicDraw != null && !VillageCopy.Same(previous?.relicDraw, next.relicDraw))
+            Section(sql, "relicDraw", next.relicDraw);
         if (previous == null || !VillageCopy.Same(previous.sevenDaySign, next.sevenDaySign))
             Section(sql, "sevenDaySign", next.sevenDaySign);
         Sync(sql, "ledger_statueParts", previous?.statueParts, next.statueParts);

@@ -1,0 +1,31 @@
+{
+  "scope": "Standalone Mono with engine delivery doubles; production UIResourceManager and UIDefaultCacher sources",
+  "testBinary": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\relic-system\\closeout\\resources\\cold-1427ccbc866341169ff0f5cdf4c8db10.exe",
+  "inputs": [
+    {
+      "Path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\LocalPackages\\com.oathx.widget\\Runtime\\ResourceManager\\UIResourceManager.cs",
+      "Hash": "49CC5F7C24FFB5CE770C9918161AFBE7FABB7A1580A72FD0F33A98A60780F71E"
+    },
+    {
+      "Path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\LocalPackages\\com.oathx.widget\\Runtime\\ResourceManager\\UILoader.cs",
+      "Hash": "CA7426A3EA764DBBDFBA8AAFE100F654501FD2A43E6775F65E4BA1E3F650A222"
+    },
+    {
+      "Path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\relic-system\\closeout\\resources\\ColdLoadChecks.cs",
+      "Hash": "CE30745DA33E43016E935EC8E8E112DD40EBE581DFD2462831AD8388C59739D5"
+    }
+  ],
+  "checks": [
+    "﻿ok one pending request, incompatible type rejected",
+    "ok 120 preloads coalesced, 40 observers notified once",
+    "ok one cache owner plus two consumers",
+    "ok warm hits do not increase references",
+    "ok no release below preload floor",
+    "ok invalid cache entry replaced",
+    "ok stale release ignored",
+    "ok ordinary final owner removed from cache",
+    "ok cold failure inserts no entry",
+    "ok cold retry accepted once",
+    "ok late completion after shutdown discarded"
+  ]
+}

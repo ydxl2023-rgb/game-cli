@@ -215,8 +215,7 @@ public sealed class UIDailyTask : UIWidget<VMDailyTask>
                 Progress = task.status == TaskStatus.Claimed ? string.Empty :
                     string.Format(CommonText.Get(Excel.TEXT_TASK_CHAPTER_PROGRESS),
                     task.progress, cfg.FinishValue),
-                JumpVisible = task.status == TaskStatus.Active && cfg.GuideID > 0
-                    && cfg.TaskConditionType != Config.ETaskConditionType.RelicDrawTimes,
+                JumpVisible = task.status == TaskStatus.Active && cfg.GuideID > 0,
                 ReceiveVisible = task.status == TaskStatus.Completed,
                 Claimed = task.status == TaskStatus.Claimed,
                 Rewards = new VList<VMChapterTaskReward>()

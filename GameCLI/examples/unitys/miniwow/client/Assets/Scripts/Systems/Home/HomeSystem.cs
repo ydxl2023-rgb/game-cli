@@ -61,6 +61,7 @@ public sealed partial class HomeSystem : RuntimeSystem
         Subscribe<TaskChanged>(OnTaskChanged);
         Subscribe<TaskClaimed>(OnTaskClaimed);
         Subscribe<ChapterRewardDismissed>(OnChapterRewardDismissed);
+        Subscribe<RelicUnlockReady>(OnRelicUnlockReady);
         Subscribe<ReqFeatureUnlockClose>(OnFeatureUnlockClose);
         Subscribe<HomeRewardsGranted>(OnRewardsGranted);
         Subscribe<ReqHomeVillageAction>(OnVillageAction);
@@ -674,6 +675,20 @@ public sealed partial class HomeSystem : RuntimeSystem
 
         XPluginUtility.FireEvent(new HomeVillageChanged());
         var configuration = Config.Excel.taskConfig[message.taskId];
+        if (message.taskId == Config.Excel.relicSettingConfig[1024].RequiredTask)
+        {
+            var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+            if (!home.village.relicOpen)
+            {
+                home.village.DeferRelicUnlock(true);
+                if (!message.fromChapter && configuration.Rewards.Count > 0
+                    && UISystem.GetSingleton().TryGetWidget<UIHome>(out var current))
+                    current.PlayTaskRewards(configuration);
+
+                return;
+            }
+        }
+
         var features = Config.Excel.homeFeatureConfig.Values
             .Where(row => row.RequiredTaskID == message.taskId).ToArray();
         if (features.Length > 0)
@@ -689,6 +704,15 @@ public sealed partial class HomeSystem : RuntimeSystem
 
         if (UISystem.GetSingleton().TryGetWidget<UIHome>(out var overlay))
             overlay.PlayTaskRewards(configuration);
+    }
+
+    /// <summary>Present the feature when the server day catches up with a previous claim.</summary>
+    /// <param name="message">Collection eligibility at login or midnight.</param>
+    private void OnRelicUnlockReady(RelicUnlockReady message)
+    {
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        if (home && home.IsInitialized() && home.village.relicUnlockDue)
+            ShowFeatures(new[] { Config.Excel.homeFeatureConfig[1024] });
     }
 
     /// <summary>Shows newly unlocked facilities after the separate chapter bundle closes.</summary>
@@ -709,8 +733,19 @@ public sealed partial class HomeSystem : RuntimeSystem
     {
         UISystem.GetSingleton().OpenWidget<UIFeatureUnlock>(page =>
         {
-            if (page && !page.Invalidate(features))
+            if (!page || !page.Invalidate(features))
+            {
                 CloseFeatures();
+
+                return;
+            }
+
+            if (features.Any(feature => feature.ID == 1024))
+            {
+                var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+                if (home && home.IsInitialized() && home.village.relicUnlockDue)
+                    home.village.DeferRelicUnlock(false);
+            }
         });
     }
 

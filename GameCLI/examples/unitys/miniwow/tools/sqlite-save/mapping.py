@@ -39,6 +39,15 @@ for k,t in fields.items():
             expression+=', '+('checked((int)entry.GetInt64("amount"))' if 'int>' in t else 'entry.GetInt64("amount")')
         read.extend([f'foreach (var entry in sql.Query("SELECT * FROM {dest} ORDER BY rowid"))',f'    next.{k}.Add({expression});'])
         write.append(f'Sync(sql, "{dest}", previous?.{k}, next.{k});')
+    elif k == 'relicDraw':
+        # Optional version-one section. Existing databases have no row until the first draw.
+        dest = 'section.' + k
+        read.extend([f'if (parts.TryGetValue("{k}", out string relicPayload))', '{',
+                     f'    next.{k} = JsonConvert.DeserializeObject<{t}>(relicPayload);',
+                     f'    if (!RelicCatalog.ValidateOwnership(next.{k}))',
+                     '        throw new System.IO.InvalidDataException("Invalid relic collection.");', '}'])
+        write.extend([f'if (next.{k} != null && !VillageCopy.Same(previous?.{k}, next.{k}))',
+                      f'    Section(sql, "{k}", next.{k});'])
     else:
         dest='section.'+k
         read.append(f'next.{k} = JsonConvert.DeserializeObject<{t}>(parts["{k}"]);')

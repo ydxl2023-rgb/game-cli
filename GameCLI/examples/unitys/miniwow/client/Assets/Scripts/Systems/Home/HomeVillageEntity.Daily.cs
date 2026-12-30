@@ -76,7 +76,8 @@ public sealed partial class HomeVillageSave
     /// <summary>Observes one accepted transaction before its owning village commit.</summary>
     /// <param name="kind">Committed gameplay condition.</param>
     /// <param name="source">Actual building for collection events.</param>
-    internal void ObserveDaily(ETaskConditionType kind, int source = 0)
+    /// <param name="amount">Actual units settled by this operation.</param>
+    internal void ObserveDaily(ETaskConditionType kind, int source = 0, int amount = 1)
     {
         if (daily == null)
             return;
@@ -95,7 +96,7 @@ public sealed partial class HomeVillageSave
                 && source > 0 && row.configuration.Param1 == -1;
             if (row.Apply(new TaskProgressReported {
                 taskId = row.configuration.ID, condition = kind,
-                param1 = anyBuilding ? -1 : source, value = row.progress + 1
+                param1 = anyBuilding ? -1 : source, value = row.progress + amount
             }))
                 daily.progress[row.configuration.ID] = row.progress;
         }

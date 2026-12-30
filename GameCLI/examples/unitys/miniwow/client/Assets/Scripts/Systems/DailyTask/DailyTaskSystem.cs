@@ -205,9 +205,6 @@ public sealed class DailyTaskSystem : RuntimeSystem
             || !Excel.taskGuideConfig.ContainsKey(row.configuration.GuideID))
             return;
 
-        if (row.configuration.TaskConditionType == Config.ETaskConditionType.RelicDrawTimes)
-            return;
-
         Close();
         XPluginUtility.FireEvent(new HomeMainRequested());
         XPluginUtility.FireEvent(new ContextGuideRequested { guideId = row.configuration.GuideID });

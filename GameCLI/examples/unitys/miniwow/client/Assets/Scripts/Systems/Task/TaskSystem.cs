@@ -57,6 +57,7 @@ public sealed partial class TaskSystem : RuntimeSystem
         Subscribe<TaskRewardsRegistered>(OnRewardsRegistered);
         Subscribe<ExploreJourneyStarted>(OnJourneyStarted);
         Subscribe<BattleEntryOpenRequested>(OnMapRequested);
+        Subscribe<TaskGuideNodeRequested>(OnGuideNode);
         Subscribe<TaskGuideRequested>(OnGuide);
         Subscribe<ContextGuideRequested>(OnContextGuide);
         Subscribe<TaskGuideCancelled>(OnGuideCancelled);
@@ -403,6 +404,13 @@ public sealed partial class TaskSystem : RuntimeSystem
         pendingJourneyEvent = 0;
         guides.Cancel();
         guidedTaskId = 0;
+    }
+
+    /// <summary>Report the active guide without caching a second navigation state.</summary>
+    /// <param name="request">Synchronous guide query.</param>
+    private void OnGuideNode(TaskGuideNodeRequested request)
+    {
+        request.nodeId = guides?.nodeId ?? 0;
     }
 
     /// <summary>Starts an original feature guide without changing the tracked task.</summary>

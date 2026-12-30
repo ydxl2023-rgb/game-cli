@@ -247,8 +247,9 @@ internal sealed class FightRuleSnapshot
                     || pair.Key == 4112 || pair.Key == 4113 || pair.Key == 4114)
                     continue;
 
-                int type = Config.Excel.blacksmithAttributeConfig[pair.Key].TypeID;
-                values.Add(type, pair.Value);
+                int type = BlacksmithEntity.ModifierType(pair.Key);
+                values.TryGetValue(type, out int previous);
+                values[type] = checked(previous + pair.Value);
             }
             if (values.Count > 0)
                 bonuses.Add(hero.heroId, values);

@@ -23,6 +23,9 @@ public sealed partial class ManorSystem : RuntimeSystem
         Subscribe<HomeSessionClosing>(OnClosing);
         Subscribe<HomeEntryRequested>(OnEntry);
         Subscribe<TaskPresentationRequested>(OnPresentation);
+        Subscribe<ReqRelicOpen>(OnRelicOpen);
+        SubscribeRelicAlbum();
+        SubscribeRelicDraw();
         Subscribe<ReqManorCampaignOpen>(OnCampaignOpen);
         Subscribe<ReqManorCampaign>(OnCampaign);
         Subscribe<ReqManorExplore>(OnMysticRealm);
@@ -66,10 +69,18 @@ public sealed partial class ManorSystem : RuntimeSystem
     private IEnumerator UpdateManor(HomeEntity home)
     {
         var interval = new WaitForSecondsRealtime(0.25f);
+        long day = 0;
         while (home && home.IsInitialized())
         {
             var village = home.village;
             long now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+            long currentDay = HomeVillageSave.dailyDay;
+            if (day != currentDay)
+            {
+                day = currentDay;
+                RefreshRelicDay(village);
+            }
+
             UpdateCampaign(home, now);
             if (Advance(village, now))
             {
@@ -293,7 +304,8 @@ public sealed partial class ManorSystem : RuntimeSystem
     }
 
     /// <summary>Return input and cancel any outstanding load.</summary>
-    private static void CloseManor()
+    /// <param name="logout">Whether the mansion collection is also leaving the session.</param>
+    private static void CloseManor(bool logout = false)
     {
         var ui = UISystem.GetSingleton();
         bool visible = ui.TryGetWidget<UIManor>(out _);
@@ -307,6 +319,13 @@ public sealed partial class ManorSystem : RuntimeSystem
             typeof(UIManorDungeonStart),
             typeof(UIManor)
         };
+
+        if (logout)
+        {
+            Array.Resize(ref widgets, widgets.Length + 2);
+            widgets[widgets.Length - 2] = typeof(UIRelicDraw);
+            widgets[widgets.Length - 1] = typeof(UIRelicAlbum);
+        }
 
         ui.CloseWidget(widgets, immediate: true);
         if (visible)
@@ -329,6 +348,6 @@ public sealed partial class ManorSystem : RuntimeSystem
             clock = null;
         }
 
-        CloseManor();
+        CloseManor(true);
     }
 }

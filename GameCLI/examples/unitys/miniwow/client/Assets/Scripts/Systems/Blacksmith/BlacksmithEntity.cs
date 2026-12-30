@@ -682,7 +682,18 @@ public sealed partial class BlacksmithEntity : XEntity
         }
     }
 
-    /// <summary>Applies ordered worn items and statues, expanding other attributes only for a full projection.</summary>
+    /// <summary>Resolves a shared modifier key for both hero details and frozen battle inputs.</summary>
+    /// <param name="attributeId">Common attribute or a trade-specific attribute without a common definition.</param>
+    /// <returns>Attribute type used by the combat rules.</returns>
+    internal static int ModifierType(int attributeId)
+    {
+        if (Config.Excel.blacksmithAttributeConfig.TryGetValue(attributeId, out var attribute))
+            return attribute.TypeID;
+
+        return Config.Excel.relicAttributeConfig[attributeId].TypeID;
+    }
+
+    /// <summary>Applies shared bonuses, worn items and statues without building a full snapshot for health.</summary>
     /// <param name="village">State being evaluated.</param>
     /// <param name="heroId">Actual hero key.</param>
     /// <param name="level">Hero level from this state.</param>
@@ -695,6 +706,11 @@ public sealed partial class BlacksmithEntity : XEntity
     {
         var modifiers = display?.modifiers;
         var bonuses = HomeVillageEntity.AddAuraModifiers(village, modifiers);
+        int trade = Config.Excel.blacksmithHeroConfig[heroId].Trade;
+        var relics = HomeVillageEntity.AddRelicModifiers(village, trade, modifiers);
+        bonuses.flat = checked(bonuses.flat + relics.flat);
+        bonuses.percent = checked(bonuses.percent + relics.percent);
+
         (int attack, int health, int armor) values = default;
         for (int slot = 0; slot < 3; slot++)
         {
@@ -724,7 +740,6 @@ public sealed partial class BlacksmithEntity : XEntity
             }
         }
 
-        int trade = Config.Excel.blacksmithHeroConfig[heroId].Trade;
         values = HomeVillageEntity.AddStatueAttributes(village, trade, values, display == null);
         if (display != null)
         {
@@ -868,7 +883,7 @@ internal enum BlacksmithTrade
 /// <summary>Detached original-unit battle input derived from committed ownership, never a second saved truth.</summary>
 public sealed class BlacksmithAttributes
 {
-    /// <summary>Summed affix and common Aura values by original attribute ID.</summary>
+    /// <summary>Summed affix, aura and collection values by attribute ID.</summary>
     public Dictionary<int, int> modifiers
     { get; set; } = new Dictionary<int, int>();
 

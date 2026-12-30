@@ -1,0 +1,37 @@
+diff --git a/tools/relic-system/closeout/resources/RelicBundleCheck.cs b/client/Assets/Editor/RelicBundleCheck.cs
+index d066c70..aec70fe 100644
+--- a/tools/relic-system/closeout/resources/RelicBundleCheck.cs
++++ b/client/Assets/Editor/RelicBundleCheck.cs
+@@ -10,5 +10,26 @@ using UnityEngine;
+ /// <summary>Run only from the product editor in Edit Mode, never touch the label importers or player settings.</summary>
+ public static class RelicBundleCheck
+ {
++    [InitializeOnLoadMethod]
++    private static void ResumeCloseout()
++    {
++        EditorApplication.update += ResumeOnce;
++    }
++
++    private static void ResumeOnce()
++    {
++        if (EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode) return;
++        EditorApplication.update -= ResumeOnce;
++        {
++            var dir = Path.GetFullPath("Library/GameCLI/RelicSystem/bundle-check-86dda82d05a44e44940a5aa902ec2072");
++            if (!File.Exists(Path.Combine(dir, "started.txt")) || File.Exists(Path.Combine(dir, "resumed.txt"))
++                || File.Exists(Path.Combine(dir, "inputs.json")) || File.Exists(Path.Combine(dir, "result.json")))
++                return;
++            VerifyIsolation();
++            RequireFolder(dir);
++            File.WriteAllText(Path.Combine(dir, "resumed.txt"), DateTime.UtcNow.ToString("O"));
++            Run(dir);
++        }
++    }
+     /// <summary>Label inherited during the regular product configuration.</summary>
+     private const string relic = "miniwow_ui_relic";
+@@ -261,3 +282,5 @@ public static class RelicBundleCheck
+         File.Move(temp, Path.Combine(dir, "result.json"));
+     }
+ }
++
++

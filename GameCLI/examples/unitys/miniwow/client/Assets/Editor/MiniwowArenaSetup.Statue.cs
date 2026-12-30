@@ -503,6 +503,13 @@ public static partial class MiniwowArenaSetup
                 Add("mansionBadge", StatueBadge(node, 218, 5));
                 Guide(Click(node, "", "Enter"), "Main/MainPage/MansionFuncBtnsPanel/MansionFuncBtnList/0");
             }
+            else if (i == 1)
+            {
+                Add("relicLocks", At(node, "n224").gameObject);
+                Add("relicLocks", At(node, "n225").gameObject);
+                Add("relicBadge", StatueBadge(node, 218, 5));
+                Guide(Click(node, "", "Relic"), "Main/MainPage/MansionFuncBtnsPanel/MansionFuncBtnList/1");
+            }
         }
 
         var lord = StatuePage(safe, "LordMainPage", false);

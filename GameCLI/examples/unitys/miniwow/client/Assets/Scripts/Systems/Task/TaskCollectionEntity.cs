@@ -33,6 +33,13 @@ public sealed class TaskCollectionEntity : XEntity
     public int chapterId
     { get; private set; }
 
+    /// <summary>Resolve the original issued task key for the shared SQLite migration.</summary>
+    /// <returns>The legacy chapter storage key.</returns>
+    public static string ChapterStorageKey()
+    {
+        return StorageKey.For<TaskSystem, TaskCollectionEntity>(entity => entity.chapterId);
+    }
+
     /// <summary>Restores this collection only before its first chapter is installed.</summary>
     public void Restore()
     {

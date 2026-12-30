@@ -13,8 +13,7 @@ public static partial class MiniwowStore
     private static readonly string villageKey = StorageKey.For<HomeSystem, HomeEntity>(entity => entity.village);
 
     /// <summary>Legacy issued tasks key.</summary>
-    private static readonly string taskKey =
-        StorageKey.For<TaskSystem, TaskCollectionEntity>(entity => entity.chapterId);
+    private static readonly string taskKey = TaskCollectionEntity.ChapterStorageKey();
 
     /// <summary>Legacy opening key.</summary>
     private static readonly string openingKey = HomeEntity.OpeningStorageKey();
@@ -259,6 +258,9 @@ public static partial class MiniwowStore
     /// <param name="sql">Opened database.</param>
     private static void Validate(ISqlSession sql)
     {
+        if ((long)sql.Scalar("SELECT COUNT(*) FROM section WHERE name='relicDraw' AND version<>1") != 0)
+            throw new InvalidDataException("Unsupported relic collection version.");
+
         if ((long)sql.Scalar("SELECT hasVillage FROM profile") != (long)sql.Scalar("SELECT count(*) FROM village")
             || (string)sql.Scalar("PRAGMA quick_check") != "ok" || sql.Query("PRAGMA foreign_key_check").Count != 0)
             throw new InvalidDataException("SQLite integrity check failed.");

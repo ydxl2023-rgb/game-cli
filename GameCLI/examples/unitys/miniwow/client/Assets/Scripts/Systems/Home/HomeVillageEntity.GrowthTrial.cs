@@ -159,6 +159,7 @@ public sealed partial class HomeVillageEntity
         };
 
         HomeVillageSave next = null;
+        Dictionary<(ETaskConditionType kind, int parameter), int> relicCounts = null;
         foreach (int index in setting.DayIDs)
         {
             if (index > day)
@@ -169,7 +170,29 @@ public sealed partial class HomeVillageEntity
                 var row = Excel.taskConfig[id];
                 var task = new TaskEntity(row);
                 long value = 0;
-                if (saved.reached.Contains(id))
+                bool relicLevel = row.TaskConditionType == ETaskConditionType.HaveRelicLevelNumber;
+                if (relicLevel || row.TaskConditionType == ETaskConditionType.HaveRelicQualityNumber)
+                {
+                    relicCounts ??= new Dictionary<(ETaskConditionType, int), int>();
+                    var key = (row.TaskConditionType, row.Param1);
+                    if (!relicCounts.TryGetValue(key, out int count))
+                    {
+                        count = state.relicDraw?.CountOwned(relicLevel, row.Param1) ?? 0;
+                        relicCounts.Add(key, count);
+                    }
+
+                    value = count;
+                    bool met = count >= row.FinishValue;
+                    if (seconds > 0 && !saved.tasks.ContainsKey(id) && saved.reached.Contains(id) != met)
+                    {
+                        next ??= Candidate(VillageWrite.Trial);
+                        if (met)
+                            next.growthTrial.reached.Add(id);
+                        else
+                            next.growthTrial.reached.Remove(id);
+                    }
+                }
+                else if (saved.reached.Contains(id))
                     value = row.FinishValue;
                 else if (IsAnyManorGather(row) || (row.TaskConditionShape == ETaskConditionShape.EmptyCondition
                     && row.TaskConditionType != ETaskConditionType.ManorReachLevel

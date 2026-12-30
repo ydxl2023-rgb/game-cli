@@ -12376,6 +12376,1431 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext412820 = 1919410532;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-7910001-Context-4489-2-0
+        /// 创世者圆盘
+        /// </summary>
+        public const int LGCommonTextContext448920 = 18919675;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8060001-Context-4490-2-0
+        /// 创世者圆盘碎片
+        /// </summary>
+        public const int LGCommonTextContext449020 = 2083709686;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7910002-Context-4491-2-0
+        /// 巨龙之魂
+        /// </summary>
+        public const int LGCommonTextContext449120 = 2131504377;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8060002-Context-4492-2-0
+        /// 巨龙之魂碎片
+        /// </summary>
+        public const int LGCommonTextContext449220 = 1686332391;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7910003-Context-4493-2-0
+        /// 月神之泪
+        /// </summary>
+        public const int LGCommonTextContext449320 = 1091618790;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8060003-Context-4494-2-0
+        /// 月神之泪碎片
+        /// </summary>
+        public const int LGCommonTextContext449420 = 1802138028;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7910004-Context-4495-2-0
+        /// 山王铸魂炉
+        /// </summary>
+        public const int LGCommonTextContext449520 = 563417227;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8060004-Context-4496-2-0
+        /// 山王铸魂炉碎片
+        /// </summary>
+        public const int LGCommonTextContext449620 = 344682489;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7910005-Context-4497-2-0
+        /// 天神神龛
+        /// </summary>
+        public const int LGCommonTextContext449720 = 1492074652;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8060005-Context-4498-2-0
+        /// 天神神龛碎片
+        /// </summary>
+        public const int LGCommonTextContext449820 = 700079474;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7910006-Context-4499-2-0
+        /// 元素王座
+        /// </summary>
+        public const int LGCommonTextContext449920 = 1611332421;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8060006-Context-4500-2-0
+        /// 元素王座碎片
+        /// </summary>
+        public const int LGCommonTextContext450020 = 1808844655;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7910007-Context-4501-2-0
+        /// 大地守护之鳞
+        /// </summary>
+        public const int LGCommonTextContext450120 = 542838170;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8060007-Context-4502-2-0
+        /// 大地守护之鳞碎片
+        /// </summary>
+        public const int LGCommonTextContext450220 = 433165832;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7910008-Context-4503-2-0
+        /// 守护者之钥
+        /// </summary>
+        public const int LGCommonTextContext450320 = 1403117871;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8060008-Context-4504-2-0
+        /// 守护者之钥碎片
+        /// </summary>
+        public const int LGCommonTextContext450420 = 1549834133;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7910009-Context-4505-2-0
+        /// 弑君者毒瓶
+        /// </summary>
+        public const int LGCommonTextContext450520 = 331957764;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8060009-Context-4506-2-0
+        /// 弑君者毒瓶碎片
+        /// </summary>
+        public const int LGCommonTextContext450620 = 83799090;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7910010-Context-4507-2-0
+        /// 祈福圣杖
+        /// </summary>
+        public const int LGCommonTextContext450720 = 1869516544;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8060010-Context-4508-2-0
+        /// 祈福圣杖碎片
+        /// </summary>
+        public const int LGCommonTextContext450820 = 1336914862;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7910011-Context-4509-2-0
+        /// 黑暗帝国之刃
+        /// </summary>
+        public const int LGCommonTextContext450920 = 1658873567;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8060011-Context-4510-2-0
+        /// 黑暗帝国之刃碎片
+        /// </summary>
+        public const int LGCommonTextContext451020 = 1019842898;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7910012-Context-4511-2-0
+        /// 塑世者之锤
+        /// </summary>
+        public const int LGCommonTextContext451120 = 1550635997;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8060012-Context-4512-2-0
+        /// 塑世者之锤碎片
+        /// </summary>
+        public const int LGCommonTextContext451220 = 1108990659;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7920001-Context-4513-2-0
+        /// 银誓骑士圣契
+        /// </summary>
+        public const int LGCommonTextContext451320 = 1976753868;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8070001-Context-4514-2-0
+        /// 银誓骑士圣契碎片
+        /// </summary>
+        public const int LGCommonTextContext451420 = 2058218544;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7920002-Context-4515-2-0
+        /// 雄狮王旗
+        /// </summary>
+        public const int LGCommonTextContext451520 = 35584085;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8070002-Context-4516-2-0
+        /// 雄狮王旗碎片
+        /// </summary>
+        public const int LGCommonTextContext451620 = 2015446601;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7920003-Context-4517-2-0
+        /// 失落王朝之冠
+        /// </summary>
+        public const int LGCommonTextContext451720 = 468839654;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8070003-Context-4518-2-0
+        /// 失落王朝之冠碎片
+        /// </summary>
+        public const int LGCommonTextContext451820 = 1278243078;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7920004-Context-4519-2-0
+        /// 月神镰刀
+        /// </summary>
+        public const int LGCommonTextContext451920 = 566548995;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8070004-Context-4520-2-0
+        /// 月神镰刀碎片
+        /// </summary>
+        public const int LGCommonTextContext452020 = 1270719582;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7920005-Context-4521-2-0
+        /// 永恒之井
+        /// </summary>
+        public const int LGCommonTextContext452120 = 194647441;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8070005-Context-4522-2-0
+        /// 永恒之井碎片
+        /// </summary>
+        public const int LGCommonTextContext452220 = 459219829;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7920006-Context-4523-2-0
+        /// 神谕者水晶
+        /// </summary>
+        public const int LGCommonTextContext452320 = 1374650500;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8070006-Context-4524-2-0
+        /// 神谕者水晶碎片
+        /// </summary>
+        public const int LGCommonTextContext452420 = 199429776;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7920007-Context-4525-2-0
+        /// 赤刃部族战旗
+        /// </summary>
+        public const int LGCommonTextContext452520 = 1750293363;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8070007-Context-4526-2-0
+        /// 赤刃部族战旗碎片
+        /// </summary>
+        public const int LGCommonTextContext452620 = 1251475587;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7920008-Context-4527-2-0
+        /// 先祖之矛
+        /// </summary>
+        public const int LGCommonTextContext452720 = 1565237210;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8070008-Context-4528-2-0
+        /// 先祖之矛碎片
+        /// </summary>
+        public const int LGCommonTextContext452820 = 644600122;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7920009-Context-4529-2-0
+        /// 巫王瘟疫釜
+        /// </summary>
+        public const int LGCommonTextContext452920 = 761807725;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8070009-Context-4530-2-0
+        /// 巫王瘟疫釜碎片
+        /// </summary>
+        public const int LGCommonTextContext453020 = 1138666510;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7920010-Context-4531-2-0
+        /// 辉日圣井
+        /// </summary>
+        public const int LGCommonTextContext453120 = 532733334;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8070010-Context-4532-2-0
+        /// 辉日圣井碎片
+        /// </summary>
+        public const int LGCommonTextContext453220 = 1958533322;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7920011-Context-4533-2-0
+        /// 巫毒面具
+        /// </summary>
+        public const int LGCommonTextContext453320 = 1578019745;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8070011-Context-4534-2-0
+        /// 巫毒面具碎片
+        /// </summary>
+        public const int LGCommonTextContext453420 = 1281375377;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7920012-Context-4535-2-0
+        /// 符文石图腾
+        /// </summary>
+        public const int LGCommonTextContext453520 = 1791832028;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8070012-Context-4536-2-0
+        /// 符文石图腾碎片
+        /// </summary>
+        public const int LGCommonTextContext453620 = 1397261788;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7920013-Context-4537-2-0
+        /// 管家幸运怀表
+        /// </summary>
+        public const int LGCommonTextContext453720 = 668426075;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8070013-Context-4538-2-0
+        /// 管家幸运怀表碎片
+        /// </summary>
+        public const int LGCommonTextContext453820 = 1678356255;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7920014-Context-4539-2-0
+        /// 龙筋箭袋
+        /// </summary>
+        public const int LGCommonTextContext453920 = 508178266;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8070014-Context-4540-2-0
+        /// 龙筋箭袋碎片
+        /// </summary>
+        public const int LGCommonTextContext454020 = 1006934451;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7920015-Context-4541-2-0
+        /// 弑王者密信
+        /// </summary>
+        public const int LGCommonTextContext454120 = 191473268;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8070015-Context-4542-2-0
+        /// 弑王者密信碎片
+        /// </summary>
+        public const int LGCommonTextContext454220 = 1654421476;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7920016-Context-4543-2-0
+        /// 大贤者指环
+        /// </summary>
+        public const int LGCommonTextContext454320 = 1571651661;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8070016-Context-4544-2-0
+        /// 大贤者指环碎片
+        /// </summary>
+        public const int LGCommonTextContext454420 = 72302773;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7920017-Context-4545-2-0
+        /// 晨曦骑士徽章
+        /// </summary>
+        public const int LGCommonTextContext454520 = 1828087678;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8070017-Context-4546-2-0
+        /// 晨曦骑士徽章碎片
+        /// </summary>
+        public const int LGCommonTextContext454620 = 156114410;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7920018-Context-4547-2-0
+        /// 雷霆禁卫臂铠
+        /// </summary>
+        public const int LGCommonTextContext454720 = 1798900715;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8070018-Context-4548-2-0
+        /// 雷霆禁卫臂铠碎片
+        /// </summary>
+        public const int LGCommonTextContext454820 = 1172723719;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7920019-Context-4549-2-0
+        /// 猎王捕兽夹
+        /// </summary>
+        public const int LGCommonTextContext454920 = 426751072;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8070019-Context-4550-2-0
+        /// 猎王捕兽夹碎片
+        /// </summary>
+        public const int LGCommonTextContext455020 = 1395943771;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7920020-Context-4551-2-0
+        /// 影王淬毒针
+        /// </summary>
+        public const int LGCommonTextContext455120 = 1823220165;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8070020-Context-4552-2-0
+        /// 影王淬毒针碎片
+        /// </summary>
+        public const int LGCommonTextContext455220 = 1166098629;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7920021-Context-4553-2-0
+        /// 七贤封魔锁
+        /// </summary>
+        public const int LGCommonTextContext455320 = 544429158;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8070021-Context-4554-2-0
+        /// 七贤封魔锁碎片
+        /// </summary>
+        public const int LGCommonTextContext455420 = 406059330;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7920022-Context-4555-2-0
+        /// 殉道者圣水
+        /// </summary>
+        public const int LGCommonTextContext455520 = 84777279;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8070022-Context-4556-2-0
+        /// 殉道者圣水碎片
+        /// </summary>
+        public const int LGCommonTextContext455620 = 1167128419;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7920023-Context-4557-2-0
+        /// 裂城者战锤
+        /// </summary>
+        public const int LGCommonTextContext455720 = 1629136556;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8070023-Context-4558-2-0
+        /// 裂城者战锤碎片
+        /// </summary>
+        public const int LGCommonTextContext455820 = 1783109692;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7920024-Context-4559-2-0
+        /// 兽王缰绳
+        /// </summary>
+        public const int LGCommonTextContext455920 = 1452924761;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8070024-Context-4560-2-0
+        /// 兽王缰绳碎片
+        /// </summary>
+        public const int LGCommonTextContext456020 = 1216206540;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7930001-Context-4561-2-0
+        /// 盾战号角
+        /// </summary>
+        public const int LGCommonTextContext456120 = 695183948;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8080001-Context-4562-2-0
+        /// 盾战号角碎片
+        /// </summary>
+        public const int LGCommonTextContext456220 = 1227395750;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7930003-Context-4563-2-0
+        /// 猎人号角
+        /// </summary>
+        public const int LGCommonTextContext456320 = 932100268;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8080003-Context-4564-2-0
+        /// 猎人号角碎片
+        /// </summary>
+        public const int LGCommonTextContext456420 = 1442101310;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7930004-Context-4565-2-0
+        /// 盗贼号角
+        /// </summary>
+        public const int LGCommonTextContext456520 = 457323881;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8080004-Context-4566-2-0
+        /// 盗贼号角碎片
+        /// </summary>
+        public const int LGCommonTextContext456620 = 1051693715;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7930005-Context-4567-2-0
+        /// 法师号角
+        /// </summary>
+        public const int LGCommonTextContext456720 = 1072914650;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8080005-Context-4568-2-0
+        /// 法师号角碎片
+        /// </summary>
+        public const int LGCommonTextContext456820 = 299793012;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7930006-Context-4569-2-0
+        /// 牧师号角
+        /// </summary>
+        public const int LGCommonTextContext456920 = 589582427;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8080006-Context-4570-2-0
+        /// 牧师号角碎片
+        /// </summary>
+        public const int LGCommonTextContext457020 = 1200472986;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7930007-Context-4571-2-0
+        /// 盗贼烟雾弹
+        /// </summary>
+        public const int LGCommonTextContext457120 = 1273710631;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8080007-Context-4572-2-0
+        /// 盗贼烟雾弹碎片
+        /// </summary>
+        public const int LGCommonTextContext457220 = 861672001;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7930008-Context-4573-2-0
+        /// 法师魔杖
+        /// </summary>
+        public const int LGCommonTextContext457320 = 725396206;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8080008-Context-4574-2-0
+        /// 法师魔杖碎片
+        /// </summary>
+        public const int LGCommonTextContext457420 = 1134567600;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7930009-Context-4575-2-0
+        /// 牧师念珠
+        /// </summary>
+        public const int LGCommonTextContext457520 = 752757801;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8080009-Context-4576-2-0
+        /// 牧师念珠碎片
+        /// </summary>
+        public const int LGCommonTextContext457620 = 362005379;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7930010-Context-4577-2-0
+        /// 法师卷轴
+        /// </summary>
+        public const int LGCommonTextContext457720 = 2130892989;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8080010-Context-4578-2-0
+        /// 法师卷轴碎片
+        /// </summary>
+        public const int LGCommonTextContext457820 = 2078068327;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7930011-Context-4579-2-0
+        /// 牧师圣烛
+        /// </summary>
+        public const int LGCommonTextContext457920 = 108355838;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8080011-Context-4580-2-0
+        /// 牧师圣烛碎片
+        /// </summary>
+        public const int LGCommonTextContext458020 = 2121217117;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7900001-Context-4581-2-0
+        /// 万灵号角
+        /// </summary>
+        public const int LGCommonTextContext458120 = 1814490749;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7900002-Context-4582-2-0
+        /// 百兽号角
+        /// </summary>
+        public const int LGCommonTextContext458220 = 1390854395;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7900003-Context-4583-2-0
+        /// 战争图腾
+        /// </summary>
+        public const int LGCommonTextContext458320 = 1969470273;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7900004-Context-4584-2-0
+        /// 神谕权杖
+        /// </summary>
+        public const int LGCommonTextContext458420 = 132815899;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7900005-Context-4585-2-0
+        /// 永恒王冠
+        /// </summary>
+        public const int LGCommonTextContext458520 = 1074510917;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7900006-Context-4586-2-0
+        /// 星辰徽记
+        /// </summary>
+        public const int LGCommonTextContext458620 = 1463172603;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7900007-Context-4587-2-0
+        /// 圣战裁决
+        /// </summary>
+        public const int LGCommonTextContext458720 = 1808269201;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7900008-Context-4588-2-0
+        /// 远古守护
+        /// </summary>
+        public const int LGCommonTextContext458820 = 2007446635;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7900009-Context-4589-2-0
+        /// 兽王战鼓
+        /// </summary>
+        public const int LGCommonTextContext458920 = 835133709;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7900010-Context-4590-2-0
+        /// 山王壁垒
+        /// </summary>
+        public const int LGCommonTextContext459020 = 782455149;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7900011-Context-4591-2-0
+        /// 奥术洪流
+        /// </summary>
+        public const int LGCommonTextContext459120 = 13958607;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7900012-Context-4592-2-0
+        /// 虚空低语
+        /// </summary>
+        public const int LGCommonTextContext459220 = 1766078909;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7900013-Context-4593-2-0
+        /// 天灾王座
+        /// </summary>
+        public const int LGCommonTextContext459320 = 627559387;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7900014-Context-4594-2-0
+        /// 龙魂之息
+        /// </summary>
+        public const int LGCommonTextContext459420 = 691943269;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7900015-Context-4595-2-0
+        /// 万世之柱
+        /// </summary>
+        public const int LGCommonTextContext459520 = 1777868023;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8090006-Context-4597-2-0
+        /// 稀有圣骸残片
+        /// </summary>
+        public const int LGCommonTextContext459720 = 1223935856;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8090007-Context-4598-2-0
+        /// 史诗圣骸残片
+        /// </summary>
+        public const int LGCommonTextContext459820 = 275406332;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-8090008-Context-4599-2-0
+        /// 传说圣骸残片
+        /// </summary>
+        public const int LGCommonTextContext459920 = 1694758280;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7950000-Context-4600-2-0
+        /// 完成主线32-13且开服第2天解锁
+        /// </summary>
+        public const int LGCommonTextContext460020 = 688460755;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7960000-Context-4601-2-0
+        /// 龙王密藏
+        /// </summary>
+        public const int LGCommonTextContext460120 = 1015399487;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7960001-Context-4602-2-0
+        /// 泰坦遗珍
+        /// </summary>
+        public const int LGCommonTextContext460220 = 1869376903;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7960002-Context-4603-2-0
+        /// 本次免费
+        /// </summary>
+        public const int LGCommonTextContext460320 = 1576434607;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7960003-Context-4604-2-0
+        /// 探索1次
+        /// </summary>
+        public const int LGCommonTextContext460420 = 1950740887;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7960004-Context-4605-2-0
+        /// 探索10次
+        /// </summary>
+        public const int LGCommonTextContext460520 = 15100239;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7960005-Context-4606-2-0
+        /// 藏品卷轴不足
+        /// </summary>
+        public const int LGCommonTextContext460620 = 647364247;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7960006-Context-4607-2-0
+        /// 开服第{0}天开启
+        /// </summary>
+        public const int LGCommonTextContext460720 = 1109173951;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7960007-Context-4608-2-0
+        /// 探索状态已更新，请重新确认
+        /// </summary>
+        public const int LGCommonTextContext460820 = 1763441607;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7960008-Context-4609-2-0
+        /// 探索动画加载失败，请重试
+        /// </summary>
+        public const int LGCommonTextContext460920 = 712709055;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7960009-Context-4610-2-0
+        /// 概率公示
+        /// </summary>
+        public const int LGCommonTextContext461020 = 872711576;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7960010-Context-4611-2-0
+        /// 稀有藏品
+        /// </summary>
+        public const int LGCommonTextContext461120 = 1852816181;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7960011-Context-4612-2-0
+        /// 史诗藏品
+        /// </summary>
+        public const int LGCommonTextContext461220 = 1099529201;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7960012-Context-4613-2-0
+        /// 传说藏品
+        /// </summary>
+        public const int LGCommonTextContext461320 = 918108541;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7960013-Context-4614-2-0
+        /// 本体：{0:F2}%　碎片：{1:F2}%
+        /// </summary>
+        public const int LGCommonTextContext461420 = 936599321;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7960014-Context-4615-2-0
+        /// 传说共鸣石
+        /// </summary>
+        public const int LGCommonTextContext461520 = 805950109;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7960018-Context-4619-2-0
+        /// 本池按实际总权重 {0} 计算。每个藏品下方依次显示本体和碎片的实际概率。重复本体按合成所需数量转化为碎片。
+        /// </summary>
+        public const int LGCommonTextContext461920 = 2041548917;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7960019-Context-4620-2-0
+        /// 转化
+        /// </summary>
+        public const int LGCommonTextContext462020 = 1496561804;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7960020-Context-4621-2-0
+        /// 碎片
+        /// </summary>
+        public const int LGCommonTextContext462120 = 1059276419;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7960021-Context-4622-2-0
+        /// 共鸣石及升星石
+        /// </summary>
+        public const int LGCommonTextContext462220 = 1708996515;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7960025-Context-4626-2-0
+        /// 跳过动画
+        /// </summary>
+        public const int LGCommonTextContext462620 = 873300571;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7960026-Context-4627-2-0
+        /// 藏品探索
+        /// </summary>
+        public const int LGCommonTextContext462720 = 123533347;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7960027-Context-4628-2-0
+        /// 未开启
+        /// </summary>
+        public const int LGCommonTextContext462820 = 1516993147;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7960028-Context-4629-2-0
+        /// 基础效果
+        /// </summary>
+        public const int LGCommonTextContext462920 = 491885475;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7960030-Context-4631-2-0
+        /// 已寻找到的圣物会自动转化为碎片
+        /// </summary>
+        public const int LGCommonTextContext463120 = 395637301;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7960031-Context-4632-2-0
+        /// 获得藏品
+        /// </summary>
+        public const int LGCommonTextContext463220 = 327575321;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970000-Context-4633-2-0
+        /// 藏品
+        /// </summary>
+        public const int LGCommonTextContext463320 = 696637487;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970001-Context-4634-2-0
+        /// 1.收集藏品可获得战斗属性加成；
+        /// 2.藏品共鸣：通过消耗共鸣石激发藏品的能力，提升属性
+        /// 3.藏品升星：通过圣骸碎片、藏品碎片、升星石来提升藏品星级，使藏品更加强大，增加属性；
+        /// </summary>
+        public const int LGCommonTextContext463420 = 1563021799;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970003-Context-4636-2-0
+        /// 共鸣
+        /// </summary>
+        public const int LGCommonTextContext463620 = 1550193971;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970007-Context-4640-2-0
+        /// 星级属性
+        /// </summary>
+        public const int LGCommonTextContext464020 = 1326905850;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970008-Context-4641-2-0
+        /// 共鸣可提升
+        /// </summary>
+        public const int LGCommonTextContext464120 = 90775894;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970009-Context-4642-2-0
+        /// 升星可提升
+        /// </summary>
+        public const int LGCommonTextContext464220 = 1322076390;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970010-Context-4643-2-0
+        /// 星级效果
+        /// </summary>
+        public const int LGCommonTextContext464320 = 1261055891;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970011-Context-4644-2-0
+        /// 共鸣条件: 解锁地图{0}
+        /// </summary>
+        public const int LGCommonTextContext464420 = 1294205579;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970012-Context-4645-2-0
+        /// 暂无可升星的藏品
+        /// </summary>
+        public const int LGCommonTextContext464520 = 1291945679;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970014-Context-4647-2-0
+        /// 当前无法操作
+        /// </summary>
+        public const int LGCommonTextContext464720 = 819902163;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970015-Context-4648-2-0
+        /// 是否花费&lt;color=#d06201&gt;{0}x{1}&lt;/color&gt;重置圣物等级？
+        /// 重置后会返还所有升级材料。
+        /// </summary>
+        public const int LGCommonTextContext464820 = 4254971;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970017-Context-4650-2-0
+        /// 重置冷却时间: {0}
+        /// </summary>
+        public const int LGCommonTextContext465020 = 266372664;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970018-Context-4651-2-0
+        /// 未解锁
+        /// </summary>
+        public const int LGCommonTextContext465120 = 38085008;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970020-Context-4653-2-0
+        /// 材料转换
+        /// </summary>
+        public const int LGCommonTextContext465320 = 557011315;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970024-Context-4657-2-0
+        /// 已拥有
+        /// </summary>
+        public const int LGCommonTextContext465720 = 169619723;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970025-Context-4658-2-0
+        /// 图鉴
+        /// </summary>
+        public const int LGCommonTextContext465820 = 595493307;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970026-Context-4659-2-0
+        /// 可升星
+        /// </summary>
+        public const int LGCommonTextContext465920 = 860595255;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970027-Context-4660-2-0
+        /// 探索
+        /// </summary>
+        public const int LGCommonTextContext466020 = 956287938;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970028-Context-4661-2-0
+        /// 套装
+        /// </summary>
+        public const int LGCommonTextContext466120 = 221469910;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970032-Context-4665-2-0
+        /// 一键添加
+        /// </summary>
+        public const int LGCommonTextContext466520 = 2120451331;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970036-Context-4669-2-0
+        /// 提示
+        /// </summary>
+        public const int LGCommonTextContext466920 = 1802258083;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970038-Context-4671-2-0
+        /// 对应品质的圣物在满星之后，多余的碎片可以作为材料
+        /// </summary>
+        public const int LGCommonTextContext467120 = 537520980;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970039-Context-4672-2-0
+        /// 套装效果
+        /// </summary>
+        public const int LGCommonTextContext467220 = 693152312;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970041-Context-4674-2-0
+        /// 转换
+        /// </summary>
+        public const int LGCommonTextContext467420 = 1171719039;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7971010-Context-4675-2-0
+        /// 全部解锁：攻防血加成+2%
+        /// </summary>
+        public const int LGCommonTextContext467520 = 1531227629;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7971011-Context-4676-2-0
+        /// 全部达到1星：攻防血加成+4%
+        /// </summary>
+        public const int LGCommonTextContext467620 = 1496647809;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7971012-Context-4677-2-0
+        /// 全部达到2星：攻防血加成+6%
+        /// </summary>
+        public const int LGCommonTextContext467720 = 528145573;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7971013-Context-4678-2-0
+        /// 全部达到3星：攻防血加成+8%
+        /// </summary>
+        public const int LGCommonTextContext467820 = 1417294745;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7971014-Context-4679-2-0
+        /// 全部达到4星：攻防血加成+10%
+        /// </summary>
+        public const int LGCommonTextContext467920 = 97073093;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7971015-Context-4680-2-0
+        /// 全部达到5星：攻防血加成+12%
+        /// </summary>
+        public const int LGCommonTextContext468020 = 2035147648;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7971030-Context-4687-2-0
+        /// 全部解锁：攻防血加成+4%
+        /// </summary>
+        public const int LGCommonTextContext468720 = 2002018702;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7971031-Context-4688-2-0
+        /// 全部达到1星：攻防血加成+8%
+        /// </summary>
+        public const int LGCommonTextContext468820 = 512133766;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7971032-Context-4689-2-0
+        /// 全部达到2星：攻防血加成+12%
+        /// </summary>
+        public const int LGCommonTextContext468920 = 144462062;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7971033-Context-4690-2-0
+        /// 全部达到3星：攻防血加成+16%
+        /// </summary>
+        public const int LGCommonTextContext469020 = 1804937157;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7971034-Context-4691-2-0
+        /// 全部达到4星：攻防血加成+20%
+        /// </summary>
+        public const int LGCommonTextContext469120 = 1609008833;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7971035-Context-4692-2-0
+        /// 全部达到5星：攻防血加成+24%
+        /// </summary>
+        public const int LGCommonTextContext469220 = 1315864365;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7971070-Context-4711-2-0
+        /// 全部解锁：最终伤害加成+3%
+        /// </summary>
+        public const int LGCommonTextContext471120 = 960278098;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7971071-Context-4712-2-0
+        /// 全部达到1星：最终伤害加成+6%
+        /// </summary>
+        public const int LGCommonTextContext471220 = 848268918;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7971072-Context-4713-2-0
+        /// 全部达到2星：最终伤害加成+9%
+        /// </summary>
+        public const int LGCommonTextContext471320 = 1868658090;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7971073-Context-4714-2-0
+        /// 全部达到3星：最终伤害加成+12%
+        /// </summary>
+        public const int LGCommonTextContext471420 = 1746287998;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7971074-Context-4715-2-0
+        /// 全部达到4星：最终伤害加成+15%
+        /// </summary>
+        public const int LGCommonTextContext471520 = 1228670834;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7971075-Context-4716-2-0
+        /// 全部达到5星：最终伤害加成+18%
+        /// </summary>
+        public const int LGCommonTextContext471620 = 1347728158;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7971080-Context-4717-2-0
+        /// 全部解锁：最终伤害减免+3%
+        /// </summary>
+        public const int LGCommonTextContext471720 = 791547933;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7971081-Context-4718-2-0
+        /// 全部达到1星：最终伤害减免+6%
+        /// </summary>
+        public const int LGCommonTextContext471820 = 1371593901;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7971082-Context-4719-2-0
+        /// 全部达到2星：最终伤害减免+9%
+        /// </summary>
+        public const int LGCommonTextContext471920 = 1762653037;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7971083-Context-4720-2-0
+        /// 全部达到3星：最终伤害减免+12%
+        /// </summary>
+        public const int LGCommonTextContext472020 = 1469331152;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7971084-Context-4721-2-0
+        /// 全部达到4星：最终伤害减免+15%
+        /// </summary>
+        public const int LGCommonTextContext472120 = 1816063296;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7971085-Context-4722-2-0
+        /// 全部达到5星：最终伤害减免+18%
+        /// </summary>
+        public const int LGCommonTextContext472220 = 582714848;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7974105-Context-4775-2-0
+        /// 暴击率加成
+        /// </summary>
+        public const int LGCommonTextContext477520 = 563916626;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7975300-Context-4785-2-0
+        /// 盾战攻击
+        /// </summary>
+        public const int LGCommonTextContext478520 = 211252413;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7975301-Context-4786-2-0
+        /// 盾战生命
+        /// </summary>
+        public const int LGCommonTextContext478620 = 460792565;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7975307-Context-4787-2-0
+        /// 盾战护甲
+        /// </summary>
+        public const int LGCommonTextContext478720 = 2073379672;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7975316-Context-4788-2-0
+        /// 盾战抗暴率加成
+        /// </summary>
+        public const int LGCommonTextContext478820 = 301616015;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7975317-Context-4789-2-0
+        /// 盾战暴击伤害减免
+        /// </summary>
+        public const int LGCommonTextContext478920 = 280120485;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7975318-Context-4790-2-0
+        /// 盾战反击率
+        /// </summary>
+        public const int LGCommonTextContext479020 = 1938002788;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7975320-Context-4791-2-0
+        /// 盾战反击伤害加成
+        /// </summary>
+        public const int LGCommonTextContext479120 = 1241880194;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7975321-Context-4792-2-0
+        /// 盾战反击伤害减免
+        /// </summary>
+        public const int LGCommonTextContext479220 = 1744186758;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7975325-Context-4793-2-0
+        /// 盾战连击伤害减免
+        /// </summary>
+        public const int LGCommonTextContext479320 = 1007491629;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7975400-Context-4794-2-0
+        /// 牧师攻击
+        /// </summary>
+        public const int LGCommonTextContext479420 = 490480508;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7975401-Context-4795-2-0
+        /// 牧师生命
+        /// </summary>
+        public const int LGCommonTextContext479520 = 1794202846;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7975407-Context-4796-2-0
+        /// 牧师护甲
+        /// </summary>
+        public const int LGCommonTextContext479620 = 1890615269;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7975417-Context-4797-2-0
+        /// 牧师暴击伤害减免
+        /// </summary>
+        public const int LGCommonTextContext479720 = 75760505;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7975425-Context-4798-2-0
+        /// 牧师连击伤害减免
+        /// </summary>
+        public const int LGCommonTextContext479820 = 1076662163;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7975446-Context-4799-2-0
+        /// 牧师治疗加成
+        /// </summary>
+        public const int LGCommonTextContext479920 = 1062662221;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7975451-Context-4800-2-0
+        /// 牧师技能格挡
+        /// </summary>
+        public const int LGCommonTextContext480020 = 567513586;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7975504-Context-4802-2-0
+        /// 法师命中率加成
+        /// </summary>
+        public const int LGCommonTextContext480220 = 164714507;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7975525-Context-4804-2-0
+        /// 法师连击伤害减免
+        /// </summary>
+        public const int LGCommonTextContext480420 = 1771342138;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7975530-Context-4805-2-0
+        /// 法师技能伤害加成
+        /// </summary>
+        public const int LGCommonTextContext480520 = 1532096403;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7975533-Context-4806-2-0
+        /// 法师普攻伤害加成
+        /// </summary>
+        public const int LGCommonTextContext480620 = 343561225;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7975548-Context-4807-2-0
+        /// 法师普攻破防
+        /// </summary>
+        public const int LGCommonTextContext480720 = 401299484;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7975550-Context-4808-2-0
+        /// 法师技能破防
+        /// </summary>
+        public const int LGCommonTextContext480820 = 1839422526;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7975600-Context-4809-2-0
+        /// 猎人攻击
+        /// </summary>
+        public const int LGCommonTextContext480920 = 354638089;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7975601-Context-4810-2-0
+        /// 猎人生命
+        /// </summary>
+        public const int LGCommonTextContext481020 = 539325406;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7975605-Context-4811-2-0
+        /// 猎人暴击率加成
+        /// </summary>
+        public const int LGCommonTextContext481120 = 111780157;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7975607-Context-4812-2-0
+        /// 猎人护甲
+        /// </summary>
+        public const int LGCommonTextContext481220 = 1901116682;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7975611-Context-4813-2-0
+        /// 猎人暴击伤害加成
+        /// </summary>
+        public const int LGCommonTextContext481320 = 1664561456;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7975620-Context-4814-2-0
+        /// 猎人反击伤害加成
+        /// </summary>
+        public const int LGCommonTextContext481420 = 1983025265;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7975621-Context-4815-2-0
+        /// 猎人反击伤害减免
+        /// </summary>
+        public const int LGCommonTextContext481520 = 334063487;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7975624-Context-4816-2-0
+        /// 猎人连击伤害加成
+        /// </summary>
+        public const int LGCommonTextContext481620 = 328853663;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7975625-Context-4817-2-0
+        /// 猎人连击伤害减免
+        /// </summary>
+        public const int LGCommonTextContext481720 = 2050188521;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7975648-Context-4818-2-0
+        /// 猎人普攻破防
+        /// </summary>
+        public const int LGCommonTextContext481820 = 76092287;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7975651-Context-4819-2-0
+        /// 猎人技能格挡
+        /// </summary>
+        public const int LGCommonTextContext481920 = 1528336466;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7975701-Context-4820-2-0
+        /// 盗贼生命
+        /// </summary>
+        public const int LGCommonTextContext482020 = 1214046812;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7975705-Context-4821-2-0
+        /// 盗贼暴击率加成
+        /// </summary>
+        public const int LGCommonTextContext482120 = 1434004075;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7975707-Context-4822-2-0
+        /// 盗贼护甲
+        /// </summary>
+        public const int LGCommonTextContext482220 = 1388660760;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7975711-Context-4823-2-0
+        /// 盗贼暴击伤害加成
+        /// </summary>
+        public const int LGCommonTextContext482320 = 2072061922;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7975719-Context-4824-2-0
+        /// 盗贼反击抵抗
+        /// </summary>
+        public const int LGCommonTextContext482420 = 1748646435;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7975733-Context-4825-2-0
+        /// 盗贼普攻伤害加成
+        /// </summary>
+        public const int LGCommonTextContext482520 = 860582056;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7975748-Context-4826-2-0
+        /// 盗贼普攻破防
+        /// </summary>
+        public const int LGCommonTextContext482620 = 405899131;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7975749-Context-4827-2-0
+        /// 盗贼普攻格挡
+        /// </summary>
+        public const int LGCommonTextContext482720 = 1865682573;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970101-Context-4833-2-0
+        /// 拥有: {0}
+        /// </summary>
+        public const int LGCommonTextContext483320 = 1367740109;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970103-Context-4835-2-0
+        /// 道具充足，无需转化
+        /// </summary>
+        public const int LGCommonTextContext483520 = 566687353;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970105-Context-4837-2-0
+        /// 请选择合成数量
+        /// </summary>
+        public const int LGCommonTextContext483720 = 485506021;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970106-Context-4838-2-0
+        /// 数量
+        /// </summary>
+        public const int LGCommonTextContext483820 = 1144337899;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970112-Context-4844-2-0
+        /// {0}星
+        /// </summary>
+        public const int LGCommonTextContext484420 = 1011445335;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970303-Context-4848-2-0
+        /// 传说藏品创世者圆盘的碎片，可用于该藏品升星。
+        /// </summary>
+        public const int LGCommonTextContext484820 = 528140055;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970305-Context-4850-2-0
+        /// 传说藏品巨龙之魂的碎片，可用于该藏品升星。
+        /// </summary>
+        public const int LGCommonTextContext485020 = 876340336;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970307-Context-4852-2-0
+        /// 传说藏品月神之泪的碎片，可用于该藏品升星。
+        /// </summary>
+        public const int LGCommonTextContext485220 = 99483536;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970309-Context-4854-2-0
+        /// 传说藏品山王铸魂炉的碎片，可用于该藏品升星。
+        /// </summary>
+        public const int LGCommonTextContext485420 = 421128488;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970311-Context-4856-2-0
+        /// 传说藏品天神神龛的碎片，可用于该藏品升星。
+        /// </summary>
+        public const int LGCommonTextContext485620 = 1428981121;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970313-Context-4858-2-0
+        /// 传说藏品元素王座的碎片，可用于该藏品升星。
+        /// </summary>
+        public const int LGCommonTextContext485820 = 2112187249;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970315-Context-4860-2-0
+        /// 传说藏品大地守护之鳞的碎片，可用于该藏品升星。
+        /// </summary>
+        public const int LGCommonTextContext486020 = 411683060;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970317-Context-4862-2-0
+        /// 传说藏品守护者之钥的碎片，可用于该藏品升星。
+        /// </summary>
+        public const int LGCommonTextContext486220 = 1818973636;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970319-Context-4864-2-0
+        /// 传说藏品弑君者毒瓶的碎片，可用于该藏品升星。
+        /// </summary>
+        public const int LGCommonTextContext486420 = 991964532;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970321-Context-4866-2-0
+        /// 传说藏品祈福圣杖的碎片，可用于该藏品升星。
+        /// </summary>
+        public const int LGCommonTextContext486620 = 1441605323;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970323-Context-4868-2-0
+        /// 传说藏品黑暗帝国之刃的碎片，可用于该藏品升星。
+        /// </summary>
+        public const int LGCommonTextContext486820 = 736112051;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970325-Context-4870-2-0
+        /// 传说藏品塑世者之锤的碎片，可用于该藏品升星。
+        /// </summary>
+        public const int LGCommonTextContext487020 = 765829124;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970327-Context-4872-2-0
+        /// 史诗藏品银誓骑士圣契的碎片，可用于该藏品升星。
+        /// </summary>
+        public const int LGCommonTextContext487220 = 2010004588;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970329-Context-4874-2-0
+        /// 史诗藏品雄狮王旗的碎片，可用于该藏品升星。
+        /// </summary>
+        public const int LGCommonTextContext487420 = 506390484;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970331-Context-4876-2-0
+        /// 史诗藏品失落王朝之冠的碎片，可用于该藏品升星。
+        /// </summary>
+        public const int LGCommonTextContext487620 = 1620055145;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970333-Context-4878-2-0
+        /// 史诗藏品月神镰刀的碎片，可用于该藏品升星。
+        /// </summary>
+        public const int LGCommonTextContext487820 = 231231217;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970335-Context-4880-2-0
+        /// 史诗藏品永恒之井的碎片，可用于该藏品升星。
+        /// </summary>
+        public const int LGCommonTextContext488020 = 429447512;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970337-Context-4882-2-0
+        /// 史诗藏品神谕者水晶的碎片，可用于该藏品升星。
+        /// </summary>
+        public const int LGCommonTextContext488220 = 1295588184;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970339-Context-4884-2-0
+        /// 史诗藏品赤刃部族战旗的碎片，可用于该藏品升星。
+        /// </summary>
+        public const int LGCommonTextContext488420 = 338085168;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970341-Context-4886-2-0
+        /// 史诗藏品先祖之矛的碎片，可用于该藏品升星。
+        /// </summary>
+        public const int LGCommonTextContext488620 = 196809071;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970343-Context-4888-2-0
+        /// 史诗藏品巫王瘟疫釜的碎片，可用于该藏品升星。
+        /// </summary>
+        public const int LGCommonTextContext488820 = 1881283039;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970345-Context-4890-2-0
+        /// 史诗藏品辉日圣井的碎片，可用于该藏品升星。
+        /// </summary>
+        public const int LGCommonTextContext489020 = 984455616;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970347-Context-4892-2-0
+        /// 史诗藏品巫毒面具的碎片，可用于该藏品升星。
+        /// </summary>
+        public const int LGCommonTextContext489220 = 1856324200;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970349-Context-4894-2-0
+        /// 史诗藏品符文石图腾的碎片，可用于该藏品升星。
+        /// </summary>
+        public const int LGCommonTextContext489420 = 1524762488;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970351-Context-4896-2-0
+        /// 史诗藏品管家幸运怀表的碎片，可用于该藏品升星。
+        /// </summary>
+        public const int LGCommonTextContext489620 = 1645060457;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970353-Context-4898-2-0
+        /// 史诗藏品龙筋箭袋的碎片，可用于该藏品升星。
+        /// </summary>
+        public const int LGCommonTextContext489820 = 1829322737;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970355-Context-4900-2-0
+        /// 史诗藏品弑王者密信的碎片，可用于该藏品升星。
+        /// </summary>
+        public const int LGCommonTextContext490020 = 671653929;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970357-Context-4902-2-0
+        /// 史诗藏品大贤者指环的碎片，可用于该藏品升星。
+        /// </summary>
+        public const int LGCommonTextContext490220 = 282272697;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970359-Context-4904-2-0
+        /// 史诗藏品晨曦骑士徽章的碎片，可用于该藏品升星。
+        /// </summary>
+        public const int LGCommonTextContext490420 = 1462375969;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970361-Context-4906-2-0
+        /// 史诗藏品雷霆禁卫臂铠的碎片，可用于该藏品升星。
+        /// </summary>
+        public const int LGCommonTextContext490620 = 1627950926;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970363-Context-4908-2-0
+        /// 史诗藏品猎王捕兽夹的碎片，可用于该藏品升星。
+        /// </summary>
+        public const int LGCommonTextContext490820 = 498022846;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970365-Context-4910-2-0
+        /// 史诗藏品影王淬毒针的碎片，可用于该藏品升星。
+        /// </summary>
+        public const int LGCommonTextContext491020 = 449694517;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970367-Context-4912-2-0
+        /// 史诗藏品七贤封魔锁的碎片，可用于该藏品升星。
+        /// </summary>
+        public const int LGCommonTextContext491220 = 1710253101;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970369-Context-4914-2-0
+        /// 史诗藏品殉道者圣水的碎片，可用于该藏品升星。
+        /// </summary>
+        public const int LGCommonTextContext491420 = 130329573;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970371-Context-4916-2-0
+        /// 史诗藏品裂城者战锤的碎片，可用于该藏品升星。
+        /// </summary>
+        public const int LGCommonTextContext491620 = 602949436;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970373-Context-4918-2-0
+        /// 史诗藏品兽王缰绳的碎片，可用于该藏品升星。
+        /// </summary>
+        public const int LGCommonTextContext491820 = 1094224916;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970375-Context-4920-2-0
+        /// 稀有藏品盾战号角的碎片，可用于该藏品升星。
+        /// </summary>
+        public const int LGCommonTextContext492020 = 962611517;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970377-Context-4922-2-0
+        /// 稀有藏品猎人号角的碎片，可用于该藏品升星。
+        /// </summary>
+        public const int LGCommonTextContext492220 = 2129120829;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970379-Context-4924-2-0
+        /// 稀有藏品盗贼号角的碎片，可用于该藏品升星。
+        /// </summary>
+        public const int LGCommonTextContext492420 = 1514793317;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970381-Context-4926-2-0
+        /// 稀有藏品法师号角的碎片，可用于该藏品升星。
+        /// </summary>
+        public const int LGCommonTextContext492620 = 367051866;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970383-Context-4928-2-0
+        /// 稀有藏品牧师号角的碎片，可用于该藏品升星。
+        /// </summary>
+        public const int LGCommonTextContext492820 = 220206002;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970385-Context-4930-2-0
+        /// 稀有藏品盗贼烟雾弹的碎片，可用于该藏品升星。
+        /// </summary>
+        public const int LGCommonTextContext493020 = 155259281;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970387-Context-4932-2-0
+        /// 稀有藏品法师魔杖的碎片，可用于该藏品升星。
+        /// </summary>
+        public const int LGCommonTextContext493220 = 685210713;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970389-Context-4934-2-0
+        /// 稀有藏品牧师念珠的碎片，可用于该藏品升星。
+        /// </summary>
+        public const int LGCommonTextContext493420 = 1460633393;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970391-Context-4936-2-0
+        /// 稀有藏品法师卷轴的碎片，可用于该藏品升星。
+        /// </summary>
+        public const int LGCommonTextContext493620 = 59354732;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970393-Context-4938-2-0
+        /// 稀有藏品牧师圣烛的碎片，可用于该藏品升星。
+        /// </summary>
+        public const int LGCommonTextContext493820 = 1272820468;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970395-Context-4940-2-0
+        /// 极罕见的共鸣石，藏品共鸣达到高等级后，引起共鸣需要此类共鸣石
+        /// </summary>
+        public const int LGCommonTextContext494020 = 874676977;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970401-Context-4946-2-0
+        /// 残存古老圣骸气息，蕴含微弱神圣之力，用于稀有品质藏品升星
+        /// </summary>
+        public const int LGCommonTextContext494620 = 626493975;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970403-Context-4948-2-0
+        /// 凝聚远古圣力，沉淀亘古不朽残骸精华，用于史诗品质藏品升星
+        /// </summary>
+        public const int LGCommonTextContext494820 = 1252359803;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7970405-Context-4950-2-0
+        /// 寄宿本源神性，承载远古圣神遗泽，用于传说品质藏品升星
+        /// </summary>
+        public const int LGCommonTextContext495020 = 548737776;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7960032-Context-4953-2-0
+        /// 使用藏品探索石来对区域进行探索，有可能获得以下道具：
+        /// 传说圣物 本体：1.98%    碎片：1.98%
+        /// 史诗圣物 本体：9.89%  碎片：9.89%
+        /// 稀有圣物 本体：19.23%  碎片：19.23%
+        /// 橙色共鸣石：0.44%
+        /// 紫色共鸣石：2.2%
+        /// 蓝色共鸣石：10.99%
+        /// 藏品升星石：24.18%
+        /// </summary>
+        public const int LGCommonTextContext495320 = 1509235622;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-7960033-Context-4954-2-0
+        /// 以下为原始地图说明，所列概率与当前配置不同。实际消耗藏品卷轴，概率以探索页的概率公示为准。
+        /// </summary>
+        public const int LGCommonTextContext495420 = 1936714622;
+        /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1250101-Description-3-7-0
         /// 随机对一名敌人造成攻击*&lt;color=#206100&gt;100%&lt;/color&gt;的伤害，自身每拥有一层&lt;color=#206100&gt; &lt;a href=Buff_9&gt;坚固&lt;/a&gt; &lt;/color&gt;，该技能伤害提高&lt;color=#206100&gt;8%&lt;/color&gt;，冷却3回合
         /// </summary>
@@ -14097,11 +15522,6 @@ namespace Config
         /// 闪避值提升比例
         /// </summary>
         public const int LGHeroStatDescription2450 = 433879278;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10002-Name-25-4-0
-        /// 暴击率加成
-        /// </summary>
-        public const int LGHeroStatName2540 = 899468382;
         /// <summary>
         /// LG-HeroStatConfig-HeroStat-10002-Description-25-5-0
         /// 提高攻击造成暴击的概率
@@ -34443,65 +35863,10 @@ namespace Config
         /// </summary>
         public const int LGSceneName420 = 341408041;
         /// <summary>
-        /// LG-StatueAttributeConfig-StatueAttribute-4300-Name-3-3-0
-        /// 盾战攻击
-        /// </summary>
-        public const int LGStatueAttributeName330 = 1344183425;
-        /// <summary>
-        /// LG-StatueAttributeConfig-StatueAttribute-4301-Name-4-3-0
-        /// 盾战生命
-        /// </summary>
-        public const int LGStatueAttributeName430 = 920408953;
-        /// <summary>
-        /// LG-StatueAttributeConfig-StatueAttribute-4307-Name-5-3-0
-        /// 盾战护甲
-        /// </summary>
-        public const int LGStatueAttributeName530 = 1757687436;
-        /// <summary>
-        /// LG-StatueAttributeConfig-StatueAttribute-4400-Name-6-3-0
-        /// 牧师攻击
-        /// </summary>
-        public const int LGStatueAttributeName630 = 1332366525;
-        /// <summary>
-        /// LG-StatueAttributeConfig-StatueAttribute-4401-Name-7-3-0
-        /// 牧师生命
-        /// </summary>
-        public const int LGStatueAttributeName730 = 1537910399;
-        /// <summary>
-        /// LG-StatueAttributeConfig-StatueAttribute-4407-Name-8-3-0
-        /// 牧师护甲
-        /// </summary>
-        public const int LGStatueAttributeName830 = 1135013944;
-        /// <summary>
-        /// LG-StatueAttributeConfig-StatueAttribute-4600-Name-12-3-0
-        /// 猎人攻击
-        /// </summary>
-        public const int LGStatueAttributeName1230 = 924679718;
-        /// <summary>
-        /// LG-StatueAttributeConfig-StatueAttribute-4601-Name-13-3-0
-        /// 猎人生命
-        /// </summary>
-        public const int LGStatueAttributeName1330 = 1385926246;
-        /// <summary>
-        /// LG-StatueAttributeConfig-StatueAttribute-4607-Name-14-3-0
-        /// 猎人护甲
-        /// </summary>
-        public const int LGStatueAttributeName1430 = 456212697;
-        /// <summary>
         /// LG-StatueAttributeConfig-StatueAttribute-4700-Name-15-3-0
         /// 盗贼攻击
         /// </summary>
         public const int LGStatueAttributeName1530 = 1963135412;
-        /// <summary>
-        /// LG-StatueAttributeConfig-StatueAttribute-4701-Name-16-3-0
-        /// 盗贼生命
-        /// </summary>
-        public const int LGStatueAttributeName1630 = 1399472762;
-        /// <summary>
-        /// LG-StatueAttributeConfig-StatueAttribute-4707-Name-17-3-0
-        /// 盗贼护甲
-        /// </summary>
-        public const int LGStatueAttributeName1730 = 661247563;
         /// <summary>
         /// LG-TaskConfig-Task-10001-Name-3-2-0
         /// 登陆
@@ -35122,11 +36487,6 @@ namespace Config
         /// 通关地下城5-30
         /// </summary>
         public const int LGTaskName13720 = 2037458703;
-        /// <summary>
-        /// LG-TaskConfig-Task-40001-Name-138-2-0
-        /// 藏品探索
-        /// </summary>
-        public const int LGTaskName13820 = 1336324659;
         /// <summary>
         /// LG-TaskConfig-Task-41001-Name-163-2-0
         /// 宠物捕捉
@@ -39087,11 +40447,6 @@ namespace Config
         /// 夺宝
         /// </summary>
         public const int LGTaskName117420 = 12814172;
-        /// <summary>
-        /// LG-TaskConfig-Task-70016-Name-1175-2-0
-        /// 藏品
-        /// </summary>
-        public const int LGTaskName117520 = 934228566;
         /// <summary>
         /// LG-TaskConfig-Task-80002-Name-1177-2-0
         /// 副本集结1次

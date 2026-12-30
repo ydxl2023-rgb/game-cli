@@ -1423,6 +1423,8 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
         {
             deployment = BattleDeploymentEntity.Capture(state, heroes),
             blacksmith = CaptureEquipment(),
+            relicDraw = VillageCopy.Copy(state.relicDraw),
+            explore = new ExploreSave { createdDayTicks = state.explore.createdDayTicks },
             totems = ReadTotems().Where(item => item.inStatue).ToDictionary(item => item.id),
             statueParts = new Dictionary<int, int>(state.statueParts),
             manor = new ManorSave { auraLevel = state.manor.auraLevel },

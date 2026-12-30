@@ -217,6 +217,14 @@ public sealed class UIStatue : UIWidget<VMStatue>
     [SerializeField]
     private GameObject[] comparison;
 
+    /// <summary>Both lock layers of the second mansion shortcut.</summary>
+    [SerializeField]
+    private GameObject[] relicLocks;
+
+    /// <summary>Collection upgrades and draw availability.</summary>
+    [SerializeField]
+    private GameObject relicBadge;
+
     /// <summary>Original mansion badge.</summary>
     [SerializeField]
     private GameObject mansionBadge;
@@ -434,8 +442,19 @@ public sealed class UIStatue : UIWidget<VMStatue>
     {
         village = profile;
         Snapshot();
+        RefreshRelicEntry();
         Show(Page.Mansion);
         Fit();
+    }
+
+    /// <summary>Refresh on entry and after returning from the collection.</summary>
+    public void RefreshRelicEntry()
+    {
+        bool unlocked = village.relicOpen;
+        foreach (var layer in relicLocks)
+            layer.SetActive(!unlocked);
+
+        relicBadge.SetActive(unlocked && village.HasRelicReminder());
     }
 
     /// <summary>Project each committed response exactly once.</summary>
@@ -537,6 +556,7 @@ public sealed class UIStatue : UIWidget<VMStatue>
         vm.SalvageItems = new VList<VMStatueItem>();
         vm.DismissClick = vm.BackClick = Send<ReqStatue>;
         vm.EnterClick = button => OpenLord();
+        vm.RelicClick = button => OpenRelic();
         vm.SealsClick = button => ChangeTab(Tab.Inventory);
         vm.EnhanceClick = button => ChangeTab(Tab.Strengthen);
         vm.UpgradeClick = button => ChangeTab(Tab.Promote);
@@ -777,6 +797,19 @@ public sealed class UIStatue : UIWidget<VMStatue>
             summary[i].text = string.Join("\n", attributes.OrderBy(row => row.Key)
                 .Select(row => AttributeName(row.Key) + "  <color=#206100>" + row.Value + "</color>"));
         }
+    }
+
+    /// <summary>Keep the locked shortcut clickable for its original unlock hint.</summary>
+    /// <returns>Whether the request was handled.</returns>
+    private bool OpenRelic()
+    {
+        RefreshRelicEntry();
+        if (village.relicOpen)
+            return Send(new ReqRelicOpen());
+
+        notice.Show(Excel.TEXT_RELIC_LOCKED);
+
+        return true;
     }
 
     /// <summary>Enter the Lord page from the mansion.</summary>

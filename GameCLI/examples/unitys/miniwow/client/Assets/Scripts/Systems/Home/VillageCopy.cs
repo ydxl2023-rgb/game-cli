@@ -1602,6 +1602,7 @@ internal static class VillageCopy
             firstGiftStartTicks = source.firstGiftStartTicks,
             firstGiftDays = Copy(source.firstGiftDays),
             growthTrial = Copy(source.growthTrial),
+            relicDraw = Copy(source.relicDraw),
             sevenDaySign = Copy(source.sevenDaySign),
             statueParts = Copy(source.statueParts),
             statueRevision = source.statueRevision,
@@ -1681,6 +1682,7 @@ internal static class VillageCopy
             && left.firstGiftStartTicks == right.firstGiftStartTicks
             && Same(left.firstGiftDays, right.firstGiftDays)
             && Same(left.growthTrial, right.growthTrial)
+            && Same(left.relicDraw, right.relicDraw)
             && Same(left.sevenDaySign, right.sevenDaySign)
             && Same(left.statueParts, right.statueParts)
             && left.statueRevision == right.statueRevision
@@ -3208,6 +3210,237 @@ internal static class VillageCopy
             && left.status == right.status
             && left.itemId == right.itemId
             && left.itemNum == right.itemNum;
+    }
+
+    /// <summary>Detach mutable gameplay data while retaining frozen identities.</summary>
+    /// <param name="source">Current record or collection.</param>
+    /// <returns>An independently editable value, preserving absence.</returns>
+    internal static RelicDrawSave Copy(RelicDrawSave source)
+    {
+        if (source == null)
+            return null;
+
+        var copy = new RelicDrawSave
+        {
+            deferredUnlock = source.deferredUnlock,
+            skipMovie = source.skipMovie,
+            progressRevision = source.progressRevision,
+            lastResetUtc = source.lastResetUtc,
+            revision = source.revision,
+            totalDraws = source.totalDraws,
+            lastDay = source.lastDay,
+            freeDay = source.freeDay,
+            owned = Copy(source.owned),
+            pending = Copy(source.pending),
+        };
+
+        return copy;
+    }
+
+    /// <summary>Compare saved fields without serializing or loading history.</summary>
+    /// <param name="left">Committed value.</param>
+    /// <param name="right">Proposed value.</param>
+    /// <returns>Whether this part needs no storage update.</returns>
+    internal static bool Same(RelicDrawSave left, RelicDrawSave right)
+    {
+        if (ReferenceEquals(left, right))
+            return true;
+        if (left == null || right == null)
+            return false;
+
+        return left.deferredUnlock == right.deferredUnlock
+            && left.skipMovie == right.skipMovie
+            && left.progressRevision == right.progressRevision
+            && left.lastResetUtc == right.lastResetUtc
+            && left.revision == right.revision
+            && left.totalDraws == right.totalDraws
+            && left.lastDay == right.lastDay
+            && left.freeDay == right.freeDay
+            && Same(left.owned, right.owned)
+            && Same(left.pending, right.pending);
+    }
+
+    /// <summary>Detach mutable gameplay data while retaining frozen identities.</summary>
+    /// <param name="source">Current record or collection.</param>
+    /// <returns>An independently editable value, preserving absence.</returns>
+    internal static RelicDrawReceipt Copy(RelicDrawReceipt source)
+    {
+        if (source == null)
+            return null;
+
+        var copy = new RelicDrawReceipt
+        {
+            poolId = source.poolId,
+            cost = source.cost,
+            results = Copy(source.results),
+        };
+
+        return copy;
+    }
+
+    /// <summary>Compare saved fields without serializing or loading history.</summary>
+    /// <param name="left">Committed value.</param>
+    /// <param name="right">Proposed value.</param>
+    /// <returns>Whether this part needs no storage update.</returns>
+    internal static bool Same(RelicDrawReceipt left, RelicDrawReceipt right)
+    {
+        if (ReferenceEquals(left, right))
+            return true;
+        if (left == null || right == null)
+            return false;
+
+        return left.poolId == right.poolId
+            && left.cost == right.cost
+            && Same(left.results, right.results);
+    }
+
+    /// <summary>Detach mutable gameplay data while retaining frozen identities.</summary>
+    /// <param name="source">Current record or collection.</param>
+    /// <returns>An independently editable value, preserving absence.</returns>
+    internal static List<RelicDrawResult> Copy(List<RelicDrawResult> source)
+    {
+        if (source == null)
+            return null;
+
+        var copy = new List<RelicDrawResult>(source.Count);
+        for (int i = 0; i < source.Count; i++)
+            copy.Add(Copy(source[i]));
+
+        return copy;
+    }
+
+    /// <summary>Compare saved fields without serializing or loading history.</summary>
+    /// <param name="left">Committed value.</param>
+    /// <param name="right">Proposed value.</param>
+    /// <returns>Whether this part needs no storage update.</returns>
+    internal static bool Same(List<RelicDrawResult> left, List<RelicDrawResult> right)
+    {
+        if (ReferenceEquals(left, right))
+            return true;
+        if (left == null || right == null)
+            return false;
+
+        if (left.Count != right.Count)
+            return false;
+
+        for (int i = 0; i < left.Count; i++)
+        {
+            if (!(Same(left[i], right[i])))
+                return false;
+        }
+
+        return true;
+    }
+
+    /// <summary>Detach mutable gameplay data while retaining frozen identities.</summary>
+    /// <param name="source">Current record or collection.</param>
+    /// <returns>An independently editable value, preserving absence.</returns>
+    internal static RelicDrawResult Copy(RelicDrawResult source)
+    {
+        if (source == null)
+            return null;
+
+        var copy = new RelicDrawResult
+        {
+            relicId = source.relicId,
+            itemId = source.itemId,
+            amount = source.amount,
+            duplicateId = source.duplicateId,
+        };
+
+        return copy;
+    }
+
+    /// <summary>Compare saved fields without serializing or loading history.</summary>
+    /// <param name="left">Committed value.</param>
+    /// <param name="right">Proposed value.</param>
+    /// <returns>Whether this part needs no storage update.</returns>
+    internal static bool Same(RelicDrawResult left, RelicDrawResult right)
+    {
+        if (ReferenceEquals(left, right))
+            return true;
+        if (left == null || right == null)
+            return false;
+
+        return left.relicId == right.relicId
+            && left.itemId == right.itemId
+            && left.amount == right.amount
+            && left.duplicateId == right.duplicateId;
+    }
+
+    /// <summary>Detach mutable gameplay data while retaining frozen identities.</summary>
+    /// <param name="source">Current record or collection.</param>
+    /// <returns>An independently editable value, preserving absence.</returns>
+    internal static Dictionary<int, OwnedRelic> Copy(Dictionary<int, OwnedRelic> source)
+    {
+        if (source == null)
+            return null;
+
+        var copy = new Dictionary<int, OwnedRelic>(source.Count);
+        foreach (var pair in source)
+            copy.Add(pair.Key, Copy(pair.Value));
+
+        return copy;
+    }
+
+    /// <summary>Compare saved fields without serializing or loading history.</summary>
+    /// <param name="left">Committed value.</param>
+    /// <param name="right">Proposed value.</param>
+    /// <returns>Whether this part needs no storage update.</returns>
+    internal static bool Same(Dictionary<int, OwnedRelic> left, Dictionary<int, OwnedRelic> right)
+    {
+        if (ReferenceEquals(left, right))
+            return true;
+        if (left == null || right == null)
+            return false;
+
+        if (left.Count != right.Count)
+            return false;
+
+        foreach (var pair in left)
+        {
+            if (!right.TryGetValue(pair.Key, out var value)
+                || !(Same(pair.Value, value)))
+                return false;
+        }
+
+        return true;
+    }
+
+    /// <summary>Detach mutable gameplay data while retaining frozen identities.</summary>
+    /// <param name="source">Current record or collection.</param>
+    /// <returns>An independently editable value, preserving absence.</returns>
+    internal static OwnedRelic Copy(OwnedRelic source)
+    {
+        if (source == null)
+            return null;
+
+        var copy = new OwnedRelic
+        {
+            isNew = source.isNew,
+            quality = source.quality,
+            level = source.level,
+            star = source.star,
+        };
+
+        return copy;
+    }
+
+    /// <summary>Compare saved fields without serializing or loading history.</summary>
+    /// <param name="left">Committed value.</param>
+    /// <param name="right">Proposed value.</param>
+    /// <returns>Whether this part needs no storage update.</returns>
+    internal static bool Same(OwnedRelic left, OwnedRelic right)
+    {
+        if (ReferenceEquals(left, right))
+            return true;
+        if (left == null || right == null)
+            return false;
+
+        return left.isNew == right.isNew
+            && left.quality == right.quality
+            && left.level == right.level
+            && left.star == right.star;
     }
 
     /// <summary>Detach mutable gameplay data while retaining frozen identities.</summary>

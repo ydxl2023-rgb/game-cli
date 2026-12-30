@@ -1,0 +1,184 @@
+{
+  "root": "trial-d76a9beea7b84eb194ac7a72a18f48bf",
+  "original": "7ca1b0071c681e95d7a79cfb157aabdeecdb8f8a103ca5706cc3f7e4698cdf55",
+  "ready": "21947c9db2b9dd770f9e228acee5584abf995650a210e049ce8c15db77f3fdb6",
+  "stages": {
+    "award": {
+      "score": 20,
+      "received": 10,
+      "ordinary": [
+        "301"
+      ]
+    },
+    "mixed": {
+      "score": 18,
+      "received": 9,
+      "ordinary": []
+    },
+    "milestones": {
+      "score": 55,
+      "received": 29,
+      "ordinary": [
+        "301",
+        "302",
+        "303"
+      ]
+    },
+    "expired": {
+      "unclaimedRelic": [
+        "90041",
+        "90042",
+        "90043",
+        "90044",
+        "90045",
+        "90046",
+        "90047",
+        "90048",
+        "90049"
+      ],
+      "boxes": [],
+      "score": 2
+    },
+    "mixed-end": {
+      "unclaimedRelic": [
+        "90049"
+      ],
+      "boxes": [
+        "301"
+      ],
+      "score": 18
+    },
+    "paid-end": {
+      "unclaimedRelic": [],
+      "boxes": [],
+      "score": 20
+    },
+    "postdraw": {
+      "unclaimedRelic": [
+        "90041",
+        "90042",
+        "90043",
+        "90044",
+        "90045",
+        "90046",
+        "90047",
+        "90048",
+        "90049"
+      ],
+      "boxes": [],
+      "score": 2
+    }
+  },
+  "assertions": {
+    "award": 91,
+    "day2": 4,
+    "day3": 14,
+    "expired-reopen": 11,
+    "expired": 10,
+    "last": 5,
+    "milestones": 100,
+    "mixed-end": 10,
+    "mixed": 83,
+    "paid-end": 10,
+    "paid-reopen": 6,
+    "postdraw": 8,
+    "ready": 129,
+    "rollback": 6
+  },
+  "total": 487,
+  "timeOnly": {
+    "day2": {
+      "growthTrial.period": [
+        739964,
+        739978
+      ],
+      "growthTrial.lastLogin": [
+        739964,
+        739978
+      ]
+    },
+    "day3": {
+      "growthTrial.period": [
+        739964,
+        739977
+      ],
+      "growthTrial.lastLogin": [
+        739966,
+        739979
+      ]
+    },
+    "ready": {
+      "growthTrial.period": [
+        739964,
+        739975
+      ],
+      "growthTrial.lastLogin": [
+        739967,
+        739978
+      ]
+    },
+    "award": {},
+    "last": {
+      "growthTrial.period": [
+        739975,
+        739973
+      ],
+      "growthTrial.lastLogin": [
+        739979,
+        739977
+      ]
+    },
+    "expired": {
+      "growthTrial.period": [
+        739973,
+        739972
+      ],
+      "growthTrial.lastLogin": [
+        739979,
+        739978
+      ]
+    },
+    "mixed": {},
+    "mixed-end": {
+      "growthTrial.period": [
+        739975,
+        739972
+      ],
+      "growthTrial.lastLogin": [
+        739979,
+        739976
+      ]
+    },
+    "paid-end": {
+      "growthTrial.period": [
+        739975,
+        739972
+      ],
+      "growthTrial.lastLogin": [
+        739979,
+        739976
+      ]
+    },
+    "milestones": {},
+    "postdraw": {
+      "growthTrial.period": [
+        739973,
+        739972
+      ],
+      "growthTrial.lastLogin": [
+        739979,
+        739978
+      ]
+    },
+    "rollback": {
+      "growthTrial.period": [
+        739975,
+        739976
+      ],
+      "growthTrial.lastLogin": [
+        739979,
+        739980
+      ]
+    }
+  }
+}

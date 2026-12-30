@@ -37,7 +37,7 @@ public sealed class HeroStat
         values[4101] = card.attributes[0];
         values[4100] = card.attributes[1];
         values[4107] = card.attributes[2];
-        var totals = card.modifiers.GroupBy(pair => Excel.blacksmithAttributeConfig[pair.Key].TypeID)
+        var totals = card.modifiers.GroupBy(pair => BlacksmithEntity.ModifierType(pair.Key))
             .ToDictionary(group => group.Key, group => group.Sum(pair => (long)pair.Value));
 
         return Excel.heroStatConfig.Values.OrderBy(row => row.Section).ThenBy(row => row.Position).Select(row =>

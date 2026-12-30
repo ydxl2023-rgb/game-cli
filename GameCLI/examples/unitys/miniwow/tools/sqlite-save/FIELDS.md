@@ -55,6 +55,7 @@
 | firstGiftStartTicks | long | village.firstGiftStartTicks |
 | firstGiftDays | List&lt;int> | section.firstGiftDays |
 | growthTrial | GrowthTrialSave | section.growthTrial |
+| relicDraw | RelicDrawSave | section.relicDraw |
 | sevenDaySign | SevenDaySignSave | section.sevenDaySign |
 | statueParts | Dictionary&lt;int, int> | ledger_statueParts |
 | statueRevision | long | village.statueRevision |

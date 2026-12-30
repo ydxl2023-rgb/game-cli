@@ -182,10 +182,7 @@ public sealed partial class ExploreEntity
     /// <returns>One on creation or migration day, increasing at each Beijing midnight.</returns>
     public int ReadServerDay(HomeVillageSave saved, long now)
     {
-        if (saved.explore.createdDayTicks == 0)
-            return 1;
-
-        return (int)Math.Max(1, 1 + (AreaDayStart(now) - saved.explore.createdDayTicks) / TimeSpan.TicksPerDay);
+        return CalculateServerDay(saved, now);
     }
 
     /// <summary>Reads a real area unlock without relying on the selected destination.</summary>
@@ -293,6 +290,18 @@ public sealed partial class ExploreEntity
         next.explore.areaSelections[areaId] = checked(selections + 1);
 
         return ExploreAreaSelectStatus.Applied;
+    }
+
+    /// <summary>Shares the same calendar with projections that run before entity activation.</summary>
+    /// <param name="saved">Committed, preview or transaction state.</param>
+    /// <param name="now">Current UTC ticks.</param>
+    /// <returns>One-based day at the configured daily boundary.</returns>
+    internal static int CalculateServerDay(HomeVillageSave saved, long now)
+    {
+        if (saved.explore.createdDayTicks == 0)
+            return 1;
+
+        return (int)Math.Max(1, 1 + (AreaDayStart(now) - saved.explore.createdDayTicks) / TimeSpan.TicksPerDay);
     }
 
     /// <summary>Converts an actual UTC instant to the configured local midnight expressed in UTC ticks.</summary>

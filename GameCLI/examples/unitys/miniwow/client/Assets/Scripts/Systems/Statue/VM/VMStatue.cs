@@ -11,6 +11,10 @@ public partial class VMStatue : VM
     [Binding]
     ButtonClick enterClick;
 
+    /// <summary>Open the second mansion shortcut.</summary>
+    [Binding]
+    ButtonClick relicClick;
+
     /// <summary>Handle back click.</summary>
     [Binding]
     ButtonClick backClick;
