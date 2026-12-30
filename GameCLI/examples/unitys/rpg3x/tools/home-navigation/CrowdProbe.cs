@@ -22,22 +22,34 @@ internal static class CrowdProbe
             Replay("Bridge", bridge, starts, f64.Ratio(1, 2));
         }
 
-        var line = File.ReadLines("Assets/Data/Navigation/HomeGrid.asset")
-            .Single(value => value.StartsWith("  walkable: ", StringComparison.Ordinal));
-        var home = Convert.FromHexString(line.Split(' ')[^1]);
+        var fields = File.ReadLines("Assets/Data/Navigation/HomeGrid.asset")
+            .Select(line => line.Split(": ", 2))
+            .Where(pair => pair[0] is "  width" or "  originX" or "  originZ" or "  cellSize" or "  walkable")
+            .ToDictionary(pair => pair[0].TrimStart(), pair => pair[1]);
+        int width = int.Parse(fields["width"]);
+        var size = f64.FromRaw(long.Parse(fields["cellSize"]));
+        var originX = f64.FromRaw(long.Parse(fields["originX"]));
+        var originZ = f64.FromRaw(long.Parse(fields["originZ"]));
+        // Keep the same world-space sample in Home after terrain crops.
+        int x = f64.FloorToInt((f64.FromInt(-20) - originX) / size);
+        int z = f64.FloorToInt((f64.FromInt(-36) - originZ) / size);
+        var home = Convert.FromHexString(fields["walkable"]);
         var route = File.ReadAllText("Assets/Data/Levels/Chapter001/Route.bytes");
         using var data = JsonDocument.Parse(route);
         var town = data.RootElement.GetProperty("terrain").GetProperty("cells").GetBytesFromBase64();
-        Crop("Home", home, 1024, 522, 470, 18, 22, 43, f64.One);
-        Crop("Town", town, 256, 16, 34, 32, 15, 36, f64.Ratio(1, 2));
+        Crop("Home", home, width, x, z, 18, 22, 43, size, value => value == 1);
+        Crop("Town", town, 256, 16, 34, 32, 15, 36, f64.Ratio(1, 2), value => value < 128);
         CheckSteering();
+        CheckFootprints();
     }
 
     private static void Crop(string name, byte[] mask, int width, int x, int z, int center,
-        int first, int second, f64 size)
+        int first, int second, f64 size, Func<byte, bool> isWalkable)
     {
-        var cells = Enumerable.Range(0, 4096).Select(i => mask[(z + i / 64) * width + x + i % 64])
-            .Select(value => width == 1024 ? value == 1 : value < 128).ToArray();
+        if (x < 0 || z < 0 || x + 64 > width || z + 64 > mask.Length / width)
+            throw new InvalidDataException(name + " does not cover the crowd test area.");
+
+        var cells = Enumerable.Range(0, 4096).Select(i => isWalkable(mask[(z + i / 64) * width + x + i % 64])).ToArray();
         var starts = new[] { first, second }.SelectMany(row => Enumerable.Range(0, cells.Length)
             .Where(i => cells[i]).OrderBy(i => Math.Abs(i % 64 - center) + Math.Abs(i / 64 - row)).Take(8)).ToArray();
         Replay(name, cells, starts, size);
@@ -109,6 +121,63 @@ internal static class CrowdProbe
             if (nav.completedDestinations != count)
                 throw new InvalidOperationException("Unfinished routes");
         }
+    }
+
+    /// <summary>Small bodies take the gap. Large bodies detour to the wider gate.</summary>
+    private static void CheckFootprints()
+    {
+        var cells = Enumerable.Range(0, 1024)
+            .Select(i => i % 32 != 16 || i / 32 == 8 || i / 32 >= 17 && i / 32 <= 19).ToArray();
+        var map = new GridMap(32, 32, f64.One, F64Vector3D.Zero, cells, new f64[1024], f64.One, true);
+        var small = f64.Ratio(35, 100);
+        var large = f64.Ratio(105, 100);
+        var speed = f64.FromInt(5);
+        foreach (var radius in new[] { small, large })
+        {
+            var nav = new PathfinderService(map, new PathfinderOptions { wallPenalty = f64.Zero });
+            nav.AddAgent(1, 5, 8, speed, radius);
+            nav.SetCrowdWeight(1, 1);
+            nav.SetDestination(1, 25, 8);
+
+            int gate = -1;
+            for (int tick = 0; tick < 180; tick++)
+            {
+                nav.Update(step, 4);
+                nav.TryGetAgentState(1, out var actor);
+                if (nav.TryWorldToCell(actor.position, out var cell) && cell.x == 16)
+                    gate = cell.z;
+            }
+
+            if (gate != (radius == small ? 8 : 18) || nav.HasDestination(1))
+                throw new InvalidOperationException("Incorrect clearance at gate");
+        }
+
+        var crowd = new PathfinderService(map);
+        crowd.AddAgent(1, 6, 8, speed, large);
+        crowd.SetCrowdWeight(1, int.MaxValue);
+        if (crowd.TrySetObstacle(100, new[] { new GridCell(7, 8) }))
+            throw new InvalidOperationException("Obstacle clipped a large unit");
+
+        if (crowd.TryAddAgent(2, 7, 8, speed, small))
+            throw new InvalidOperationException("Spawned inside a large unit");
+
+        crowd.AddAgent(2, 10, 8, speed, small);
+        crowd.SetCrowdWeight(2, 1);
+        crowd.SetDestination(2, 7, 8);
+        for (int tick = 0; tick < 60; tick++)
+            crowd.Update(step, 4);
+
+        crowd.TryGetAgentState(1, out var dragon);
+        crowd.TryGetAgentState(2, out var warrior);
+        var gap = F64Vector3D.Distance(dragon.position, warrior.position) - large - small;
+        if (f64.Abs(gap) > f64.Ratio(1, 100))
+            throw new InvalidOperationException("Resting units did not separate to their combined radii");
+
+        crowd.RemoveAgent(1);
+        if (!crowd.CanStand(2, 6, 8, small))
+            throw new InvalidOperationException("Footprint remained after removal");
+
+        Console.WriteLine("PASS mixed body sizes, gates, separation and removal");
     }
 
     private static void CheckSteering()

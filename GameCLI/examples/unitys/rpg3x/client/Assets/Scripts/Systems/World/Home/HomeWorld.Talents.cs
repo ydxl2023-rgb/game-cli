@@ -71,6 +71,7 @@ public sealed partial class HomeWorld
         foreach (var id in pendingProgress)
         {
             var entity = master.GetHero(id);
+            logic.ApplySatietyLimit(id, entity.satietyMax);
             var unit = logic.actor;
             if (id != hero.heroId && !logic.TryGetDefender(id, out unit))
                 continue;

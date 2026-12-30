@@ -191,6 +191,9 @@ public sealed class UIMail : MonoBehaviour
     /// <summary>Latest server snapshot.</summary>
     private List<VillageMailData> letters = new List<VillageMailData>();
 
+    /// <summary>Uncollected timber sales across all completed orders.</summary>
+    private long millGold;
+
     /// <summary>Letters on the active page.</summary>
     private readonly List<VillageMailData> visible = new List<VillageMailData>();
 
@@ -316,6 +319,7 @@ public sealed class UIMail : MonoBehaviour
     {
         synchronized = true;
         letters = response.letters;
+        millGold = response.order.millGold;
         int current = master.tasks.GetCurrentTask()?.taskId ?? 0;
         offer = letters.Find(item => item.taskId != 0 && item.taskId == current);
         awaitingPickup = letters.Any(item => item.stage == MailStage.Delivered);
@@ -526,7 +530,7 @@ public sealed class UIMail : MonoBehaviour
             selected = entry.id;
             subject.text = "工资申请";
             string hero = CommonText.GetConfigured(entry.sender);
-            body.text = $"村长，我的饭钱用完了，请给我发放 {-entry.gold} 金币的工资。\n\n{hero}";
+            body.text = CommonText.Get(Config.Excel.VILLAGE_WAGE_LETTER, -entry.gold) + "\n\n" + hero;
             if (stage == MailStage.Pending)
             {
                 startTask.GetComponentInChildren<Text>(true).text = "发放工资";
@@ -560,6 +564,8 @@ public sealed class UIMail : MonoBehaviour
                 outcome.text = stage == MailStage.Working ? "正在办理" : "已办结";
                 if (entry.id == VillageLetter.Timber && stage == MailStage.Working)
                     outcome.text = "等待取货结账";
+                else if (entry.id == VillageLetter.Timber && entry.gold > 0 && millGold > 0)
+                    outcome.text = $"靠近伐木场收取 {millGold} 金币";
             }
             else if (story != null && story.customerId > 0 && entry.gold > 0)
                 outcome.text = $"已交付 {-entry.wood} 份木材，收到 {entry.gold} 金币";

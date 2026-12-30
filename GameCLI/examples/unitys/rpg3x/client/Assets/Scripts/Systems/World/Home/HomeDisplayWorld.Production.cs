@@ -12,7 +12,7 @@ public sealed partial class HomeDisplayWorld
     private readonly Dictionary<int, Text> recipeLabels = new Dictionary<int, Text>();
 
     /// <summary>Committed material flights waiting for the counter to close.</summary>
-    private readonly Queue<(int facility, int item, long count)> deliveries = new();
+    private readonly Queue<(int facility, int item, long count, bool site)> deliveries = new();
 
     /// <summary>Remaining icon flights for the current ingredient.</summary>
     private long deliveryRemaining;
@@ -26,6 +26,9 @@ public sealed partial class HomeDisplayWorld
 
     internal UIRevive revival;
 
+    /// <summary>Workshop for the current NPC visit.</summary>
+    internal UIWorkshop workshop { get; private set; }
+
     /// <summary>Read-only report opened from the task bar.</summary>
     internal UITownStock stock { get; private set; }
 
@@ -36,10 +39,11 @@ public sealed partial class HomeDisplayWorld
     /// <param name="facilityId">Recipient facility.</param>
     /// <param name="resource">Delivered resource.</param>
     /// <param name="count">Number of items handed over.</param>
-    internal void QueueDelivery(int facilityId, int resource, long count)
+    /// <param name="site">Deliver to the site before its NPC appears.</param>
+    internal void QueueDelivery(int facilityId, int resource, long count, bool site = false)
     {
         if (count > 0)
-            deliveries.Enqueue((facilityId, resource, count));
+            deliveries.Enqueue((facilityId, resource, count, site));
     }
 
     /// <summary>Open the stock list without starting an NPC transaction.</summary>
@@ -99,6 +103,15 @@ public sealed partial class HomeDisplayWorld
         if (facility.ID == rules.shop || rules.Menu(facility.ID).Length > 0)
         {
             counter = new UIProductCounter(hud, visit, facility.ID, close, trade);
+
+            return;
+        }
+
+        if (Config.Excel.workshopConfig.TryGetValue(facility.ID, out var catalog))
+        {
+            var business = tradeRoute.businesses.First(shop => shop.facilityId == facility.ID);
+            FrameRateDisplay.settlementVisible = true;
+            workshop = new UIWorkshop(hud, visit, catalog, business, close);
 
             return;
         }
@@ -176,13 +189,15 @@ public sealed partial class HomeDisplayWorld
     /// <summary>Release all controls for this visit.</summary>
     public void HideRecipes()
     {
-        if ((counter != null || revival != null || hiring != null || stock != null)
+        if ((counter != null || revival != null || hiring != null || stock != null || workshop != null)
             && UISystem.GetSingleton().TryGetWidget<UIWorldTime>(out var clock))
             clock.SetVisible(true);
 
-        if (stock != null)
+        if (stock != null || workshop != null)
             FrameRateDisplay.settlementVisible = false;
 
+        workshop?.Close();
+        workshop = null;
         stock = null;
         revival = null;
         hiring = null;

@@ -12,6 +12,15 @@ namespace Oathx.Pathfinder
         /// <summary>World units travelled per simulation second.</summary>
         internal f64 movementSpeed { get; private set; }
 
+        /// <summary>Horizontal collision radius in world units.</summary>
+        internal f64 bodyRadius { get; set; }
+
+        /// <summary>Adjust a moving agent without clearing its reserved waypoint.</summary>
+        internal void Steer(F64Vector3D point)
+        {
+            position = point;
+        }
+
         /// <summary>Resting separation must not turn the unit toward its correction.</summary>
         internal bool separated { get; set; }
 

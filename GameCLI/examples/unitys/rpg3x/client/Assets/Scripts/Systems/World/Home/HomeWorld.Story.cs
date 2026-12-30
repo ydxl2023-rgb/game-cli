@@ -305,6 +305,12 @@ public sealed partial class HomeWorld
             }))
             {
                 StopMove();
+                if (conversation.focusSeconds > 0 && conversation.facilityId > 0)
+                {
+                    var center = presentation.FacilityCenter(conversation.facilityId);
+                    cameraController.PreviewSite(center, conversation.focusSeconds);
+                }
+
                 if (rescuePoint != null)
                     presentation.FaceGuest(conversation.rescueTaskId);
 

@@ -109,7 +109,10 @@ namespace Oathx.Battle
         Reaction,
 
         /// <summary>Confirmed talent activation or impact.</summary>
-        Talent
+        Talent,
+
+        /// <summary>Return to the armed stance at the end of a rush.</summary>
+        ChargeContact
     }
 
     /// <summary>Resource properties for a combatant. Mana retains its original property key.</summary>
@@ -451,6 +454,12 @@ namespace Oathx.Battle
         public static RenderCommand CreateLocomotion(int id, f64 speed, bool walk = false)
         {
             return new RenderCommand(RenderOp.Locomotion, id, default, default, speed, null, walk: walk);
+        }
+
+        /// <summary>Stop the rush animation without cancelling its remaining timeline events.</summary>
+        public static RenderCommand CreateChargeContact(int id, long executionId)
+        {
+            return new RenderCommand(RenderOp.ChargeContact, id, default, default, default, null, executionId);
         }
 
         /// <summary>Fit the authored reaction clip to the authoritative recovery interval.</summary>

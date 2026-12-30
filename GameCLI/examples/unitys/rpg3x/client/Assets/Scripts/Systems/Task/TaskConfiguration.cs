@@ -16,6 +16,9 @@ public enum TaskType
 /// <summary>Reusable facility interaction parameters stored in the task configuration.</summary>
 public sealed class TaskParameters
 {
+    /// <summary>Seconds spent greeting the chief at the depot on first hire.</summary>
+    public int reportSeconds { get; set; }
+
     /// <summary>Foreground priority for chapter tasks without a director rule.</summary>
     public int priority { get; set; }
 
@@ -69,6 +72,33 @@ public sealed class TaskParameters
     public int paymentTaskId { get; set; }
     public int orderLetterId { get; set; }
     public int resource { get; set; }
+
+    /// <summary>Facility whose initial construction needs the recovered part.</summary>
+    public int buildFor { get; set; }
+
+    /// <summary>Keep the future building undisclosed during the expedition.</summary>
+    public bool hideBuildCosts { get; set; }
+
+    /// <summary>Construction materials guaranteed by a local defense encounter.</summary>
+    public int[] buildParts { get; set; }
+
+    /// <summary>Sprite shared by the field pickup, settlement and installation.</summary>
+    public string cargoIcon { get; set; }
+
+    /// <summary>Anchor the contract pickup at the defeated boss after the room is clear.</summary>
+    public bool cargoFromBoss { get; set; }
+
+    /// <summary>Adjacent mission that may continue in the same outing.</summary>
+    public int nextExpedition { get; set; }
+
+    /// <summary>Assembly progress shown after the part has been collected.</summary>
+    public string cargoProgress { get; set; }
+
+    /// <summary>Time to frame the conversation site and ease back to the chief.</summary>
+    public float focusSeconds { get; set; }
+
+    /// <summary>Let the chief retry this defense in place before revival services open.</summary>
+    public bool raidRetry { get; set; }
 
     /// <summary>Resolve explicit roles independently of chapter order and task type.</summary>
     public static Dictionary<string, int> Bindings()
@@ -182,7 +212,7 @@ public sealed class TaskParameters
     /// <summary>Compare the unrounded simulation value against the configured percentage.</summary>
     public bool NeedsMeal(HeroNutrition food)
     {
-        return food.units * 100 < HeroNutrition.capacity * mealBelow;
+        return food.Below(mealBelow);
     }
 
     /// <summary>Currency paid to the village for each served portion.</summary>
@@ -665,4 +695,15 @@ public sealed class TaskResource
     /// <summary>Required amount.</summary>
     public long number
     { get; set; }
+
+    /// <summary>Report the unpaid portion of one configured fee.</summary>
+    /// <param name="master">Current resource balances.</param>
+    /// <returns>Localized item name and quantity still needed.</returns>
+    public string Shortage(MasterEntity master)
+    {
+        string amount = CommonText.Get(Config.Excel.TEXT_BUILDING_COST, CommonText.Get(id),
+            number - master.GetResourceValue(id));
+
+        return CommonText.Get(Config.Excel.TEXT_BUILDING_MISSING, amount);
+    }
 }

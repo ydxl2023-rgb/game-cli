@@ -318,7 +318,7 @@ public sealed partial class HomeWorld
                 return OpenProduction(master, facilityId);
 
             if (facilityId != TownProducts.current.shop && TownProducts.current.Menu(facilityId).Length == 0
-                && !Recipes(master, facilityId).Any())
+                && !Config.Excel.workshopConfig.ContainsKey(facilityId) && !Recipes(master, facilityId).Any())
                 return ShowTaskFeedback(name + "已解锁");
         }
         else
@@ -365,13 +365,13 @@ public sealed partial class HomeWorld
         presentation.goldMine.SetOpen(open, master.IsFacilityUnlocked(forge.ID));
         logic.miner.destinationId = forge.BuildingId;
         logic.miner.recruited = open && master.IsFacilityUnlocked(forge.ID)
-            && master.tasks.GetStatus(taskId) == TaskStatus.Claimed;
+            && !presentation.pendingHires.Contains(taskId) && master.tasks.GetStatus(taskId) == TaskStatus.Claimed;
 
         var (recruitId, mill) = TaskParameters.Worker("LumberMill");
-        bool hired = master.IsFacilityUnlocked(mill.facilityId)
+        bool hired = master.IsFacilityUnlocked(mill.facilityId) && !presentation.pendingHires.Contains(recruitId)
             && master.tasks.GetStatus(recruitId) == TaskStatus.Claimed;
-        if (recruited == recruitId && hired && (mill.entryX != 0f || mill.entryZ != 0f))
-            logic.lumberjack.entrance = F64Vector3D.FromFloat(mill.entryX, 0f, mill.entryZ);
+        if (recruited == recruitId && hired)
+            logic.lumberjack.ReportForDuty(presentation.unloadingPoint, mill.reportSeconds);
 
         logic.SetLumberWork(Config.Excel.facilityConfig[mill.facilityId].BuildingId, hired ? mill.productionSeconds : 0);
     }
@@ -381,14 +381,14 @@ public sealed partial class HomeWorld
     {
         if (hireTaskId != 0)
         {
-            arrivals.Enqueue(hireTaskId);
+            presentation.pendingHires.Enqueue(hireTaskId);
             CloseProduction();
         }
 
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
         if (requestedRepair != 0 && storyId != 0 && Config.Excel.taskConfig[storyId].Condition == "RepairFacility"
             && master.IsFacilityUnlocked(requestedRepair))
-            presentation.DeliverFacilityWood(requestedRepair);
+            presentation.DeliverConstruction(requestedRepair, TaskParameters.Definition(storyId));
 
         int completedTaskId = storyId;
         TaskParameters completed = null;
@@ -403,17 +403,24 @@ public sealed partial class HomeWorld
             if (activity.pickupRadius > 0)
                 ShowFlowerPickup(storyId);
 
-            foreach (var cost in activity.costs)
+            if (Config.Excel.taskConfig[storyId].Condition == "UnlockFacility")
             {
-                if (activity.deliveryProductId != 0)
-                    presentation.QueueDelivery(requestedRepair, cost.id, cost.number * deliveredPortions);
-                else if (Config.Excel.taskConfig[storyId].Condition == "StockOrder")
-                    presentation.FlyItem(chiefGround + Vector3.up, presentation.yard + Vector3.up * 0.4f, false, cost.id);
-                else if (activity.visitorTaskId != 0)
-                    presentation.FlyItem(chiefGround + Vector3.up, presentation.PatientPosition(activity.visitorTaskId) + Vector3.up,
-                        false, cost.id);
-                else
-                    presentation.DeliverToNpc(requestedRepair, cost.id);
+                presentation.DeliverConstruction(requestedRepair, activity);
+            }
+            else
+            {
+                foreach (var cost in activity.costs)
+                {
+                    if (activity.deliveryProductId != 0)
+                        presentation.QueueDelivery(requestedRepair, cost.id, cost.number * deliveredPortions);
+                    else if (Config.Excel.taskConfig[storyId].Condition == "StockOrder")
+                        presentation.FlyItem(chiefGround + Vector3.up, presentation.timberTop, false, cost.id);
+                    else if (activity.visitorTaskId != 0)
+                        presentation.FlyItem(chiefGround + Vector3.up,
+                            presentation.PatientPosition(activity.visitorTaskId) + Vector3.up, false, cost.id);
+                    else
+                        presentation.DeliverToNpc(requestedRepair, cost.id);
+                }
             }
         }
 
@@ -428,7 +435,7 @@ public sealed partial class HomeWorld
         }
 
         logic?.SetUnlockedFacilities(master.GetUnlockedFacilities());
-        RefreshWorkers(master, completed != null ? completedTaskId : 0);
+        RefreshWorkers(master, 0);
         var task = master.tasks.GetCurrentTask();
         if (activeTaskId != task?.taskId)
             CancelActivity();
@@ -451,7 +458,9 @@ public sealed partial class HomeWorld
         DispatchEarlyLetter(task);
         farmMinute = -1;
 
-        CloseProduction();
+        if (presentation.revival == null && presentation.workshop == null)
+            CloseProduction();
+
         RefreshFireTask();
         if (fireRules != null)
             presentation.ShowPickup(storyId, activity);
@@ -461,9 +470,6 @@ public sealed partial class HomeWorld
             var world = inputWorld;
             battleThread.SendInput(world.RefreshClinic);
         }
-
-        if (completed?.trigger == "HeroDeath")
-            InteractFacility(completed.facilityId);
 
         if (completed != null && completed.raidGroupId != 0)
             StartRaid(completed.raidGroupId, completed.raidMessage);
@@ -533,9 +539,9 @@ public sealed partial class HomeWorld
                 ? $"修复需要 {repairCost} 份木材，请到林区砍伐。"
                 : $"修复需要 {repairCost} 份木材，请到大门旁拾取。");
 
-        if (master.tasks.GetStatus(task.taskId) == TaskStatus.Active
-            && parameters.costs.Any(cost => master.GetResourceValue(cost.id) < cost.number))
-            return ShowTaskFeedback("资源不足，暂时无法修复" + CommonText.GetConfigured(facility.Name));
+        var missing = parameters.costs.Find(cost => master.GetResourceValue(cost.id) < cost.number);
+        if (missing != null && master.tasks.GetStatus(task.taskId) == TaskStatus.Active)
+            return ShowTaskFeedback(missing.Shortage(master));
 
         requestedRepair = facilityId;
         StopMove();
@@ -598,7 +604,7 @@ public sealed partial class HomeWorld
         foreach (var cost in activity.costs)
         {
             if (master.GetResourceValue(cost.id) < cost.number)
-                return ShowTaskFeedback(CommonText.Get(cost.id) + "不足");
+                return ShowTaskFeedback(cost.Shortage(master));
         }
 
         StopMove();

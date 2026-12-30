@@ -108,6 +108,9 @@ public abstract partial class PartyVirtualWorld
         if ((result.flags & (BattleDamageFlags.NoHit | BattleDamageFlags.Dodge)) != 0)
             return false;
 
+        if (!result.dead && skill.skillType != 2)
+            MarkGuardContact(caster, target);
+
         if (caster.campId != campId && target.campId == campId && result.hpChange < f64.Zero && !result.dead)
             AlertDefenders(caster, target);
 

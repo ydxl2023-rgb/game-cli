@@ -1,5 +1,13 @@
 # 小镇任务调度
 
+## 英雄发起建设与首领掉落
+
+优先使用现有 CollectMail、Expedition、RepairFacility。发信人填 senderRecruitId，配合 HasCompleted(senderRecruitId) 和 !IsHeroFallen(senderRecruitId)。不填营业设施和 requiresNpc。复用英雄送信逻辑，途中遇到村长当面交付。伊芙 64012 由规则 52 派发。加伦 64030 由规则 61 派发，核对工具远征 64019、首领远征 64023、Stock(78210) 和设施状态。发信仍受空闲规则限制，已生成的修复记录仍受 openAfter 限制。
+
+任务 64023 给首领配置 cargoFromBoss、monsterCargo、cargoIcon、materialId、buildFor 和对应物品奖励。每个章节区域只设一个首领来源，地图使用关卡原有的首领标记。普通出征如 64019 保留最后一名敌人的掉落位置。两关均可配置 hideBuildCosts 隐藏未揭晓的开店成本。切换章节任务的前置时，同步修改 TaskChapter、Order、openAfter、followUps、skipIf 与导演条件，检查后续防守目标已经建成。
+
+沿用 development 的 GamePlugin.ReadConfigFiles 与 IConfigData。产品通过 GamePlugin.LoadConfigFiles 加载 e2cs 导出表。业务定义由 TaskParameters 解析。LevelVirtualWorld 保存首领死亡位置，LevelWorld 在逻辑帧提交后选可行走落点。LevelRoute.BossContract 从有效章节读取目标。DataBaseService.ResolveExpedition 校验关卡、队伍及拾取回执，沿用 construction_cargo 和现有事务。试炼不结算。
+
 ## 派发时机
 
 所有导演规则共用空闲判断。当前有可执行任务或待领取奖励时，不派新任务。任务栏为空或仅有 Idle 占位时，一次只选一条任务链。原任务完结后再按当前条件计算。夜间停业、阵亡导致无法对话时，保留原任务进度。过期提醒和失败条件仍然正常结算。
@@ -382,10 +390,25 @@ TaskEntity.GetStatus 对未开放步骤返回 Locked，对可调度但未选中�
 - FinishTalk 中与队员当面交谈时，将 senderRecruitId 配为雇佣任务 ID，guideRadius 配为交谈半径，单位为 Unity 世界单位。59032、62027 使用 59006 和 3。点击前往按说话人的实时位置引导。队员必须活着、在场、与村长在同一镜头内，且两人之间没有寻路阻挡。离开交谈范围时保留未触发的对话。
 - 设施对话配置 facilityId，沿用设施交互半径和 NPC 出勤规则。59035 使用医院 2，59047 使用旅店 1。救援对话优先使用 rescueTaskId 对应的受伤角色。旁白无需配置说话人。
 
+## 建设任务如何配置
+
+1. 先在 Task 确认本关已有正式 Expedition。用 materialId 指定专件，在 Rewards 中列一次。配置 buildFor 指向设施，monsterCargo 写名称，cargoIcon 写 Sprite 的资源路径。保留原有营业物资奖励。序章的 DefendVillage 使用 buildParts 列出同一战可以追回的多件物资，Rewards 给出数量，raidRetry 用于尚无复活服务的首战。
+2. 两关连续出征时，第一步的 nextExpedition 指向相邻关的任务。两步应使用同章、同站点和兼容的编队限制。后一步的 openAfter 指向前一步。两步的 cargoProgress 分别描述进度和返村目标。对话可用 focusSeconds 让镜头短暂移到 facilityId 的场景位置。
+3. 设施的 UnlockTask 对应首次施工任务。把每个专件和金币写入 costs。RepairFacility 的木材写 repairWood，留空时沿用全局维修数。UnlockFacility 的木材直接写 costs。shortageGuide 为 Tree 时，短缺木材会指向林地。两种建造都要校验来源关领取记录、库存和到场距离。
+4. 在 TaskChapter 排好顺序，邮件与 followUps 配成一组。每个材料任务都要用 skipIf 指向本设施的解锁任务。新导演规则取未使用过的编号，接在上一阶段完成后，核对发件人、开业状态和守卫目标。商户补给使用独立任务，不要在其 Rewards 中放首次建设部件。
+5. [首单与六处建设任务](../village-orders/README.md)包含实际编号。[配置脚本](../../../tools/building-unlocks/configure.mjs)用于本次迁移与校验。日后调数直接维护工作簿，避免重复覆盖业务人员手改内容。
+
 ## 伐木场订单与工人入库
 
-- 参考第 4 章 62012 的一次性 Day 派发、followUps 和各步 openAfter。规则 32 使用首次远征完成、村长存活和无敌人三个条件。规则 8、9、33、10、11 按[设施解锁顺序](../village-orders/README.md)检查任务及设施，openAfter 同时约束旧档已派发的后继。该订单使用优先级 10，夜间补给与紧急防御仍可插队。
+- 参考第 4 章 62012 的一次性 Day 派发、followUps 和各步 openAfter。规则 32 使用首次远征完成、村长存活和无敌人三个条件。规则 51–60、33 按[设施解锁顺序](../village-orders/README.md)检查任务及设施，openAfter 同时约束旧档已派发的后继。该订单使用优先级 10，夜间补给与紧急防御仍可插队。
 - 顾客投递型 Day 任务复用 CollectMail 的 customerId 与 letterId。导演条件满足时记录来访并启动 Arriving，task_dispatch 防止重复来访。商人走到邮箱后提交匹配 serial 的 PostOrder，服务器在一笔事务内写入邮件、转入 Waiting、派发任务及 followUps，并回传任务快照。不要把当前收信任务当作顾客出发条件。已到信的旧档继续收信，在途旧档收回未到信的收信提示，保留原来访。普通 NPC 投信与常规木材交易保持原流程。
 - 户外交付可配 outdoor=true（62016）。保留建筑点位和距离校验，允许工坊修复前使用堆场。显式 requiredFacilityId 仍然有效。StockOrder 的缺料指引按 costs 中的木材数量计算。businessAfter 单独约束其他商铺的顾客，避免提前开放首单时改变后期营业进度。
 - WorkerDelivery 按 facilityId、materialId 匹配工人实际入库的资源，Target 为累计份数。62028 需要伐木场 11 入库木材 70002 一份。沿用已提交检查点的工作周期差额，同步进度和领取状态。当前接入伐木工，每种新增生产来源需在其结算事务中调用 RecordWorkerDelivery。手动采集、购买、库存余额均不计入。
 - 62029 复用 DefendVillage 和 raidBuildingId。变更袭击对象时核对 propFacility 的 BuildingId 和 propBuilding。
+
+## 雇佣接送（2026-12-29）
+
+- 所有新雇佣共用狮鹫接送。TaskSystem 仅在服务端确认新合同后发出 hireTaskId。英雄通过 ReceiveFreeHero 的 freeHire 合同进入队列，工人通过 RecruitWorker 首次领取进入队列。读档恢复、重复回包、原地救援和治疗均不触发新雇佣。
+- 工人在 propTask 中配置 facilityId 与 workerRole。LumberMill 参考 59018，落在堆场卸货格，沿用 reportSeconds 和 speech。GoldMine 参考 59017，落在采矿位。已有常驻角色的服务岗位使用对应建筑的 NPC 站位。新增独立工作模型时提供对应的工作落点和乘客模型，并在 pendingHires 出队后才启动工作。
+- 复用章节内目标为 Master 的 FlyTo 动作和 stationId 配置。现用 62022 的狮鹫预制和航线，orbitCount 为 1。英雄落在村长附近，工人有固定工作地点。接送串行，前一只狮鹫返航后再接下一位。保持驿站航线可供预载。
+- [隔离存档验证记录](../../../runs/20261229-migration-hire-flight/)覆盖伐木工、矿工、驿站英雄和重登。收银台任务仍关闭。

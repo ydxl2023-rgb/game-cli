@@ -29,6 +29,7 @@ public sealed partial class DataBaseService
             letter = (VillageLetter)Int(row, "letter"),
             units = Int(row, "units"),
             counter = Int(row, "counter") != 0 && TaskParameters.Worker("Cashier").id != 0,
+            millGold = row.GetInt64("mill_gold"),
             nextVisit = row.GetInt64("next_visit")
         };
     }
@@ -42,15 +43,50 @@ public sealed partial class DataBaseService
             (int)CustomerStage.Arriving, letter, (int)CustomerStage.Away) == 1;
     }
 
+    /// <summary>Keep receipts at the mill while the chief or the building is down.</summary>
+    /// <param name="session">Current village transaction.</param>
+    /// <returns>Whether the chief can receive this payout.</returns>
+    private bool CanCollectMillGold(ISqlSession session)
+    {
+        var mill = Config.Excel.facilityConfig[lumber.job.facilityId];
+
+        return (long)session.Scalar("SELECT COUNT(*) FROM master_facilities WHERE facility_id=?"
+            + " AND NOT EXISTS(SELECT 1 FROM world_buildings WHERE building_id=? AND hp_raw<=0)"
+            + " AND NOT EXISTS(SELECT 1 FROM world_fallen WHERE hero_id="
+            + "(SELECT main_hero_id FROM master_player WHERE pid=1))", mill.ID, mill.BuildingId) != 0;
+    }
+
     /// <summary>Accept arrivals only for this visit and pay exactly once after pickup.</summary>
+    /// <param name="session">Current village transaction.</param>
+    /// <param name="request">Customer or collection milestone.</param>
+    /// <param name="result">Reply for the accepted transaction.</param>
+    /// <param name="stories">Task letters keyed by letter id.</param>
+    /// <param name="market">Repeat customer route and stock threshold.</param>
+    /// <param name="staffed">Whether the mill employs a lumberjack.</param>
+    /// <param name="needsWages">Allow a direct sale to finance the initial hire.</param>
+    /// <param name="spare">Available timber outside task reserves.</param>
+    /// <param name="gold">Current wallet balance after settlement.</param>
     private void Trade(ISqlSession session, ReqVillageMail request, VillageMailResponse result,
         System.Collections.Generic.Dictionary<int, TaskParameters> stories, TaskParameters market,
-        bool staffed, long spare, ref long gold)
+        bool staffed, bool needsWages, long spare, ref long gold)
     {
         var order = ReadOrder(session);
+        if (request.action == MailAction.CollectMillGold)
+        {
+            if (staffed && order.millGold > 0 && CanCollectMillGold(session))
+            {
+                session.Execute("UPDATE village_order SET mill_gold=0");
+                gold = AddResource(session, products.gold, order.millGold);
+                session.Execute("UPDATE master_player SET revision=revision+1 WHERE pid=1");
+                result.collectedMillGold = order.millGold;
+            }
+
+            return;
+        }
+
         if (order.stage == CustomerStage.Away)
         {
-            if (staffed && spare >= market.minimumStock && request.villageMinute >= order.nextVisit)
+            if ((staffed || needsWages) && spare >= market.minimumStock && request.villageMinute >= order.nextVisit)
                 StartVisit(session, (int)VillageLetter.Timber);
 
             return;
@@ -88,9 +124,13 @@ public sealed partial class DataBaseService
                 return;
 
             long coins = order.units * MailTerms.unitPrice;
-            gold = AddResource(session, 70001, coins);
+            bool deposit = staffed && order.letter == VillageLetter.Timber && !scripted && !order.counter;
+            if (!deposit)
+                gold = AddResource(session, products.gold, coins);
+
             RecordTrade(session, request.villageMinute / 1440, hearth.logging.facilityId, order.units, coins);
-            session.Execute("UPDATE village_order SET stage=?", (int)CustomerStage.Paid);
+            session.Execute("UPDATE village_order SET stage=?,mill_gold=mill_gold+?",
+                (int)CustomerStage.Paid, deposit ? coins : 0);
             session.Execute("UPDATE village_mail SET stage=3,gold=?,wood=?,due=0 WHERE id=?",
                 coins, -order.units, (int)order.letter);
             session.Execute("UPDATE master_player SET revision=revision+1 WHERE pid=1");

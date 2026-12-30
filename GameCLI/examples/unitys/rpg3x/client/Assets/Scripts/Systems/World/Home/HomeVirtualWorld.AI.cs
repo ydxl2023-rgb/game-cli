@@ -71,6 +71,17 @@ public abstract partial class PartyVirtualWorld
             && TryFindActor(id, out defender);
     }
 
+    /// <summary>Resolve the deployed actor even when the hero was already dead at login.</summary>
+    /// <param name="hero">Roster identity.</param>
+    /// <param name="member">Deployed actor identity.</param>
+    /// <returns>Whether the roster member is present in this world.</returns>
+    internal bool MemberId(int hero, out int member)
+    {
+        member = actorId;
+
+        return hero == villageChief || defenders.TryGetValue(hero, out member);
+    }
+
     /// <summary>Check the short segment between speakers against the village obstacle grid.</summary>
     /// <param name="target">Speaker position.</param>
     /// <returns>Whether the segment is unobstructed.</returns>
@@ -166,7 +177,8 @@ public abstract partial class PartyVirtualWorld
         var distance = F64Vector3D.Distance(site, spawn);
         var offset = distance > f64.Zero ? f64.Ratio(5, 2) / distance : f64.Zero;
         var approach = new F64Vector3D(site.X + inward.X * offset, site.Y, site.Z + inward.Z * offset);
-        if (!TryReserveMonsterSpawn(int.MinValue, approach, out revivalPoint, occupied, spawn))
+        if (!TryReserveMonsterSpawn(int.MinValue, approach, out revivalPoint, occupied, spawn,
+            MemberRadius(FindActor(member))))
             return false;
 
         navigation.RemoveAgent(int.MinValue);
@@ -176,15 +188,11 @@ public abstract partial class PartyVirtualWorld
         return true;
     }
 
-    private bool MemberId(int hero, out int member)
-    {
-        member = actorId;
-
-        return hero == villageChief || defenders.TryGetValue(hero, out member);
-    }
-
     /// <summary>Restore only the selected casualty after the local server commits payment.</summary>
-    internal bool ApplyRevival(RevivalResult result)
+    /// <param name="result">Committed revival receipt.</param>
+    /// <param name="rebirthDuration">Duration of the equipped get-up motion.</param>
+    /// <returns>Whether the selected casualty was restored.</returns>
+    internal bool ApplyRevival(RevivalResult result, f64 rebirthDuration)
     {
         var request = requestedRevival;
         if (request == null || request.heroId != result.death.heroId || request.stamp != result.death.stamp)
@@ -208,6 +216,10 @@ public abstract partial class PartyVirtualWorld
 
         var rule = RevivalRules.For(death);
         var hero = FindActor(id);
+        if (!TryReserveMonsterSpawn(int.MinValue, revivalPoint, out var landing, bodyRadius: MemberRadius(hero)))
+            throw new InvalidOperationException("No free revival position.");
+
+        navigation.RemoveAgent(int.MinValue);
         ResetMember(hero);
         var maxHp = Stat(hero, UnitProperty.MaxHp);
         var hp = rule.HpPercent == 100 ? maxHp : Percent(hero, rule.HpPercent, UnitProperty.MaxHp);
@@ -215,13 +227,13 @@ public abstract partial class PartyVirtualWorld
         hero.SetPropertyBaseValue((int)BattlePower.Rage, f64.Zero);
         hero.SetPropertyBaseValue((int)BattlePower.Energy, f64.FromInt(100));
         hero.SetPropertyBaseValue((int)UnitProperty.Mp, Stat(hero, UnitProperty.MaxMp));
-        var food = Nutrition(death.heroId, clock.time.totalMinutes);
-        food.units = Math.Max(food.units, rule.Satiety * 60);
-        if (food.units >= kitchen.weak * 60)
-            food.starving = false;
+        var food = nutrition[death.heroId];
+        if (rule.Satiety > 0)
+            food.Restore(rule.Satiety);
 
+        hero.PlayRebirth(rebirthDuration);
         EmitCommand(RenderCommand.CreateRevive(id));
-        PlaceMember(hero, revivalPoint);
+        PlaceMember(hero, landing);
         RefreshFoodBonus(hero, food);
         EmitCommand(RenderCommand.CreateHealth(id, hp, maxHp));
         if (hero != actor && rule.Aftercare != 0)
@@ -285,7 +297,7 @@ public abstract partial class PartyVirtualWorld
             post = new F64Vector3D(site.X + outward.X * offset, site.Y, site.Z + outward.Z * offset);
         }
 
-        if (!TryReserveMonsterSpawn(int.MinValue, post, out var point, occupied))
+        if (!TryReserveMonsterSpawn(int.MinValue, post, out var point, occupied, bodyRadius: candidate.bodyRadius))
             return false;
 
         navigation.RemoveAgent(int.MinValue);
@@ -316,7 +328,9 @@ public abstract partial class PartyVirtualWorld
             recruitedActors[recruitId] = defender.actorId;
 
         RestoreCasualty(heroId, defender);
-        RestoreNutrition(heroId, defender);
+        if (kitchen != null)
+            RestoreNutrition(heroId, defender, candidate.satietyMax);
+
         if (recovery != null)
         {
             var hp = f64.Min(f64.FromRaw(recovery.hpRaw), Stat(defender, UnitProperty.MaxHp));
@@ -336,7 +350,7 @@ public abstract partial class PartyVirtualWorld
     /// <param name="reachableFrom">Require a path from this point when placing revived heroes.</param>
     /// <returns>Whether a free cell was reserved within thirty-two cells.</returns>
     private bool TryReserveMonsterSpawn(int reservationId, F64Vector3D requested, out F64Vector3D point,
-        List<F64Vector3D> occupied = null, F64Vector3D? reachableFrom = null)
+        List<F64Vector3D> occupied = null, F64Vector3D? reachableFrom = null, f64 bodyRadius = default)
     {
         point = F64Vector3D.Zero;
         if (!navigation.TryWorldToCell(requested, out var origin))
@@ -350,7 +364,9 @@ public abstract partial class PartyVirtualWorld
                 {
                     if (Math.Max(Math.Abs(x), Math.Abs(z)) != radius)
                         continue;
-                    if (!navigation.TryAddAgent(reservationId, origin.x + x, origin.z + z, f64.One))
+
+                    if (!navigation.CanStand(reservationId, origin.x + x, origin.z + z, bodyRadius)
+                        || !navigation.TryAddAgent(reservationId, origin.x + x, origin.z + z, f64.One, bodyRadius))
                         continue;
 
                     navigation.TryGetAgentState(reservationId, out var state);
@@ -508,19 +524,44 @@ public abstract partial class PartyVirtualWorld
     /// <summary>Install a uniquely owned tree and skill collection.</summary>
     /// <param name="value">Actor receiving a unique skill collection and input.</param>
     /// <param name="characterId">Original character configuration identity.</param>
-    private void InstallMonsterAI(IActor value, int characterId)
+    private void InstallMonsterAI(IActor value, int characterId, int scalePercent)
+    {
+        InstallCombatAI(value, MonsterTemplate(characterId), scalePercent);
+    }
+
+    /// <summary>Resolve the same body for spawn placement and movement.</summary>
+    private WorldSpawnCandidate MonsterTemplate(int characterId)
     {
         var setting = (PartyVirtualWorldConfigure)configure;
-        var candidate = setting.spawnGroups.SelectMany(group => group.candidates)
-            .First(item => item.characterId == characterId);
 
-        InstallCombatAI(value, candidate);
+        return setting.spawnGroups.SelectMany(group => group.candidates)
+            .First(item => item.characterId == characterId);
+    }
+
+    /// <summary>Additional center distance allowed by the two combat footprints.</summary>
+    private f64 BodyReach(IActor source, IActor target)
+    {
+        if (source == target)
+            return f64.Zero;
+
+        var radius = navigation.GetBodyRadius(source.actorId);
+
+        return target is BuildingActor ? radius : radius + navigation.GetBodyRadius(target.actorId);
+    }
+
+    /// <summary>Planar gap between bodies. Building points already lie on the perimeter.</summary>
+    private f64 BodyDistance(IActor source, IActor target)
+    {
+        var origin = GetActorPosition(source.actorId);
+        var delta = GetTargetPoint(origin, target) - origin;
+
+        return f64.Max(f64.Zero, f64.Sqrt(delta.X * delta.X + delta.Z * delta.Z) - BodyReach(source, target));
     }
 
     /// <summary>Share skill frames, navigation and behavior between invaders and defenders.</summary>
     /// <param name="value">Controlled actor.</param>
     /// <param name="candidate">Detached combat setup.</param>
-    private void InstallCombatAI(IActor value, WorldSpawnCandidate candidate)
+    private void InstallCombatAI(IActor value, WorldSpawnCandidate candidate, int scalePercent = 100)
     {
         foreach (var entry in candidate.skills)
         {
@@ -545,7 +586,7 @@ public abstract partial class PartyVirtualWorld
         }
 
         navigation.AddAgent(value.actorId, GetActorPosition(value.actorId),
-            value.GetPropertyValue((int)UnitProperty.Speed));
+            value.GetPropertyValue((int)UnitProperty.Speed), candidate.bodyRadius * f64.Ratio(scalePercent, 100));
         navigation.SetCrowdWeight(value.actorId, 1);
         BindMonsterSkillEvents(value);
 
@@ -581,7 +622,8 @@ public abstract partial class PartyVirtualWorld
             var owner = control.owner;
             bool canAct = control.CanAct();
             if (!publish && navigation.TryGetAgentState(owner.actorId, out _))
-                navigation.SetCrowdWeight(owner.actorId, canAct && !owner.isReacting && owner.currentSkillExecution == null ? 1 : int.MaxValue);
+                navigation.SetCrowdWeight(owner.actorId,
+                    canAct && !owner.isReacting && owner.currentSkillExecution == null ? 1 : 2);
 
             if (!canAct || !(owner.input is AIInput input) || !input.agent.enabled)
             {
@@ -625,8 +667,7 @@ public abstract partial class PartyVirtualWorld
             monsterMoves.Add(new FightInput(owner.actorId, delta.X, delta.Z));
             EmitCommand(RenderCommand.CreatePose(owner.actorId, sample.position, control.facing));
             var speed = walking ? walkSpeed : owner.GetPropertyValue((int)UnitProperty.Speed);
-            EmitCommand(RenderCommand.CreateLocomotion(owner.actorId,
-                sample.separated || delta == F64Vector3D.Zero ? f64.Zero : speed, walking));
+            PublishLocomotion(owner.actorId, sample.separated || delta == F64Vector3D.Zero ? f64.Zero : speed, walking);
         }
 
         if (!publish && rank == 0)
@@ -689,8 +730,11 @@ public abstract partial class PartyVirtualWorld
 
             var delta = GetTargetPoint(origin, receiver) - origin;
             var distance = delta.X * delta.X + delta.Z * delta.Z;
-            if (distance > range * range
-                || skill.checkType == 7 && distance < skill.skill.minDistance * skill.skill.minDistance)
+            var reach = BodyReach(caster, receiver);
+            var maximum = range + reach;
+            var minimum = skill.skill.minDistance + reach;
+            if (distance > maximum * maximum
+                || skill.checkType == 7 && skill.skill.minDistance > f64.Zero && distance < minimum * minimum)
                 continue;
 
             if ((skill.checkType == 0 || skill.checkType == 5) && skill.angle < f64.FromInt(180))
@@ -795,7 +839,7 @@ public abstract partial class PartyVirtualWorld
         /// <returns>Whether the actor can perform autonomous actions.</returns>
         public bool CanAct()
         {
-            return owner.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero
+            return !owner.isReviving && owner.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero
                 && !world.effects.HasStatus(owner, stunStatus);
         }
 
@@ -999,7 +1043,8 @@ public abstract partial class PartyVirtualWorld
         /// <summary>Match the leading live hero and add an attack-scaled margin.</summary>
         /// <param name="guard">Hero claiming this monster.</param>
         /// <param name="multiplier">Bonus in units of attack power.</param>
-        public void TakeLead(IActor guard, int multiplier)
+        /// <param name="ensureSwitch">Also clear the normal threat-switch threshold without forcing a target.</param>
+        public void TakeLead(IActor guard, int multiplier, bool ensureSwitch = false)
         {
             var highest = f64.Zero;
             var own = f64.Zero;
@@ -1014,6 +1059,13 @@ public abstract partial class PartyVirtualWorld
                 }
             }
 
+            if (ensureSwitch)
+            {
+                var rules = ((PartyVirtualWorldConfigure)world.configure).threatSwitch;
+                bool ranged = world.monsterControls.TryGetValue(guard.actorId, out var member)
+                    && member.candidate.rangedThreat;
+                highest *= f64.Ratio(ranged ? rules.rangedPercent : rules.meleePercent, 100);
+            }
             var bonus = f64.Max(f64.One, Stat(guard, UnitProperty.Attack)) * f64.FromInt(multiplier);
             AddHatred(guard, f64.Max(f64.Zero, highest - own) + bonus);
         }
@@ -1032,20 +1084,32 @@ public abstract partial class PartyVirtualWorld
             return f64.Zero;
         }
 
-        /// <summary>Prioritize loose enemies before rivals approaching the tank's threat.</summary>
-        public int GuardRisk()
+        /// <summary>Keep untouched ambient monsters outside a party's contact-coverage rotation.</summary>
+        /// <param name="camp">Party camp identity.</param>
+        /// <returns>Whether a living party member has established positive threat.</returns>
+        public bool HasPartyThreat(int camp)
         {
+            return hatred != null && hatred.Any(entry => entry.damage > f64.Zero && entry.hero.campId == camp
+                && Stat(entry.hero, UnitProperty.Hp) > f64.Zero);
+        }
+
+        /// <summary>Prioritize loose enemies before rivals approaching the tank's threat.</summary>
+        /// <param name="guard">Tank whose threat is being assessed; the leader is the rescue default.</param>
+        /// <returns>Loose, unstable or controlled threat priority.</returns>
+        public int GuardRisk(IActor guard = null)
+        {
+            guard ??= world.actor;
             if (world.monsterTargets.TryGetValue(owner.actorId, out var victim)
-                && victim is MasterActor && victim != world.actor && Stat(victim, UnitProperty.Hp) > f64.Zero)
+                && victim is MasterActor && victim != guard && Stat(victim, UnitProperty.Hp) > f64.Zero)
                 return 2;
 
             if (hatred == null)
                 return 0;
 
-            var warning = ThreatOf(world.actor) * f64.FromInt(world.guardPolicy.warningPercent);
+            var warning = ThreatOf(guard) * f64.FromInt(world.guardPolicy.warningPercent);
             foreach (var entry in hatred)
             {
-                if (entry.hero != world.actor && entry.damage > f64.Zero && entry.damage * f64.FromInt(100) >= warning
+                if (entry.hero != guard && entry.damage > f64.Zero && entry.damage * f64.FromInt(100) >= warning
                     && Stat(entry.hero, UnitProperty.Hp) > f64.Zero && world.IsWithinDetection(owner, entry.hero))
                     return 1;
             }
@@ -1146,6 +1210,10 @@ public abstract partial class PartyVirtualWorld
 
             if (rescuePending && activeAlarm && world.Challenge(owner, attacker))
                 rescuePending = false;
+
+            var guardTarget = world.GuardOpponent(owner);
+            if (guardTarget != null)
+                objective = guardTarget;
 
             var entries = owner == world.actor
                 ? ((PartyVirtualWorldConfigure)world.configure).skills.Values
@@ -1267,10 +1335,12 @@ public abstract partial class PartyVirtualWorld
         {
             var target = world.GetSkillTarget(owner, selected);
 
-            var range = world.AttackRange(owner, selected);
+            if (target == null)
+                return false;
 
-            return target != null && Distance(target) <= range * range
-                && Distance(target) >= selected.minDistance * selected.minDistance;
+            var gap = world.BodyDistance(owner, target);
+
+            return gap <= world.AttackRange(owner, selected) && gap >= selected.minDistance;
         }
 
         /// <summary>Approach or retreat to the selected casting range.</summary>
@@ -1341,7 +1411,7 @@ public abstract partial class PartyVirtualWorld
                             if (previous > f64.Zero && entryDistance >= previous)
                             {
                                 world.navigation.StopAgentImmediately(owner.actorId);
-                                world.CollectBuildingPositions(world.invasionTarget, selected.minDistance, selected.maxDistance);
+                                world.CollectAttackPositions(owner, world.invasionTarget, selected.minDistance, selected.maxDistance);
                                 if (world.navigation.TryApproach(owner.actorId, world.entryCandidates))
                                     return BehaviorStatus.Running;
                             }
@@ -1374,7 +1444,8 @@ public abstract partial class PartyVirtualWorld
                     else
                         away = new F64Vector3D(away.X / length, f64.Zero, away.Z / length);
 
-                    var range = (selected.minDistance + selected.maxDistance) / f64.FromInt(2);
+                    var range = (selected.minDistance + selected.maxDistance) / f64.FromInt(2)
+                        + world.BodyReach(owner, target);
                     destination = new F64Vector3D(destination.X + away.X * range,
                         destination.Y, destination.Z + away.Z * range);
                 }
@@ -1418,11 +1489,11 @@ public abstract partial class PartyVirtualWorld
                 return false;
 
             var range = world.AttackRange(owner, selected);
-            int radius = f64.CeilToInt(range / world.map.cellSize);
-            if (radius > 3 && !rogue)
+            if (range > world.map.cellSize * f64.FromInt(3) && !rogue)
                 return false;
 
-            radius = System.Math.Min(3, radius);
+            range = f64.Min(range, world.map.cellSize * f64.FromInt(3)) + world.BodyReach(owner, target);
+            int radius = f64.CeilToInt(range / world.map.cellSize);
             var center = world.GetActorPosition(target.actorId);
             var tank = world.position - center;
             bool flank = rogue && F64Vector3D.Length(tank) <= range + world.map.cellSize
@@ -1448,7 +1519,8 @@ public abstract partial class PartyVirtualWorld
 
                     var point = world.navigation.GetCellCenter(x, z);
                     var delta = point - center;
-                    if (F64Vector3D.Dot(delta, delta) > range * range)
+                    if (F64Vector3D.Dot(delta, delta) > range * range
+                        || !world.navigation.CanStand(owner.actorId, x, z, world.navigation.GetBodyRadius(owner.actorId)))
                         continue;
 
                     if (F64Vector3D.Dot(tank, delta) > f64.Zero)
@@ -1550,10 +1622,9 @@ public abstract partial class PartyVirtualWorld
         /// <returns>Squared planar distance.</returns>
         private f64 Distance(IActor target)
         {
-            var origin = world.GetActorPosition(owner.actorId);
-            var delta = world.GetTargetPoint(origin, target) - origin;
+            var gap = world.BodyDistance(owner, target);
 
-            return delta.X * delta.X + delta.Z * delta.Z;
+            return gap * gap;
         }
 
     }

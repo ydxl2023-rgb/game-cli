@@ -254,7 +254,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
         clinicExits.Clear();
         stationRoutes.Clear();
         hireFlight = null;
-        hireRider = null;
+        pendingHires.Clear();
         taskTemplates.Clear();
         ClearActionEffect();
         flight = null;

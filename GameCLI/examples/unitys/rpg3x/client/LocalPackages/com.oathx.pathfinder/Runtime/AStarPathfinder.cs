@@ -165,12 +165,12 @@ namespace Oathx.Pathfinder
         /// <returns>Independent immutable route.</returns>
         /// <param name="occupied">Temporary crowd reservations for a bounded detour.</param>
         internal GridPath FindPath(int startX, int startZ, int goalX, int goalZ,
-            int[] regions, bool[] allowedRegions, HashSet<int> occupied = null)
+            int[] regions, bool[] allowedRegions, HashSet<int> occupied = null, f64 radius = default)
         {
             lock (gate)
             {
                 lock (obstacles != null ? obstacles.syncRoot : gate)
-                    return Search(startX, startZ, goalX, goalZ, regions, allowedRegions, occupied);
+                    return Search(startX, startZ, goalX, goalZ, regions, allowedRegions, occupied, radius);
             }
         }
 
@@ -184,11 +184,12 @@ namespace Oathx.Pathfinder
         /// <returns>Independent immutable route.</returns>
         /// <param name="occupied">Temporary reservations for this request only.</param>
         private GridPath Search(int startX, int startZ, int goalX, int goalZ,
-            int[] regions, bool[] allowedRegions, HashSet<int> occupied)
+            int[] regions, bool[] allowedRegions, HashSet<int> occupied, f64 radius)
         {
             if (!grid.IsWalkable(startX, startZ) || obstacles != null && obstacles.IsBlocked(startX, startZ))
                 return Empty(PathStatus.InvalidStart, 0);
-            if (!grid.IsWalkable(goalX, goalZ) || obstacles != null && obstacles.IsBlocked(goalX, goalZ))
+            if (!grid.IsWalkable(goalX, goalZ) || obstacles != null
+                && (obstacles.IsBlocked(goalX, goalZ) || !obstacles.Fits(goalX, goalZ, radius)))
                 return Empty(PathStatus.InvalidGoal, 0);
             if (regions != null && (regions.Length != distances.Length || allowedRegions == null))
                 throw new ArgumentException("Invalid corridor mapping.");
@@ -204,7 +205,7 @@ namespace Oathx.Pathfinder
             distances[start] = 0;
             Push(frontier, new Entry(start, 0, Estimate(startX, startZ, goalX, goalZ)));
 
-            if (!Expand(goalX, goalZ, regions, allowedRegions, false, out int visited, occupied))
+            if (!Expand(goalX, goalZ, regions, allowedRegions, false, out int visited, occupied, radius))
                 return Empty(PathStatus.Unreachable, visited);
 
             return Build(goal, parents, distances[goal], visited);
@@ -267,7 +268,7 @@ namespace Oathx.Pathfinder
 
         /// <summary>Reverse searches store the winning candidate index instead of a route parent.</summary>
         private bool Expand(int goalX, int goalZ, int[] regions, bool[] allowedRegions, bool reverse,
-            out int visited, HashSet<int> occupied = null)
+            out int visited, HashSet<int> occupied = null, f64 radius = default)
         {
             var heap = frontier;
             int goal = goalZ * grid.width + goalX;
@@ -313,6 +314,10 @@ namespace Oathx.Pathfinder
                             continue;
                         if (discovered[next] == generation && (candidate > distances[next]
                             || candidate == distances[next] && (!reverse || current.rank >= parents[next])))
+                            continue;
+
+                        if (radius > f64.Zero && (!obstacles.Fits(nx, nz, radius)
+                            || diagonal && (!obstacles.Fits(x, nz, radius) || !obstacles.Fits(nx, z, radius))))
                             continue;
 
                         discovered[next] = generation;

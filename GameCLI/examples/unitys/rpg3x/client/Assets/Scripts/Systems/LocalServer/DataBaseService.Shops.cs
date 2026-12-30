@@ -99,14 +99,38 @@ public sealed partial class DataBaseService
         return balance;
     }
 
+    /// <summary>Charge the available coins and cover the rest as emergency care.</summary>
+    /// <param name="session">Active sale transaction.</param>
+    /// <param name="hero">Patient roster identity.</param>
+    /// <param name="fee">Configured treatment fee.</param>
+    /// <returns>Actual revenue credited to the village.</returns>
+    private long ChargeMedicine(ISqlSession session, int hero, int fee)
+    {
+        OpenWallet(session, hero);
+        long balance = (long)session.Scalar("SELECT COALESCE(MAX(coins),0) FROM hero_wallet WHERE hero_id=?", hero);
+        long payment = System.Math.Min(balance, fee);
+        if (payment > 0)
+            session.Execute("UPDATE hero_wallet SET coins=coins-? WHERE hero_id=?", payment, hero);
+
+        return payment;
+    }
+
     /// <summary>Open a recruit wallet on first use and debit only a confirmed serving.</summary>
     private bool SpendMealFee(ISqlSession session, int hero)
     {
-        session.Execute("INSERT OR IGNORE INTO hero_wallet SELECT id,? FROM server_hero"
-            + " WHERE id=? AND unlocked=1 AND recruit_task_id>0", mealSupply.startingGold, hero);
+        OpenWallet(session, hero);
 
         return session.Execute("UPDATE hero_wallet SET coins=coins-? WHERE hero_id=? AND coins>=?",
             mealSupply.mealFee, hero, mealSupply.mealFee) == 1;
+    }
+
+    /// <summary>Initialize an employed hero's purse only once.</summary>
+    /// <param name="session">Active shop transaction.</param>
+    /// <param name="hero">Roster identity.</param>
+    private void OpenWallet(ISqlSession session, int hero)
+    {
+        session.Execute("INSERT OR IGNORE INTO hero_wallet SELECT id,? FROM server_hero"
+            + " WHERE id=? AND unlocked=1 AND recruit_task_id>0", mealSupply.startingGold, hero);
     }
 
     /// <summary>Only the specified hero buying the specified product can complete a directed sale.</summary>

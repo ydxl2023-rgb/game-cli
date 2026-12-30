@@ -41,6 +41,13 @@ public sealed class WorldSpawnConfigure
 /// <summary>One profession candidate with its own character properties.</summary>
 public sealed class WorldSpawnCandidate
 {
+    /// <summary>Satiety limit in points for a village defender.</summary>
+    public int satietyMax
+    { get; set; }
+
+    /// <summary>Configured horizontal footprint in world units.</summary>
+    public f64 bodyRadius;
+
     public int protectPriority;
     public bool rangedThreat;
     public bool eliteThreat;

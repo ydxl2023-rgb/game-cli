@@ -97,19 +97,28 @@ public sealed class TaskSystem : RuntimeSystem
             return true;
         }
 
-        if (response?.operation == TaskOperation.LevelClear)
+        if (response?.operation == TaskOperation.LevelClear || response?.operation == TaskOperation.LevelCargo)
         {
             var home = XPluginManager.GetSingleton().QueryPlugin<GamePlugin>().Query<HomeSystem>();
+            if (code != (int)ServerError.None)
+                return home.ReceiveLevelClear(null);
 
-            if (code == (int)ServerError.None && response.bag != null)
+            var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+            if (!master)
+                return false;
+
+            if (response.operation == TaskOperation.LevelCargo)
+                master.tasks.Apply(response.tasks);
+            else if (response.taskId > 0)
+                master.ApplyTasks(response);
+            else if (response.bag != null)
             {
-                var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
                 master.bag.Restore(response.bag);
                 foreach (var pair in response.resources)
                     master.ApplyBalance(new TaskResource { id = pair.Key, number = pair.Value });
             }
 
-            return home.ReceiveLevelClear(code == (int)ServerError.None ? response : null);
+            return home.ReceiveLevelClear(response);
         }
 
         if (response?.operation == TaskOperation.DrawWater)
@@ -185,14 +194,29 @@ public sealed class TaskSystem : RuntimeSystem
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
         int previous = master.tasks.foregroundId;
         int contract = response.hero?.recruitTaskId ?? 0;
-        bool hired = contract > 0 && master.GetRecruitedHero(contract) == null && TaskParameters.Definition(contract).freeHire;
+        int hire = 0;
+        if (contract > 0 && master.GetRecruitedHero(contract) == null && TaskParameters.Definition(contract).freeHire)
+            hire = contract;
+        else if (response.operation == TaskOperation.Objective)
+        {
+            foreach (var task in response.tasks)
+            {
+                if (task.claimed && master.tasks.GetStatus(task.taskId) != TaskStatus.Claimed
+                    && Config.Excel.taskConfig.TryGetValue(task.taskId, out var row)
+                    && row.Condition == "RecruitWorker")
+                {
+                    hire = task.taskId;
+                    break;
+                }
+            }
+        }
 
         if (!master.ApplyTasks(response))
             return false;
 
         if (response.operation == TaskOperation.Objective)
         {
-            PublishCurrent(response.taskId, response.deliveredPortions, hired ? contract : 0);
+            PublishCurrent(response.taskId, response.deliveredPortions, hire);
         }
         else
         {

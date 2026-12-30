@@ -43,7 +43,7 @@ public sealed partial class HomeSystem
 
         world.ReceiveWallets(response);
         master.accounts = response.accounts;
-        world.ReceiveOrder(response.order);
+        world.ReceiveOrder(response.order, response.collectedMillGold);
         world.ReceiveShops(response);
         if (response.payment != null)
             XPluginManager.GetSingleton().QueryPlugin<GamePlugin>().Query<TaskSystem>().TaskInteract(0, response.payment);

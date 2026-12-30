@@ -34,6 +34,7 @@ propBuffConfig = {
 	[10012]:{ID:10012,NumID:10012,GroupId:10012,Type:1,Quality:1,Cost:"",GroupType:2,CombineType:1,Layer:1,MutexId:"",Dispels:"",Tooltip:"",Duration:6,Effects:"[[\"AddStatus\",128,10]]",Icon:"",Skin:"",AcquireSfx:"[\"effects/configs/common/lu_war07\",\"effects/configs/common/lu_war08\"]",VanishSfx:"",Version:"",MissingFields:"Cost,MutexId,Dispels,Tooltip,Icon,Skin,VanishSfx,Version"},
 	[10013]:{ID:10013,NumID:10013,GroupId:10013,Type:1,Quality:1,Cost:"",GroupType:2,CombineType:1,Layer:1,MutexId:"",Dispels:"",Tooltip:"",Duration:6,Effects:"[[\"Attr\",[[\"MUL\",525,300]]]]",Icon:"",Skin:"",AcquireSfx:"[\"effects/configs/common/lu_war13\"]",VanishSfx:"",Version:"",MissingFields:"Cost,MutexId,Dispels,Tooltip,Icon,Skin,VanishSfx,Version"},
 	[30001]:{ID:30001,NumID:30001,GroupId:30001,Type:1,Quality:1,Cost:"",GroupType:1,CombineType:1,Layer:1,MutexId:"",Dispels:"",Tooltip:"",Duration:0,Effects:"[[\"Attr\",[[\"MUL\",502,60]]]]"},
-	[30002]:{ID:30002,NumID:30002,GroupId:30002,Type:1,Quality:1,Cost:"",GroupType:2,CombineType:1,Layer:1,MutexId:"",Dispels:"",Tooltip:"",Duration:2,Effects:"[[\"AddStatus\",1,0]]",Icon:"",Skin:"",AcquireSfx:"[\"effects/configs/common/skill_effect_stun\"]"}
+	[30002]:{ID:30002,NumID:30002,GroupId:30002,Type:1,Quality:1,Cost:"",GroupType:2,CombineType:1,Layer:1,MutexId:"",Dispels:"",Tooltip:"",Duration:2,Effects:"[[\"AddStatus\",1,0]]",Icon:"",Skin:"",AcquireSfx:"[\"effects/configs/common/skill_effect_stun\"]"},
+	[30101]:{ID:30101,NumID:30101,GroupId:30101,Type:2,Quality:1,Cost:"",GroupType:0,CombineType:1,Layer:1,MutexId:"",Dispels:"",Tooltip:"",Duration:8,Effects:"[]",Icon:"",Skin:"",AcquireSfx:"",VanishSfx:"",Version:"",MissingFields:"Cost,MutexId,Dispels,Tooltip,Icon,Skin,AcquireSfx,VanishSfx,Version"}
 
 }

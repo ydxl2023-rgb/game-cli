@@ -26,8 +26,14 @@ public sealed partial class HomeSystem : RuntimeSystem
     /// <summary>Forward the server checkpoint before enabling the next camp.</summary>
     internal bool ReceiveLevelClear(TaskResponse result)
     {
-        if (result != null)
-            XEntityManager.GetSingleton().QueryEntity<MasterEntity>().UpdateChapter(result.chapter);
+        if (result?.chapter != null)
+        {
+            var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+            if (!master)
+                return false;
+
+            master.UpdateChapter(result.chapter);
+        }
 
         return world != null && world.ReceiveLevelClear(result);
     }
@@ -157,7 +163,12 @@ public sealed partial class HomeSystem : RuntimeSystem
     /// <summary>Supply a waiting patient after the sale is confirmed.</summary>
     private bool OnMedicineSold(HomeMedicineSold receipt)
     {
-        return world != null && world.SupplyPatients(receipt.sale);
+        if (world == null)
+            return false;
+
+        SendMail(MailAction.Sync);
+
+        return world.SupplyPatients(receipt.sale);
     }
 
     /// <summary>Forward the receipt to the simulation at its next completed frame.</summary>

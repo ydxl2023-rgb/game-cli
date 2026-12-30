@@ -89,6 +89,28 @@ public sealed class LevelRoute
             .Select(rule => Math.Min(rule.levelNumber, stages.Count)).DefaultIfEmpty().Max();
     }
 
+    /// <summary>Find the first-clear boss contract even when the party arrived from another room.</summary>
+    /// <param name="number">One-based room within this route.</param>
+    /// <returns>Configured boss objective or zero for a regular room.</returns>
+    internal int BossContract(int number)
+    {
+        int chapter = stages[number - 1].chapter;
+        foreach (var group in Config.Excel.taskChapterConfig.Values)
+        {
+            foreach (int id in group.TaskIDs)
+            {
+                if (Config.Excel.taskConfig[id].Condition != "Expedition")
+                    continue;
+
+                var step = TaskParameters.Definition(id);
+                if (step.cargoFromBoss && step.levelChapter == chapter && step.levelNumber == number)
+                    return id;
+            }
+        }
+
+        return 0;
+    }
+
     public bool CanSave(int number, int mission, MasterEntity master)
     {
         var rule = TaskParameters.Definition(mission);
@@ -97,6 +119,7 @@ public sealed class LevelRoute
         return master.IsFacilityUnlocked(rule.facilityId)
             && master.tasks.GetStatus(rule.supplyTaskId) == TaskStatus.Claimed
             && (claimed || master.tasks.GetCurrentTask()?.taskId == mission)
+            && (claimed || rule.buildFor == 0 || number <= rule.levelNumber)
             && (number == rule.levelNumber || number <= Cleared(master) + 1);
     }
 

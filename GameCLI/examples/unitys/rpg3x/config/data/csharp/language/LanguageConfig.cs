@@ -2937,6 +2937,436 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext70520 = 1140215795;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-78202-Context-706-2-0
+        /// 传动锯轴
+        /// </summary>
+        public const int LGCommonTextContext70620 = 1752551662;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-78203-Context-707-2-0
+        /// 精钢锯片
+        /// </summary>
+        public const int LGCommonTextContext70720 = 1805256662;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-78204-Context-708-2-0
+        /// 军用风箱
+        /// </summary>
+        public const int LGCommonTextContext70820 = 1638817090;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-78205-Context-709-2-0
+        /// 精密飞梭
+        /// </summary>
+        public const int LGCommonTextContext70920 = 473778610;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-78206-Context-710-2-0
+        /// 织机机芯
+        /// </summary>
+        public const int LGCommonTextContext71020 = 191343597;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-78207-Context-711-2-0
+        /// 升降绞盘
+        /// </summary>
+        public const int LGCommonTextContext71120 = 1668851849;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-78208-Context-712-2-0
+        /// 宝石切割轮
+        /// </summary>
+        public const int LGCommonTextContext71220 = 1985132153;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-78209-Context-713-2-0
+        /// 金库锁芯
+        /// </summary>
+        public const int LGCommonTextContext71320 = 559411773;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-78211-Context-714-2-0
+        /// 商铺门闩
+        /// </summary>
+        public const int LGCommonTextContext71420 = 761454321;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-78212-Context-715-2-0
+        /// 医用支架
+        /// </summary>
+        public const int LGCommonTextContext71520 = 785564279;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-78213-Context-716-2-0
+        /// 安魂石
+        /// </summary>
+        public const int LGCommonTextContext71620 = 1281381737;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-78214-Context-717-2-0
+        /// 旅店炉架
+        /// </summary>
+        public const int LGCommonTextContext71720 = 595834427;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-78215-Context-718-2-0
+        /// 狮鹫哨架
+        /// </summary>
+        public const int LGCommonTextContext71820 = 322812441;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-78217-Context-720-2-0
+        /// 还缺{0}
+        /// </summary>
+        public const int LGCommonTextContext72020 = 858884540;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-78218-Context-721-2-0
+        /// 前往拾取
+        /// </summary>
+        public const int LGCommonTextContext72120 = 782152390;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-78219-Context-722-2-0
+        /// 继续追击
+        /// </summary>
+        public const int LGCommonTextContext72220 = 1635116012;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-78220-Context-723-2-0
+        /// 已入库    {0}
+        /// </summary>
+        public const int LGCommonTextContext72320 = 554431911;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-78221-Context-724-2-0
+        /// 靠近拾取{0}
+        /// </summary>
+        public const int LGCommonTextContext72420 = 1555704133;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-78222-Context-725-2-0
+        /// 已拾取{0}
+        /// </summary>
+        public const int LGCommonTextContext72520 = 1610507319;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-78223-Context-726-2-0
+        /// {0}需要    {1}
+        /// </summary>
+        public const int LGCommonTextContext72620 = 1433898009;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-78224-Context-727-2-0
+        /// 第{0}关 {1}
+        /// </summary>
+        public const int LGCommonTextContext72720 = 1765627847;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929314-Context-728-2-0
+        /// 战力 {0} / {1}
+        /// </summary>
+        public const int LGCommonTextContext72820 = 1975098239;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929315-Context-729-2-0
+        /// 日薪 {0} 金币
+        /// </summary>
+        public const int LGCommonTextContext72920 = 1825726371;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-929316-Context-730-2-0
+        /// 村长，请给我发放 {0} 金币的工资。
+        /// </summary>
+        public const int LGCommonTextContext73020 = 1973948404;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-78210-Context-731-2-0
+        /// 未加工宝石
+        /// </summary>
+        public const int LGCommonTextContext73120 = 191110447;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930100-Context-732-2-0
+        /// 商品
+        /// </summary>
+        public const int LGCommonTextContext73220 = 2118225929;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930101-Context-733-2-0
+        /// 打造
+        /// </summary>
+        public const int LGCommonTextContext73320 = 464912329;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930102-Context-734-2-0
+        /// 订单
+        /// </summary>
+        public const int LGCommonTextContext73420 = 1603570021;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930103-Context-735-2-0
+        /// 升级
+        /// </summary>
+        public const int LGCommonTextContext73520 = 438398821;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930104-Context-736-2-0
+        /// {0}  {1}     金币  {2}
+        /// </summary>
+        public const int LGCommonTextContext73620 = 49379145;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930105-Context-737-2-0
+        /// 商品图册
+        /// </summary>
+        public const int LGCommonTextContext73720 = 1884938921;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930106-Context-738-2-0
+        /// 参考价
+        /// </summary>
+        public const int LGCommonTextContext73820 = 351071181;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930108-Context-740-2-0
+        /// {0} 金币
+        /// </summary>
+        public const int LGCommonTextContext74020 = 682995632;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930109-Context-741-2-0
+        /// {0} 级工坊
+        /// </summary>
+        public const int LGCommonTextContext74120 = 1061617568;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930110-Context-742-2-0
+        /// 备料
+        /// </summary>
+        public const int LGCommonTextContext74220 = 213365511;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930111-Context-743-2-0
+        /// 查看配方
+        /// </summary>
+        public const int LGCommonTextContext74320 = 306891479;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930112-Context-744-2-0
+        /// 材料来源
+        /// </summary>
+        public const int LGCommonTextContext74420 = 50908695;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930113-Context-745-2-0
+        /// 查看商品
+        /// </summary>
+        public const int LGCommonTextContext74520 = 1703999271;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930114-Context-746-2-0
+        /// 打造预览
+        /// </summary>
+        public const int LGCommonTextContext74620 = 987460151;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930115-Context-747-2-0
+        /// {0}用量
+        /// </summary>
+        public const int LGCommonTextContext74720 = 1994556103;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930116-Context-748-2-0
+        /// 材料充足
+        /// </summary>
+        public const int LGCommonTextContext74820 = 729678503;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930117-Context-749-2-0
+        /// 缺 {0} 份
+        /// </summary>
+        public const int LGCommonTextContext74920 = 1964691783;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930118-Context-750-2-0
+        /// 缺 {0} 金币
+        /// </summary>
+        public const int LGCommonTextContext75020 = 759783640;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930119-Context-751-2-0
+        /// 仅供预览，暂不出售
+        /// </summary>
+        public const int LGCommonTextContext75120 = 1093396244;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930120-Context-752-2-0
+        /// 打造尚未开放
+        /// </summary>
+        public const int LGCommonTextContext75220 = 1173055193;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930121-Context-753-2-0
+        /// {0} × {1}    加工费 {2} 金币
+        /// </summary>
+        public const int LGCommonTextContext75320 = 1503776413;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930122-Context-754-2-0
+        /// {0}库存 {1} 份    持有 {2} 金币
+        /// </summary>
+        public const int LGCommonTextContext75420 = 1199383477;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930123-Context-755-2-0
+        /// {0}    背包中有 {1} 件
+        /// </summary>
+        public const int LGCommonTextContext75520 = 1963769505;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930124-Context-756-2-0
+        /// 职业相符    {0}     战力 {1} / {2}
+        /// </summary>
+        public const int LGCommonTextContext75620 = 841760489;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930125-Context-757-2-0
+        /// 暂无职业相符的英雄
+        /// </summary>
+        public const int LGCommonTextContext75720 = 1921574005;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930126-Context-758-2-0
+        /// 战力不足    {0}     战力 {1} / {2}
+        /// </summary>
+        public const int LGCommonTextContext75820 = 1409089549;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930127-Context-759-2-0
+        /// {0} 件
+        /// </summary>
+        public const int LGCommonTextContext75920 = 183590977;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930128-Context-760-2-0
+        /// 顾客订单
+        /// </summary>
+        public const int LGCommonTextContext76020 = 1280559508;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930129-Context-761-2-0
+        /// 等待顾客
+        /// </summary>
+        public const int LGCommonTextContext76120 = 180512256;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930130-Context-762-2-0
+        /// 顾客正在赶来
+        /// </summary>
+        public const int LGCommonTextContext76220 = 449277571;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930131-Context-763-2-0
+        /// 正在接待
+        /// </summary>
+        public const int LGCommonTextContext76320 = 784258383;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930132-Context-764-2-0
+        /// 正在结账
+        /// </summary>
+        public const int LGCommonTextContext76420 = 1640809827;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930133-Context-765-2-0
+        /// 顾客离店
+        /// </summary>
+        public const int LGCommonTextContext76520 = 1977964319;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930134-Context-766-2-0
+        /// 待补货
+        /// </summary>
+        public const int LGCommonTextContext76620 = 1466235067;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930135-Context-767-2-0
+        /// 每单消耗 {0} × 1，收入 {1} 金币
+        /// </summary>
+        public const int LGCommonTextContext76720 = 1515444735;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930136-Context-768-2-0
+        /// 今日成交
+        /// </summary>
+        public const int LGCommonTextContext76820 = 492608251;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930137-Context-769-2-0
+        /// 共 {0} 单
+        /// </summary>
+        public const int LGCommonTextContext76920 = 1514724815;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930139-Context-771-2-0
+        /// {0}补货
+        /// </summary>
+        public const int LGCommonTextContext77120 = 1706777628;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930140-Context-772-2-0
+        /// 第 {0} 章 · 第 {1} 关
+        /// </summary>
+        public const int LGCommonTextContext77220 = 1661831993;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930141-Context-773-2-0
+        /// 营业与补货
+        /// </summary>
+        public const int LGCommonTextContext77320 = 181952913;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930142-Context-774-2-0
+        /// 暂无委托
+        /// </summary>
+        public const int LGCommonTextContext77420 = 176991669;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930143-Context-775-2-0
+        /// 等待读信
+        /// </summary>
+        public const int LGCommonTextContext77520 = 1836432629;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930144-Context-776-2-0
+        /// 待出征
+        /// </summary>
+        public const int LGCommonTextContext77620 = 1925740681;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930145-Context-777-2-0
+        /// 已完成
+        /// </summary>
+        public const int LGCommonTextContext77720 = 984724593;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930146-Context-778-2-0
+        /// 库存 {0} 份
+        /// </summary>
+        public const int LGCommonTextContext77820 = 476586445;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930147-Context-779-2-0
+        /// 接到补货委托后，前往狮鹫驿站出征。
+        /// </summary>
+        public const int LGCommonTextContext77920 = 78963181;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930148-Context-780-2-0
+        /// {0}来自补货委托「{1}」
+        /// </summary>
+        public const int LGCommonTextContext78020 = 754733528;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930149-Context-781-2-0
+        /// 工坊升级预览
+        /// </summary>
+        public const int LGCommonTextContext78120 = 1000990720;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930150-Context-782-2-0
+        /// 新增 {0} 款商品
+        /// </summary>
+        public const int LGCommonTextContext78220 = 1438946815;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930151-Context-783-2-0
+        /// 新增商品
+        /// </summary>
+        public const int LGCommonTextContext78320 = 272898783;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930152-Context-784-2-0
+        /// 升级尚未开放
+        /// </summary>
+        public const int LGCommonTextContext78420 = 320297783;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930153-Context-785-2-0
+        /// 普通
+        /// </summary>
+        public const int LGCommonTextContext78520 = 1710173711;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930154-Context-786-2-0
+        /// 优秀
+        /// </summary>
+        public const int LGCommonTextContext78620 = 977928335;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930155-Context-787-2-0
+        /// 精良
+        /// </summary>
+        public const int LGCommonTextContext78720 = 1850212527;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930156-Context-788-2-0
+        /// 史诗
+        /// </summary>
+        public const int LGCommonTextContext78820 = 994746695;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930157-Context-789-2-0
+        /// 传说
+        /// </summary>
+        public const int LGCommonTextContext78920 = 48647135;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930159-Context-791-2-0
+        /// {0} · {1} 级工艺
+        /// </summary>
+        public const int LGCommonTextContext79120 = 1445433404;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930160-Context-792-2-0
+        /// 暂未接单
+        /// </summary>
+        public const int LGCommonTextContext79220 = 262655929;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930161-Context-793-2-0
+        /// 店主送信中
+        /// </summary>
+        public const int LGCommonTextContext79320 = 1152003181;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930162-Context-794-2-0
+        /// 待领取
+        /// </summary>
+        public const int LGCommonTextContext79420 = 352696277;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-930163-Context-795-2-0
+        /// 暂未开放
+        /// </summary>
+        public const int LGCommonTextContext79520 = 1517409337;
+        /// <summary>
         /// LG-DeathConfig-Death-1-Title-3-3-0
         /// 战斗阵亡
         /// </summary>
@@ -4421,6 +4851,156 @@ namespace Config
         /// 松树种子
         /// </summary>
         public const int LGLegacyLanguageCN32430 = 443613401;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-61012-CN-325-3-0
+        /// 霜鬃狼
+        /// </summary>
+        public const int LGLegacyLanguageCN32530 = 1212787323;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-61013-CN-326-3-0
+        /// 棕山熊
+        /// </summary>
+        public const int LGLegacyLanguageCN32630 = 723168019;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-61014-CN-327-3-0
+        /// 荒牙野猪
+        /// </summary>
+        public const int LGLegacyLanguageCN32730 = 1951528951;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-61015-CN-328-3-0
+        /// 金角雄鹿
+        /// </summary>
+        public const int LGLegacyLanguageCN32830 = 1085835263;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-61016-CN-329-3-0
+        /// 赤尾狐
+        /// </summary>
+        public const int LGLegacyLanguageCN32930 = 585715163;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-61017-CN-330-3-0
+        /// 林纹虎
+        /// </summary>
+        public const int LGLegacyLanguageCN33030 = 1289999288;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-61018-CN-331-3-0
+        /// 日鬃狮
+        /// </summary>
+        public const int LGLegacyLanguageCN33130 = 125565256;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-61019-CN-332-3-0
+        /// 砂斑鬣狗
+        /// </summary>
+        public const int LGLegacyLanguageCN33230 = 613722796;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-61020-CN-333-3-0
+        /// 岩背猩猩
+        /// </summary>
+        public const int LGLegacyLanguageCN33330 = 505389571;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-61021-CN-334-3-0
+        /// 卷角公羊
+        /// </summary>
+        public const int LGLegacyLanguageCN33430 = 2034237043;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-61022-CN-335-3-0
+        /// 蛛巢猎手
+        /// </summary>
+        public const int LGLegacyLanguageCN33530 = 1953679751;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-61023-CN-336-3-0
+        /// 钩尾蝎
+        /// </summary>
+        public const int LGLegacyLanguageCN33630 = 2123163439;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-61024-CN-337-3-0
+        /// 重甲虫
+        /// </summary>
+        public const int LGLegacyLanguageCN33730 = 962945851;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-61025-CN-338-3-0
+        /// 长针胡蜂
+        /// </summary>
+        public const int LGLegacyLanguageCN33830 = 150571451;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-61026-CN-339-3-0
+        /// 巨螯蟹
+        /// </summary>
+        public const int LGLegacyLanguageCN33930 = 1020282807;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-61027-CN-340-3-0
+        /// 夜行蝠
+        /// </summary>
+        public const int LGLegacyLanguageCN34030 = 99825182;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-61028-CN-341-3-0
+        /// 林间枭
+        /// </summary>
+        public const int LGLegacyLanguageCN34130 = 121094426;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-61029-CN-342-3-0
+        /// 秃鹫
+        /// </summary>
+        public const int LGLegacyLanguageCN34230 = 1986708066;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-61030-CN-343-3-0
+        /// 河湾鳄
+        /// </summary>
+        public const int LGLegacyLanguageCN34330 = 1482560883;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-61031-CN-344-3-0
+        /// 礁岩龟
+        /// </summary>
+        public const int LGLegacyLanguageCN34430 = 1945274835;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-61032-CN-345-3-0
+        /// 赤冠迅猛龙
+        /// </summary>
+        public const int LGLegacyLanguageCN34530 = 880663319;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-61033-CN-346-3-0
+        /// 晶刺蜥蜴
+        /// </summary>
+        public const int LGLegacyLanguageCN34630 = 788719951;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-61034-CN-347-3-0
+        /// 三首水怪
+        /// </summary>
+        public const int LGLegacyLanguageCN34730 = 1706570443;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-61035-CN-348-3-0
+        /// 彩翎风蛇
+        /// </summary>
+        public const int LGLegacyLanguageCN34830 = 1764134651;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-61036-CN-349-3-0
+        /// 翡翠鹰身女妖
+        /// </summary>
+        public const int LGLegacyLanguageCN34930 = 513479207;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-61037-CN-350-3-0
+        /// 矿洞鼠人
+        /// </summary>
+        public const int LGLegacyLanguageCN35030 = 1239071492;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-61038-CN-351-3-0
+        /// 赤鬃豺狼人
+        /// </summary>
+        public const int LGLegacyLanguageCN35130 = 1472634652;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-61039-CN-352-3-0
+        /// 苔皮食人魔
+        /// </summary>
+        public const int LGLegacyLanguageCN35230 = 1312211264;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-61040-CN-353-3-0
+        /// 岩晶元素
+        /// </summary>
+        public const int LGLegacyLanguageCN35330 = 1504041711;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-61041-CN-354-3-0
+        /// 熔火元素
+        /// </summary>
+        public const int LGLegacyLanguageCN35430 = 655117495;
         /// <summary>
         /// LG-LoginServerConfig-LoginServer-1-Name-3-2-0
         /// 1 区 · 本地演示
@@ -8808,7 +9388,7 @@ namespace Config
         public const int LGTaskDescription2530 = 1419580622;
         /// <summary>
         /// LG-TaskConfig-Task-62006-Description-26-3-0
-        /// 修复珠宝店，恢复营业
+        /// 带上切割轮和未加工宝石，修复珠宝店
         /// </summary>
         public const int LGTaskDescription2630 = 2124648096;
         /// <summary>
@@ -8988,7 +9568,7 @@ namespace Config
         public const int LGTaskDescription6130 = 936463838;
         /// <summary>
         /// LG-TaskConfig-Task-62010-Description-62-3-0
-        /// 修复伐木场，消耗 5 份木材
+        /// 装回锯轮，修复伐木场
         /// </summary>
         public const int LGTaskDescription6230 = 823110661;
         /// <summary>
@@ -9028,7 +9608,7 @@ namespace Config
         public const int LGTaskDescription6930 = 712347250;
         /// <summary>
         /// LG-TaskConfig-Task-62017-Description-70-3-0
-        /// 第一笔生意，重建计划
+        /// 停摆的锯轮，追查失窃的部件
         /// </summary>
         public const int LGTaskDescription7030 = 1419424349;
         /// <summary>
@@ -9093,7 +9673,7 @@ namespace Config
         public const int LGTaskDescription8230 = 267311592;
         /// <summary>
         /// LG-TaskConfig-Task-64007-Description-83-3-0
-        /// 暮色森林 2：找回锻炉精铁
+        /// 晚钟镇 · 夺回传动锯轴
         /// </summary>
         public const int LGTaskDescription8330 = 237462066;
         /// <summary>
@@ -9103,27 +9683,27 @@ namespace Config
         public const int LGTaskDescription8430 = 1336014696;
         /// <summary>
         /// LG-TaskConfig-Task-64009-Description-85-3-0
-        /// 暮色森林 3：清剿矿道，带回精铁
+        /// 老松锯木场 · 夺回精钢锯片
         /// </summary>
         public const int LGTaskDescription8530 = 1576938342;
         /// <summary>
         /// LG-TaskConfig-Task-64010-Description-86-3-0
-        /// 接收裁缝的来信：第一件冬衣
+        /// 收取加伦的来信：哨塔上的风箱
         /// </summary>
         public const int LGTaskDescription8630 = 610781037;
         /// <summary>
         /// LG-TaskConfig-Task-64011-Description-87-3-0
-        /// 暮色森林 4：采回斗篷霜丝
+        /// 鸦栖哨塔 · 夺回军用风箱
         /// </summary>
         public const int LGTaskDescription8730 = 2117175179;
         /// <summary>
         /// LG-TaskConfig-Task-64012-Description-88-3-0
-        /// 接收珠宝商的来信：星砂护符
+        /// 收取伊芙的来信，帮队友添置护具
         /// </summary>
         public const int LGTaskDescription8830 = 68533205;
         /// <summary>
         /// LG-TaskConfig-Task-64013-Description-89-3-0
-        /// 暮色森林 5：突破精英营地，夺回星砂
+        /// 灰水桥 · 夺回精密飞梭
         /// </summary>
         public const int LGTaskDescription8930 = 503127015;
         /// <summary>
@@ -9133,77 +9713,77 @@ namespace Config
         public const int LGTaskDescription9030 = 226218878;
         /// <summary>
         /// LG-TaskConfig-Task-64015-Description-91-3-0
-        /// 暮色森林 6：重开商路，带回香料
+        /// 东渡货栈 · 夺回织机机芯
         /// </summary>
         public const int LGTaskDescription9130 = 2020422876;
         /// <summary>
         /// LG-TaskConfig-Task-64016-Description-92-3-0
-        /// 接收裁缝的来信：雪地远行
+        /// 收取铁匠的来信：矿井停转
         /// </summary>
         public const int LGTaskDescription9230 = 1677377278;
         /// <summary>
         /// LG-TaskConfig-Task-64017-Description-93-3-0
-        /// 暮色森林 7：护送霜丝车队
+        /// 霍恩金矿 · 夺回升降绞盘
         /// </summary>
         public const int LGTaskDescription9330 = 2122520496;
         /// <summary>
         /// LG-TaskConfig-Task-64018-Description-94-3-0
-        /// 接收铁匠的来信：城门加固
+        /// 收取铁匠的来信，追回切割轮
         /// </summary>
         public const int LGTaskDescription9430 = 673983654;
         /// <summary>
         /// LG-TaskConfig-Task-64019-Description-95-3-0
-        /// 暮色森林 8：抢运加固城门的精铁
+        /// 赤炉工坊 · 夺回宝石切割轮
         /// </summary>
         public const int LGTaskDescription9530 = 1312864412;
         /// <summary>
         /// LG-TaskConfig-Task-64020-Description-96-3-0
-        /// 接收珠宝商的来信：雪夜引路灯
+        /// 收取商人的来信：失窃的金库锁芯
         /// </summary>
         public const int LGTaskDescription9630 = 482330805;
         /// <summary>
         /// LG-TaskConfig-Task-64021-Description-97-3-0
-        /// 暮色森林 9：点亮雪夜，收集星砂
+        /// 断旗营地 · 夺回金库锁芯
         /// </summary>
         public const int LGTaskDescription9730 = 178919923;
         /// <summary>
         /// LG-TaskConfig-Task-64022-Description-98-3-0
-        /// 接收商人的来信：雪原尽头
+        /// 收取商人的来信：黑棘堡的首领
         /// </summary>
         public const int LGTaskDescription9830 = 551031669;
         /// <summary>
         /// LG-TaskConfig-Task-64023-Description-99-3-0
-        /// 暮色森林 10：击败章节首领，夺回香料
+        /// 黑棘堡 · 击败首领，拾取未加工宝石
         /// </summary>
         public const int LGTaskDescription9930 = 1186688023;
         /// <summary>
         /// LG-TaskConfig-Task-64024-Description-100-3-0
-        /// 秋末前哨，拦截首领的侦察队
+        /// 守住铁匠铺，拦截首领的侦察队
         /// </summary>
         public const int LGTaskDescription10030 = 1930653315;
         /// <summary>
         /// LG-TaskConfig-Task-64025-Description-101-3-0
-        /// 保护银行，击退抢劫金库的强盗
+        /// 保护商店前的金库押运队
         /// </summary>
         public const int LGTaskDescription10130 = 788991643;
         /// <summary>
         /// LG-TaskConfig-Task-64026-Description-102-3-0
-        /// 雪夜守望，保卫旅店里的旅客
+        /// 保卫旅店里的旅客
         /// </summary>
         public const int LGTaskDescription10230 = 463199795;
         /// <summary>
         /// LG-TaskConfig-Task-64027-Description-103-3-0
-        /// 保护矿道，击退劫掠者
+        /// 守住铁匠铺，保护矿道运来的金矿石
         /// </summary>
         public const int LGTaskDescription10330 = 1259256387;
         /// <summary>
         /// LG-TaskConfig-Task-64028-Description-104-3-0
-        /// 保卫运送星砂的商旅
+        /// 保卫珠宝店的星砂商队
         /// </summary>
         public const int LGTaskDescription10430 = 1853273411;
         /// <summary>
         /// LG-TaskConfig-Task-64029-Description-105-3-0
-        /// 守住冬季补给线
+        /// 保卫旅店，守住冬季补给线
         /// </summary>
         public const int LGTaskDescription10530 = 1105001307;
         /// <summary>
@@ -9551,6 +10131,271 @@ namespace Config
         /// 在狮鹫驿站雇佣莱昂
         /// </summary>
         public const int LGTaskDescription17430 = 265598983;
+        /// <summary>
+        /// LG-TaskConfig-Task-59052-Description-175-3-0
+        /// 击退水井旁的劫匪，找回修建物资
+        /// </summary>
+        public const int LGTaskDescription17530 = 1461407442;
+        /// <summary>
+        /// LG-TaskConfig-Task-64030-Description-176-3-0
+        /// 收取加伦的来信，查看宝石用途
+        /// </summary>
+        public const int LGTaskDescription17630 = 33600483;
+        /// <summary>
+        /// LG-WorkshopItemConfig-WorkshopItem-501-Category-3-4-0
+        /// 单手剑
+        /// </summary>
+        public const int LGWorkshopItemCategory340 = 323873648;
+        /// <summary>
+        /// LG-WorkshopItemConfig-WorkshopItem-502-Title-4-3-0
+        /// 木圆盾
+        /// </summary>
+        public const int LGWorkshopItemTitle430 = 1065413439;
+        /// <summary>
+        /// LG-WorkshopItemConfig-WorkshopItem-502-Category-4-4-0
+        /// 盾牌
+        /// </summary>
+        public const int LGWorkshopItemCategory440 = 885430146;
+        /// <summary>
+        /// LG-WorkshopItemConfig-WorkshopItem-503-Title-5-3-0
+        /// 双刃斧
+        /// </summary>
+        public const int LGWorkshopItemTitle530 = 724214411;
+        /// <summary>
+        /// LG-WorkshopItemConfig-WorkshopItem-503-Category-5-4-0
+        /// 战斧
+        /// </summary>
+        public const int LGWorkshopItemCategory540 = 669077752;
+        /// <summary>
+        /// LG-WorkshopItemConfig-WorkshopItem-504-Title-6-3-0
+        /// 猎弓
+        /// </summary>
+        public const int LGWorkshopItemTitle630 = 726279415;
+        /// <summary>
+        /// LG-WorkshopItemConfig-WorkshopItem-504-Category-6-4-0
+        /// 弓
+        /// </summary>
+        public const int LGWorkshopItemCategory640 = 1128717454;
+        /// <summary>
+        /// LG-WorkshopItemConfig-WorkshopItem-505-Title-7-3-0
+        /// 绿晶杖
+        /// </summary>
+        public const int LGWorkshopItemTitle730 = 1528607851;
+        /// <summary>
+        /// LG-WorkshopItemConfig-WorkshopItem-505-Category-7-4-0
+        /// 法杖
+        /// </summary>
+        public const int LGWorkshopItemCategory740 = 1759909464;
+        /// <summary>
+        /// LG-WorkshopItemConfig-WorkshopItem-506-Title-8-3-0
+        /// 金柄剑
+        /// </summary>
+        public const int LGWorkshopItemTitle830 = 1204526303;
+        /// <summary>
+        /// LG-WorkshopItemConfig-WorkshopItem-507-Title-9-3-0
+        /// 赤鹰盾
+        /// </summary>
+        public const int LGWorkshopItemTitle930 = 1468925587;
+        /// <summary>
+        /// LG-WorkshopItemConfig-WorkshopItem-508-Title-10-3-0
+        /// 辉光重剑
+        /// </summary>
+        public const int LGWorkshopItemTitle1030 = 1260785172;
+        /// <summary>
+        /// LG-WorkshopItemConfig-WorkshopItem-508-Category-10-4-0
+        /// 重剑
+        /// </summary>
+        public const int LGWorkshopItemCategory1040 = 1573282209;
+        /// <summary>
+        /// LG-WorkshopItemConfig-WorkshopItem-801-Title-11-3-0
+        /// 旅人短衣
+        /// </summary>
+        public const int LGWorkshopItemTitle1130 = 1537525531;
+        /// <summary>
+        /// LG-WorkshopItemConfig-WorkshopItem-801-Category-11-4-0
+        /// 布甲
+        /// </summary>
+        public const int LGWorkshopItemCategory1140 = 80560186;
+        /// <summary>
+        /// LG-WorkshopItemConfig-WorkshopItem-802-Title-12-3-0
+        /// 皮腰带
+        /// </summary>
+        public const int LGWorkshopItemTitle1230 = 786352445;
+        /// <summary>
+        /// LG-WorkshopItemConfig-WorkshopItem-804-Title-14-3-0
+        /// 短皮靴
+        /// </summary>
+        public const int LGWorkshopItemTitle1430 = 280121525;
+        /// <summary>
+        /// LG-WorkshopItemConfig-WorkshopItem-804-Category-14-4-0
+        /// 鞋靴
+        /// </summary>
+        public const int LGWorkshopItemCategory1440 = 937908062;
+        /// <summary>
+        /// LG-WorkshopItemConfig-WorkshopItem-805-Title-15-3-0
+        /// 亚麻长衫
+        /// </summary>
+        public const int LGWorkshopItemTitle1530 = 780605571;
+        /// <summary>
+        /// LG-WorkshopItemConfig-WorkshopItem-806-Title-16-3-0
+        /// 星纹帽
+        /// </summary>
+        public const int LGWorkshopItemTitle1630 = 1009559469;
+        /// <summary>
+        /// LG-WorkshopItemConfig-WorkshopItem-807-Title-17-3-0
+        /// 猎风皮盔
+        /// </summary>
+        public const int LGWorkshopItemTitle1730 = 1520349559;
+        /// <summary>
+        /// LG-WorkshopItemConfig-WorkshopItem-808-Title-18-3-0
+        /// 银线战衣
+        /// </summary>
+        public const int LGWorkshopItemTitle1830 = 1059752693;
+        /// <summary>
+        /// LG-WorkshopItemConfig-WorkshopItem-808-Category-18-4-0
+        /// 护甲
+        /// </summary>
+        public const int LGWorkshopItemCategory1840 = 2124839478;
+        /// <summary>
+        /// LG-WorkshopItemConfig-WorkshopItem-701-Title-19-3-0
+        /// 木纹印戒
+        /// </summary>
+        public const int LGWorkshopItemTitle1930 = 950409312;
+        /// <summary>
+        /// LG-WorkshopItemConfig-WorkshopItem-701-Category-19-4-0
+        /// 印戒
+        /// </summary>
+        public const int LGWorkshopItemCategory1940 = 100849351;
+        /// <summary>
+        /// LG-WorkshopItemConfig-WorkshopItem-702-Title-20-3-0
+        /// 蓝金印戒
+        /// </summary>
+        public const int LGWorkshopItemTitle2030 = 582480987;
+        /// <summary>
+        /// LG-WorkshopItemConfig-WorkshopItem-703-Title-21-3-0
+        /// 红银印戒
+        /// </summary>
+        public const int LGWorkshopItemTitle2130 = 439901441;
+        /// <summary>
+        /// LG-WorkshopItemConfig-WorkshopItem-704-Title-22-3-0
+        /// 碧银印戒
+        /// </summary>
+        public const int LGWorkshopItemTitle2230 = 279279775;
+        /// <summary>
+        /// LG-WorkshopItemConfig-WorkshopItem-705-Title-23-3-0
+        /// 红石银戒
+        /// </summary>
+        public const int LGWorkshopItemTitle2330 = 138644369;
+        /// <summary>
+        /// LG-WorkshopItemConfig-WorkshopItem-705-Category-23-4-0
+        /// 宝戒
+        /// </summary>
+        public const int LGWorkshopItemCategory2340 = 1890700902;
+        /// <summary>
+        /// LG-WorkshopItemConfig-WorkshopItem-706-Title-24-3-0
+        /// 蓝石金戒
+        /// </summary>
+        public const int LGWorkshopItemTitle2430 = 795564379;
+        /// <summary>
+        /// LG-WorkshopItemConfig-WorkshopItem-707-Category-25-4-0
+        /// 宝石
+        /// </summary>
+        public const int LGWorkshopItemCategory2540 = 306230342;
+        /// <summary>
+        /// LG-WorkshopItemConfig-WorkshopItem-708-Title-26-3-0
+        /// 星海宝戒
+        /// </summary>
+        public const int LGWorkshopItemTitle2630 = 1558547511;
+        /// <summary>
+        /// LG-WorkshopTierConfig-WorkshopTier-51-Title-3-3-0
+        /// 锻造入门
+        /// </summary>
+        public const int LGWorkshopTierTitle330 = 1456438441;
+        /// <summary>
+        /// LG-WorkshopTierConfig-WorkshopTier-51-Benefit-3-4-0
+        /// 锻打剑斧，制作猎弓和圆盾。
+        /// </summary>
+        public const int LGWorkshopTierBenefit340 = 1565361593;
+        /// <summary>
+        /// LG-WorkshopTierConfig-WorkshopTier-52-Title-4-3-0
+        /// 精工锻造
+        /// </summary>
+        public const int LGWorkshopTierTitle430 = 1351150485;
+        /// <summary>
+        /// LG-WorkshopTierConfig-WorkshopTier-52-Benefit-4-4-0
+        /// 可选择武器属性方向，修复高阶武器。
+        /// </summary>
+        public const int LGWorkshopTierBenefit440 = 1967675565;
+        /// <summary>
+        /// LG-WorkshopTierConfig-WorkshopTier-53-Title-5-3-0
+        /// 大师锻炉
+        /// </summary>
+        public const int LGWorkshopTierTitle530 = 612435561;
+        /// <summary>
+        /// LG-WorkshopTierConfig-WorkshopTier-53-Benefit-5-4-0
+        /// 按首领图纸定制稀有武器和盾牌。
+        /// </summary>
+        public const int LGWorkshopTierBenefit540 = 1100682337;
+        /// <summary>
+        /// LG-WorkshopTierConfig-WorkshopTier-81-Title-6-3-0
+        /// 基础裁衣
+        /// </summary>
+        public const int LGWorkshopTierTitle630 = 2080661379;
+        /// <summary>
+        /// LG-WorkshopTierConfig-WorkshopTier-81-Benefit-6-4-0
+        /// 缝制布衣和轻便的皮具。
+        /// </summary>
+        public const int LGWorkshopTierBenefit640 = 1843767363;
+        /// <summary>
+        /// LG-WorkshopTierConfig-WorkshopTier-82-Title-7-3-0
+        /// 精细缝纫
+        /// </summary>
+        public const int LGWorkshopTierTitle730 = 56554873;
+        /// <summary>
+        /// LG-WorkshopTierConfig-WorkshopTier-82-Benefit-7-4-0
+        /// 按英雄专精制作护具，承接多件订单。
+        /// </summary>
+        public const int LGWorkshopTierBenefit740 = 888907609;
+        /// <summary>
+        /// LG-WorkshopTierConfig-WorkshopTier-83-Title-8-3-0
+        /// 远征制衣
+        /// </summary>
+        public const int LGWorkshopTierTitle830 = 991219651;
+        /// <summary>
+        /// LG-WorkshopTierConfig-WorkshopTier-83-Benefit-8-4-0
+        /// 缝制远征套装和高阶护具。
+        /// </summary>
+        public const int LGWorkshopTierBenefit840 = 101030995;
+        /// <summary>
+        /// LG-WorkshopTierConfig-WorkshopTier-71-Title-9-3-0
+        /// 戒托成型
+        /// </summary>
+        public const int LGWorkshopTierTitle930 = 758598713;
+        /// <summary>
+        /// LG-WorkshopTierConfig-WorkshopTier-71-Benefit-9-4-0
+        /// 打磨戒托，制作各式印戒。
+        /// </summary>
+        public const int LGWorkshopTierBenefit940 = 1156359953;
+        /// <summary>
+        /// LG-WorkshopTierConfig-WorkshopTier-72-Title-10-3-0
+        /// 宝石切割
+        /// </summary>
+        public const int LGWorkshopTierTitle1030 = 1228764262;
+        /// <summary>
+        /// LG-WorkshopTierConfig-WorkshopTier-72-Benefit-10-4-0
+        /// 选定首饰的主属性，承接定制订单。
+        /// </summary>
+        public const int LGWorkshopTierBenefit1040 = 573739992;
+        /// <summary>
+        /// LG-WorkshopTierConfig-WorkshopTier-73-Title-11-3-0
+        /// 大师镶嵌
+        /// </summary>
+        public const int LGWorkshopTierTitle1130 = 831839504;
+        /// <summary>
+        /// LG-WorkshopTierConfig-WorkshopTier-73-Benefit-11-4-0
+        /// 加工稀有晶石，解锁高阶珠宝镶嵌。
+        /// </summary>
+        public const int LGWorkshopTierBenefit1140 = 1783328426;
         /// <summary>
         /// config data table
         /// </summary>

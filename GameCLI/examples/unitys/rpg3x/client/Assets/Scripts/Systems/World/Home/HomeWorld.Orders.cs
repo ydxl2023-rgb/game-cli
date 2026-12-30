@@ -1,4 +1,5 @@
 using System;
+using Oathx.Battle;
 using Oathx.Battle.Maths;
 using Oathx.Pathfinder;
 using UnityEngine;
@@ -27,6 +28,9 @@ public sealed partial class HomeWorld
     /// <summary>Pause for item flights and network retries.</summary>
     private f64 buyerPause;
 
+    /// <summary>Retry interval for a receipt awaiting acknowledgement.</summary>
+    private f64 millRetry;
+
     /// <summary>Latest visit checked against the village calendar.</summary>
     private int checkedVisit;
 
@@ -43,10 +47,19 @@ public sealed partial class HomeWorld
     }
 
     /// <summary>Rebuild a route from its previous stop without replaying paid effects.</summary>
-    internal void ReceiveOrder(VillageOrder order)
+    /// <param name="order">Current buyer and uncollected receipts.</param>
+    /// <param name="collectedGold">Payment credited to the chief by this reply.</param>
+    internal void ReceiveOrder(VillageOrder order, long collectedGold)
     {
         var previous = visit;
         visit = order;
+
+        if (order.millGold == 0)
+            presentation.millGoldReady = false;
+
+        if (collectedGold > 0)
+            presentation.CollectMillGold(chiefGround);
+
         if (previous?.serial == order.serial && previous.stage == order.stage)
             return;
 
@@ -68,7 +81,24 @@ public sealed partial class HomeWorld
     /// <summary>Advance after the simulation batch when the map is safe to query.</summary>
     private void AdvanceCustomer(f64 elapsed)
     {
-        if (visit == null || visit.stage == CustomerStage.Away)
+        if (visit == null)
+            return;
+
+        if (visit.millGold > 0)
+        {
+            presentation.millGoldReady = logic.millOperational && presentation.lumberMill.unlocked;
+            millRetry -= elapsed;
+            if (millRetry <= f64.Zero && presentation.millGoldReady && !presentation.payingCustomer
+                && departure == null && !menuVisible && logic.actor.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero
+                && (IsNearFacility(Config.Excel.facilityConfig[presentation.tradeRoute.facilityId])
+                    || presentation.IsBesideMill(logic.position)))
+            {
+                millRetry = f64.One;
+                customerAction(MailAction.CollectMillGold);
+            }
+        }
+
+        if (visit.stage == CustomerStage.Away)
             return;
 
         var goal = presentation.BuyerGoal(visit);

@@ -287,6 +287,8 @@ namespace Oathx.Battle.Render
                         new Vector3(cmd.direction.X.Float, cmd.direction.Y.Float, cmd.direction.Z.Float));
                 else if (cmd.op == RenderOp.Locomotion)
                     shape.SetLocomotion(cmd.speed.Float, cmd.walking);
+                else if (cmd.op == RenderOp.ChargeContact)
+                    shape.FinishCharge(cmd.executionId);
                 else if (cmd.op == RenderOp.PlayAnimation)
                 {
                     if (cmd.executionId != 0)

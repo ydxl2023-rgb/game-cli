@@ -17,7 +17,21 @@ public sealed partial class HomeDisplayWorld
     internal Vector3 yard => timberYard.transform.position;
 
     /// <summary>Let the first payment icon land before the chief speaks.</summary>
-    internal bool payingCustomer => saleTime > 5f - flightTime - 0.55f;
+    internal bool payingCustomer => saleTime > 0f;
+
+    /// <summary>Unclaimed receipts at an intact, staffed mill.</summary>
+    internal bool millGoldReady { get; set; }
+
+    /// <summary>Coin destination shared by customer payments and the chief's pickup.</summary>
+    private Vector3 millRoof
+    {
+        get
+        {
+            var bounds = facilityBounds[millFacility.ID];
+
+            return new Vector3(bounds.center.x, bounds.max.y + 0.6f, bounds.center.z);
+        }
+    }
 
     /// <summary>Keep the player pickup position free while awaiting approval.</summary>
     private Vector3 postingPoint;
@@ -34,7 +48,7 @@ public sealed partial class HomeDisplayWorld
     /// <summary>Platform by the mill.</summary>
     private GameObject timberYard;
 
-    /// <summary>Reserved stock and carried goods.</summary>
+    /// <summary>Goods carried away by the active customer.</summary>
     private readonly List<GameObject> consignments = new();
 
     /// <summary>Current trading visitor.</summary>
@@ -46,8 +60,29 @@ public sealed partial class HomeDisplayWorld
     /// <summary>Roof marker for on-site payment.</summary>
     private SpriteRenderer salesCoin;
 
-    /// <summary>Duration of the payment marker.</summary>
+    /// <summary>Time until the customer payment has settled.</summary>
     private float saleTime;
+
+    /// <summary>Check the building footprint as well as the separate yard entrance.</summary>
+    /// <param name="point">Current chief position.</param>
+    /// <returns>Whether the chief is within collection range of the mill walls.</returns>
+    internal bool IsBesideMill(F64Vector3D point)
+    {
+        var bounds = facilityBounds[millFacility.ID];
+        var ground = new Vector3(point.X.Float, bounds.center.y, point.Z.Float);
+
+        return bounds.SqrDistance(ground) <= millFacility.Radius * millFacility.Radius;
+    }
+
+    /// <summary>Launch one consolidated payment following the moving chief.</summary>
+    /// <param name="chief">Current ground position of the recipient.</param>
+    internal void CollectMillGold(Vector3 chief)
+    {
+        if (salesCoin)
+            salesCoin.enabled = false;
+
+        FlyItem(millRoof, chief, true, goldId);
+    }
 
     /// <summary>Load the customer once and reuse it for subsequent visits.</summary>
     private IEnumerator PrepareTrade(Scene scene, GridMap map)
@@ -226,21 +261,23 @@ public sealed partial class HomeDisplayWorld
         if (resume)
             MoveBuyer(BuyerStart(order), 0f);
 
-        while (consignments.Count < order.units)
+        bool loaded = order.stage == CustomerStage.Carrying || order.stage == CustomerStage.Paid;
+        while (loaded && consignments.Count < order.units)
         {
             var wood = pickupHud.Delivery(Config.Excel.RESOURCE_WOOD).prefab;
-            consignments.Add(Object.Instantiate(wood, root.transform, false));
+            var item = Object.Instantiate(wood, buyer.transform, false);
+            item.transform.localPosition = new Vector3(0f, 0.85f + consignments.Count * 0.285f, -0.4f);
+            item.transform.localScale = Vector3.one * 0.55f;
+            consignments.Add(item);
         }
 
-        bool loaded = order.stage == CustomerStage.Carrying || order.stage == CustomerStage.Paid;
         for (int i = 0; i < consignments.Count; i++)
         {
             var item = consignments[i];
-            item.SetActive(i < order.units && (loaded || order.stage == CustomerStage.Stocked));
-            item.transform.SetParent(loaded ? buyer.transform : timberYard.transform, false);
-            item.transform.localPosition = loaded ? new Vector3(0f, 0.85f + i * 0.25f, -0.36f)
-                : new Vector3(0f, 0.16f + i * 0.38f, 0f);
-            item.transform.localScale = Vector3.one * (loaded ? 0.55f : 1f);
+            if (loaded && item.transform.parent != buyer.transform)
+                item.transform.SetParent(buyer.transform, false);
+
+            item.SetActive(loaded && i < order.units);
         }
 
         if (resume)
@@ -250,25 +287,41 @@ public sealed partial class HomeDisplayWorld
         if (order.stage == CustomerStage.Waiting)
             FlyItem(hand, sceneBindings.mailAnchor, false);
         else if (order.stage == CustomerStage.Carrying)
-            FlyItem(yard + Vector3.up * 0.4f, hand, false, Config.Excel.RESOURCE_WOOD);
+            FlyItem(timberTop, hand, false, Config.Excel.RESOURCE_WOOD);
         else if (order.stage == CustomerStage.Paid)
         {
-            var roof = facilityBounds[tradeRoute.facilityId];
             var destination = order.counter ? facilityNpcs[cashier.ID].transform.position + Vector3.up
-                : lumberMill.unlocked ? new Vector3(roof.center.x, roof.max.y + 0.6f, roof.center.z)
-                : yard + Vector3.up * 1.5f;
-            FlyItem(hand, destination, false, 70001);
-            if (!salesCoin)
-            {
-                salesCoin = new GameObject("SaleGold").AddComponent<SpriteRenderer>();
-                salesCoin.transform.SetParent(root.transform, false);
-                salesCoin.sprite = pickupHud.Delivery(70001).icon;
-                salesCoin.transform.localScale = Vector3.one * (1.2f / salesCoin.sprite.bounds.size.x);
-            }
-
-            salesCoin.enabled = false;
-            salesCoin.transform.position = destination + (order.counter ? Vector3.up * 1.2f : Vector3.zero);
-            saleTime = 5f;
+                : lumberMill.unlocked ? millRoof : yard + Vector3.up * 1.5f;
+            FlyItem(hand, destination, false, goldId);
+            saleTime = flightTime + 0.55f;
         }
+    }
+
+    /// <summary>Show a persistent, camera-facing receipt after the customer's coin lands.</summary>
+    /// <param name="deltaTime">Presentation seconds.</param>
+    private void UpdateSaleGold(float deltaTime)
+    {
+        if (payingCustomer)
+            saleTime -= deltaTime;
+
+        if (!millGoldReady || payingCustomer)
+        {
+            if (salesCoin)
+                salesCoin.enabled = false;
+
+            return;
+        }
+
+        if (!salesCoin)
+        {
+            salesCoin = new GameObject("SaleGold").AddComponent<SpriteRenderer>();
+            salesCoin.transform.SetParent(root.transform, false);
+            salesCoin.sprite = pickupHud.Delivery(goldId).icon;
+            salesCoin.transform.localScale = Vector3.one * (1.2f / salesCoin.sprite.bounds.size.x);
+            salesCoin.transform.position = millRoof;
+        }
+
+        salesCoin.transform.rotation = npcCamera.transform.rotation;
+        salesCoin.enabled = true;
     }
 }

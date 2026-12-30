@@ -1,10 +1,11 @@
 using Oathx.Battle.Render;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 /// <summary>Reusable isolated preview of an assembled avatar.</summary>
 [RequireComponent(typeof(RawImage))]
-public sealed class UIModel : MonoBehaviour
+public sealed class UIModel : MonoBehaviour, IDragHandler
 {
     /// <summary>Preview-only camera.</summary>
     private Camera view;
@@ -53,7 +54,11 @@ public sealed class UIModel : MonoBehaviour
 
             shape?.Dispose();
             shape = value;
-            shape.Play("Stand");
+
+            // Keep the armed pose selected by the factory. Stand exits through the sheathed Idle pose.
+            if (!avatar.armed)
+                shape.Play("Stand");
+
             var root = shape.transform;
             root.localRotation = Quaternion.Euler(0, 180, 0);
             root.localPosition = Vector3.forward * 6;
@@ -71,6 +76,19 @@ public sealed class UIModel : MonoBehaviour
 
             return true;
         }, Debug.LogException);
+    }
+
+    /// <summary>Turn the preview one revolution across the draggable width.</summary>
+    public void OnDrag(PointerEventData eventData)
+    {
+        if (shape == null || eventData.button != PointerEventData.InputButton.Left)
+            return;
+
+        var image = GetComponent<RawImage>();
+        var width = image.rectTransform.rect.width - image.raycastPadding.x - image.raycastPadding.z;
+        var degrees = -360f * eventData.delta.x / (width * image.canvas.scaleFactor);
+
+        shape.transform.Rotate(0f, degrees, 0f, Space.Self);
     }
 
     /// <summary>Release camera and render target with the widget.</summary>

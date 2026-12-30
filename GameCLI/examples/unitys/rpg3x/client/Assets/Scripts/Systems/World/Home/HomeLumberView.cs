@@ -136,11 +136,17 @@ public sealed class HomeLumberView
     /// <summary>Hand-off pose beside the mill entrance.</summary>
     private readonly Vector3 stack;
 
+    /// <summary>Center of the carried pair when it reaches the current stack.</summary>
+    private Vector3 landing;
+
     /// <summary>Facing directions authored at the tree anchors.</summary>
     private readonly Quaternion[] directions;
 
     /// <summary>One reusable bundle carried on the worker's back.</summary>
     private readonly Transform bundle;
+
+    /// <summary>Carry position authored on the worker prefab before the first unload.</summary>
+    private readonly Vector3 carryPosition;
 
     /// <summary>Last rendered action.</summary>
     private HomeWorker.Phase action;
@@ -166,7 +172,9 @@ public sealed class HomeLumberView
         partner = new CuttingPose(intact.parent, tool, clip);
         animator = root.GetComponentInChildren<Animator>(true);
         bundle = root.Find("LogBundle");
+        carryPosition = bundle.localPosition;
         stack = drop;
+        SetStackTop(drop + Vector3.up * 0.14f);
         directions = trees.Select(point => point.rotation).ToArray();
         timberPoints = trees.Select(point => F64Vector3D.FromFloat(point.position.x, 0, point.position.z)).ToArray();
         worker.gameObject.SetActive(false);
@@ -229,9 +237,12 @@ public sealed class HomeLumberView
     /// <param name="interpolation">Position between completed steps.</param>
     /// <param name="deltaTime">Display time since the last frame.</param>
     /// <param name="resting">Hide the worker at night.</param>
-    public void Present(HomeWorker.Sample sample, float interpolation, float deltaTime, bool resting)
+    /// <returns>True on the first visible frame of the recruitment greeting.</returns>
+    public bool Present(HomeWorker.Sample sample, float interpolation, float deltaTime, bool resting)
     {
-        var next = resting ? HomeWorker.Phase.Hidden : sample.phase;
+        bool reporting = sample.phase == HomeWorker.Phase.Reporting;
+        bool arrived = reporting && action != sample.phase;
+        var next = resting && !reporting ? HomeWorker.Phase.Hidden : sample.phase;
         if (next == HomeWorker.Phase.Arriving)
             next = HomeWorker.Phase.Walk;
 
@@ -243,8 +254,15 @@ public sealed class HomeLumberView
             worker.gameObject.SetActive(action != HomeWorker.Phase.Hidden);
             bool carrying = action == HomeWorker.Phase.Carry || action == HomeWorker.Phase.Unload;
             bundle.gameObject.SetActive(carrying);
+            bool standing = reporting || action == HomeWorker.Phase.Waiting;
+            animator.speed = standing ? 0f : 1f;
             if (worker.gameObject.activeInHierarchy)
-                animator.CrossFadeInFixedTime(action.ToString(), 0.09f, 0, 0f);
+            {
+                if (standing)
+                    animator.Play(nameof(HomeWorker.Phase.StartWork), 0, 0f);
+                else
+                    animator.CrossFadeInFixedTime(action.ToString(), 0.09f, 0, 0f);
+            }
         }
 
         if (workerTree >= 0)
@@ -257,7 +275,9 @@ public sealed class HomeLumberView
             worker.position = Vector3.Lerp(from, to, interpolation);
             var rotation = action == HomeWorker.Phase.Unload
                 ? Quaternion.LookRotation(stack - worker.position) : directions[sample.site];
-            if (action == HomeWorker.Phase.Carry || action == HomeWorker.Phase.Walk)
+            if (reporting)
+                rotation = Quaternion.LookRotation(stack - worker.position);
+            else if (action == HomeWorker.Phase.Carry || action == HomeWorker.Phase.Walk)
                 rotation = from == to ? worker.rotation : Quaternion.LookRotation(to - from);
 
             worker.rotation = Quaternion.RotateTowards(worker.rotation, rotation, 540f * deltaTime);
@@ -265,9 +285,18 @@ public sealed class HomeLumberView
             {
                 float t = action == HomeWorker.Phase.Unload
                     ? Mathf.InverseLerp(0.32f, 0.96f, sample.unloadProgress.Float) : 0f;
-                bundle.position = Vector3.Lerp(worker.TransformPoint(0f, 1.08f, -0.55f), stack + Vector3.up * 0.45f, t)
+                bundle.position = Vector3.Lerp(worker.TransformPoint(carryPosition), landing, t)
                     + Vector3.up * (3.4f * t * (1f - t));
             }
         }
+
+        return arrived;
+    }
+
+    /// <summary>Place the logs above the stock without tilting the worker.</summary>
+    /// <param name="top">World position on the highest visible layer.</param>
+    internal void SetStackTop(Vector3 top)
+    {
+        landing = top + Vector3.up * 0.39f;
     }
 }

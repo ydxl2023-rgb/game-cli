@@ -33,6 +33,33 @@ public abstract partial class PartyVirtualWorld
     /// <summary>Only active meals need per-tick updates.</summary>
     private readonly List<int> eating = new List<int>();
 
+    /// <summary>Read the chief's satiety at a completed simulation boundary.</summary>
+    internal int chiefSatiety
+    {
+        get
+        {
+            return nutrition[villageChief].units;
+        }
+    }
+
+    /// <summary>Chief's current satiety limit in simulation units.</summary>
+    internal int chiefCapacity
+    {
+        get
+        {
+            return nutrition[villageChief].capacity;
+        }
+    }
+
+    /// <summary>Drive the warning tint from the same hysteresis as the penalty.</summary>
+    internal bool chiefStarving
+    {
+        get
+        {
+            return IsStarving(villageChief);
+        }
+    }
+
     /// <summary>Completed batch state used to attach the correct dish.</summary>
     internal int EatingDish(int hero)
     {
@@ -54,6 +81,103 @@ public abstract partial class PartyVirtualWorld
     internal void StorePortion(int recipe, int count = 1)
     {
         portions[recipe] += count;
+    }
+
+    /// <summary>Apply a committed level change at the boundary between simulation batches.</summary>
+    /// <param name="hero">Persistent roster identity.</param>
+    /// <param name="points">Satiety limit from the hero's current growth row.</param>
+    internal void ApplySatietyLimit(int hero, int points)
+    {
+        if (nutrition.TryGetValue(hero, out var food) && food.AdjustCapacity(points))
+            eventRevision++;
+    }
+
+    /// <summary>Whether the configured bush can yield fruit now.</summary>
+    /// <param name="slot">Plant index in the village configuration.</param>
+    /// <returns>True after the entire regrowth interval.</returns>
+    internal bool IsRipe(int slot)
+    {
+        return clock.time.totalMinutes >= harvestMinutes[slot];
+    }
+
+    /// <summary>Eat a single ripe crop after an uninterrupted gathering action.</summary>
+    /// <param name="slot">Plant index.</param>
+    /// <param name="reserve">Keep the fruit for later instead of eating it on site.</param>
+    /// <returns>Whether fruit was consumed or stored.</returns>
+    internal bool EatFruit(int slot, bool reserve)
+    {
+        var crop = kitchen.forage;
+        var site = crop.sites[slot];
+        var dx = position.X - f64.FromFloat(site.x);
+        var dz = position.Z - f64.FromFloat(site.z);
+        var reach = f64.FromFloat(crop.radius);
+        if (!IsRipe(slot) || !reserve && chiefSatiety >= chiefCapacity || Stat(actor, UnitProperty.Hp) <= f64.Zero
+            || chiefInRange || dx * dx + dz * dz > reach * reach)
+            return false;
+
+        harvestMinutes[slot] = clock.time.totalMinutes + crop.regrowMinutes;
+        if (reserve)
+        {
+            nutrition[villageChief].fruitSaved++;
+            eventRevision++;
+        }
+        else
+            EatWildFruit();
+
+        return true;
+    }
+
+    /// <summary>Apply the same food bonus for a field crop while the village is paused.</summary>
+    internal void EatWildFruit()
+    {
+        var crop = kitchen.forage;
+        var state = nutrition[villageChief];
+        state.units = Math.Min(state.capacity, state.units + crop.satiety * 60);
+        RefreshFoodBonus(actor, state);
+        eventRevision++;
+    }
+
+    /// <summary>Only a committed sale can issue a food bonus or a dose.</summary>
+    /// <param name="hero">Roster identity.</param>
+    /// <param name="product">Committed product.</param>
+    internal void ConsumeProduct(int hero, TownProduct product)
+    {
+        IActor unit = actor;
+        if (hero != villageChief && !TryGetDefender(hero, out unit))
+            return;
+
+        if (product.satiety > 0)
+        {
+            var state = nutrition[hero];
+            if (state.dish != 0 && Aura(unit, state.dish) is TalentBuff previous)
+                EndTalent(previous);
+
+            state.Eat(product);
+            RefreshFoodBonus(unit, state);
+            eventRevision++;
+        }
+
+        if (product.hp > 0)
+            Pulse(unit, unit, Stat(unit, UnitProperty.MaxHp) * f64.Ratio(product.hp, 100));
+
+        if (product.mp > 0 && PowerOf(unit) == BattlePower.Mana)
+        {
+            var max = Stat(unit, UnitProperty.MaxMp);
+            var mp = Stat(unit, UnitProperty.Mp) + max * f64.Ratio(product.mp, 100);
+            unit.SetPropertyBaseValue((int)UnitProperty.Mp, f64.Min(mp, max));
+        }
+
+        if (product.cleanse == null)
+            return;
+
+        foreach (int key in product.cleanse)
+        {
+            if (effects.FindHostileBuff(unit, key) is EffectBuff debuff)
+            {
+                effects.RemoveBuff(debuff);
+                break;
+            }
+        }
     }
 
     /// <summary>Finish the action before applying food effects. Death pauses an opened meal.</summary>
@@ -95,7 +219,7 @@ public abstract partial class PartyVirtualWorld
             return;
 
         mealPending = false;
-        if (chief.units <= kitchen.starve * 60 && SelectFood() is TownProduct dish)
+        if (chief.AtMost(kitchen.starve) && SelectFood() is TownProduct dish)
             BeginConsumption(villageChief, chief, dish);
     }
 
@@ -159,112 +283,10 @@ public abstract partial class PartyVirtualWorld
         return heal ?? mana;
     }
 
-    /// <summary>Read the chief's satiety at a completed simulation boundary.</summary>
-    internal int chiefSatiety
-    {
-        get
-        {
-            if (nutrition.TryGetValue(villageChief, out var food))
-                return food.units;
-
-            return kitchen == null ? HeroNutrition.capacity : kitchen.initial * 60;
-        }
-    }
-
-    /// <summary>Drive the warning tint from the same hysteresis as the penalty.</summary>
-    internal bool chiefStarving => IsStarving(villageChief);
-
     /// <summary>Keep a starving hero's health visible between damage pulses.</summary>
     private bool IsStarving(int hero)
     {
         return nutrition.TryGetValue(hero, out var food) && food.starving;
-    }
-
-    /// <summary>Whether the configured bush can yield fruit now.</summary>
-    /// <param name="slot">Plant index in the village configuration.</param>
-    /// <returns>True after the entire regrowth interval.</returns>
-    internal bool IsRipe(int slot)
-    {
-        return clock.time.totalMinutes >= harvestMinutes[slot];
-    }
-
-    /// <summary>Eat a single ripe crop after an uninterrupted gathering action.</summary>
-    /// <param name="slot">Plant index.</param>
-    /// <returns>Whether fruit was consumed.</returns>
-    internal bool EatFruit(int slot, bool reserve)
-    {
-        var crop = kitchen.forage;
-        var site = crop.sites[slot];
-        var dx = position.X - f64.FromFloat(site.x);
-        var dz = position.Z - f64.FromFloat(site.z);
-        var reach = f64.FromFloat(crop.radius);
-        if (!IsRipe(slot) || !reserve && chiefSatiety >= HeroNutrition.capacity || Stat(actor, UnitProperty.Hp) <= f64.Zero
-            || chiefInRange || dx * dx + dz * dz > reach * reach)
-            return false;
-
-        harvestMinutes[slot] = clock.time.totalMinutes + crop.regrowMinutes;
-        if (reserve)
-        {
-            Nutrition(villageChief, clock.time.totalMinutes).fruitSaved++;
-            eventRevision++;
-        }
-        else
-            EatWildFruit();
-
-        return true;
-    }
-
-    /// <summary>Apply the same food bonus for a field crop while the village is paused.</summary>
-    internal void EatWildFruit()
-    {
-        var crop = kitchen.forage;
-        var state = Nutrition(villageChief, clock.time.totalMinutes);
-        state.units = Math.Min(HeroNutrition.capacity, state.units + crop.satiety * 60);
-        RefreshFoodBonus(actor, state);
-        eventRevision++;
-    }
-
-    /// <summary>Only a committed sale can issue a food bonus or a dose.</summary>
-    /// <param name="hero">Roster identity.</param>
-    /// <param name="product">Committed product.</param>
-    internal void ConsumeProduct(int hero, TownProduct product)
-    {
-        IActor unit = actor;
-        if (hero != villageChief && !TryGetDefender(hero, out unit))
-            return;
-
-        if (product.satiety > 0)
-        {
-            var state = Nutrition(hero, clock.time.totalMinutes);
-            if (state.dish != 0 && Aura(unit, state.dish) is TalentBuff previous)
-                EndTalent(previous);
-
-            state.Eat(product);
-            RefreshFoodBonus(unit, state);
-            eventRevision++;
-        }
-
-        if (product.hp > 0)
-            Pulse(unit, unit, Stat(unit, UnitProperty.MaxHp) * f64.Ratio(product.hp, 100));
-
-        if (product.mp > 0 && PowerOf(unit) == BattlePower.Mana)
-        {
-            var max = Stat(unit, UnitProperty.MaxMp);
-            var mp = Stat(unit, UnitProperty.Mp) + max * f64.Ratio(product.mp, 100);
-            unit.SetPropertyBaseValue((int)UnitProperty.Mp, f64.Min(mp, max));
-        }
-
-        if (product.cleanse == null)
-            return;
-
-        foreach (int key in product.cleanse)
-        {
-            if (effects.FindHostileBuff(unit, key) is EffectBuff debuff)
-            {
-                effects.RemoveBuff(debuff);
-                break;
-            }
-        }
     }
 
     /// <summary>Restore a private copy of each hero's last meal.</summary>
@@ -291,26 +313,27 @@ public abstract partial class PartyVirtualWorld
         }
     }
 
-    /// <summary>Initialize a new recruit at the current game minute.</summary>
-    /// <param name="hero">Roster identity.</param>
-    /// <param name="minute">Current game minute.</param>
-    /// <returns>Current nutrition record.</returns>
-    private HeroNutrition Nutrition(int hero, long minute)
+    /// <summary>Restore the village appetite before the first tick, including fallen heroes.</summary>
+    /// <param name="hero">Persistent roster identity.</param>
+    /// <param name="unit">Newly deployed village actor.</param>
+    /// <param name="points">Configured limit in whole points.</param>
+    private void RestoreNutrition(int hero, IActor unit, int points)
     {
         if (!nutrition.TryGetValue(hero, out var food))
         {
-            food = new HeroNutrition { units = kitchen.initial * 60, minute = minute };
+            food = new HeroNutrition
+            {
+                capacity = points * 60,
+                minute = clock.time.totalMinutes
+            };
+            food.Restore(kitchen.initial);
             nutrition.Add(hero, food);
         }
+        else
+            food.AdjustCapacity(points);
 
-        return food;
-    }
-
-    /// <summary>Restore passive effects immediately on spawn without charging elapsed time.</summary>
-    private void RestoreNutrition(int hero, IActor unit)
-    {
-        if (kitchen != null && Stat(unit, UnitProperty.Hp) > f64.Zero)
-            RefreshFoodBonus(unit, Nutrition(hero, clock.time.totalMinutes));
+        if (Stat(unit, UnitProperty.Hp) > f64.Zero)
+            RefreshFoodBonus(unit, food);
     }
 
     /// <summary>Tick living village heroes once per game minute.</summary>
@@ -336,7 +359,7 @@ public abstract partial class PartyVirtualWorld
     /// <param name="minute">Current game minute.</param>
     private void FeedClock(int hero, IActor unit, long minute)
     {
-        var food = Nutrition(hero, minute);
+        var food = nutrition[hero];
         long elapsed = minute - food.minute;
         if (elapsed <= 0)
             return;
@@ -346,7 +369,7 @@ public abstract partial class PartyVirtualWorld
             return;
 
         int rate = kitchen.perHour + (InCombat(unit) ? kitchen.extraCombat : 0);
-        food.units = (int)Math.Max(0L, food.units - elapsed * rate);
+        food.Consume(elapsed, rate);
         RefreshFoodBonus(unit, food);
         if (food.eatingTicks > 0)
             return;
@@ -361,7 +384,7 @@ public abstract partial class PartyVirtualWorld
             return;
         }
 
-        if (food.units > kitchen.starve * 60)
+        if (!food.AtMost(kitchen.starve))
             return;
 
         if (SelectFood() is TownProduct dish)
@@ -389,7 +412,7 @@ public abstract partial class PartyVirtualWorld
     /// <param name="state">Current meal state.</param>
     private void RefreshFoodBonus(IActor unit, HeroNutrition state)
     {
-        state.starving = state.units <= kitchen.starve * 60 || state.starving && state.units < kitchen.weak * 60;
+        state.starving = state.AtMost(kitchen.starve) || state.starving && state.Below(kitchen.weak);
         var weak = Aura(unit, hungerAura);
         if (state.starving && weak == null)
             Modify(unit, unit, hungerAura, 0, UnitProperty.Attack, -kitchen.penalty, true);
@@ -397,13 +420,14 @@ public abstract partial class PartyVirtualWorld
             EndTalent(weak);
 
         var energy = Aura(unit, energyAura);
-        if (state.units >= kitchen.energized * 60 && energy == null)
+        bool active = !state.Below(kitchen.energized);
+        if (active && energy == null)
         {
             energy = Give(unit, unit, energyAura, 0);
             ApplyModifier(unit, energy, UnitProperty.Attack, kitchen.energyAttack, true);
             ApplyModifier(unit, energy, UnitProperty.Defense, kitchen.energyDefense, true);
         }
-        else if (state.units < kitchen.energized * 60 && energy != null)
+        else if (!active && energy != null)
             EndTalent(energy);
 
         if (state.dish == 0)

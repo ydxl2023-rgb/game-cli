@@ -304,9 +304,15 @@ internal sealed class UITownStock : UIServicePanel
             Meter(-96, 136, row.life, green);
             Meter(260, 136, row.satiety, row.satiety <= rules.hungry ? alert : new Color32(189, 120, 32, 255));
             int purse = member.heroId == master.mainHeroId ? VILLAGE_CHIEF_COINS : VILLAGE_COINS;
-            Write(Get(purse, row.coins), 81, 190, 650, 31);
-            Band(0, 234, 850, 2, rule);
-            top += 238;
+            Write(Get(purse, row.coins), -96, 184, 300, 30);
+            if (member.growth.Salary > 0)
+                Write(Get(VILLAGE_HERO_WAGE, member.growth.Salary), 260, 184, 300, 30);
+
+            int target = member.growth.TargetPower;
+            Write(Get(VILLAGE_HERO_POWER, member.combatPower, target), 81, 228, 650, 30, false,
+                TextAnchor.MiddleLeft, member.combatPower < target ? alert : green);
+            Band(0, 266, 850, 2, rule);
+            top += 270;
         }
 
         if (operation.ContainsKey(rules.inn))

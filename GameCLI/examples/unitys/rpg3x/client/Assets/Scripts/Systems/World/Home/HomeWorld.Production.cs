@@ -248,7 +248,8 @@ public sealed partial class HomeWorld
             else if (member.injured)
                 status = Config.Excel.VILLAGE_CURE;
 
-            report.party.Add((member, life, status, coins, logic.ReportSatiety(id, member.satiety)));
+            int percent = logic.ReportSatiety(id, member.satietyPercent);
+            report.party.Add((member, life, status, coins, percent));
         }
 
         var time = logic.clock.time;
@@ -308,6 +309,15 @@ public sealed partial class HomeWorld
             || logic.actor.GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero)
         {
             CloseProduction();
+
+            return;
+        }
+
+        if (presentation.workshop != null)
+        {
+            shops.TryGetValue(productionSite, out var customer);
+            presentation.workshop.Refresh(master, customer?.phase, logic.clock.time.totalMinutes / 1440,
+                courier?.facilityId == productionSite);
 
             return;
         }

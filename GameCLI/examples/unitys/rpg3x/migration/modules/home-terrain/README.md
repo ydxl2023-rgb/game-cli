@@ -1,5 +1,24 @@
 # Home Unity Terrain
 
+## Current town bounds · 2026-12-30
+
+HomeTerrain, HomeGrid and HomeBakeProfile cover 192 × 192 world units. X runs from −126 to 66 and Z from −90 to 102 with exclusive upper edges. The grid starts at Y = −8, the surface stays at Y = 0, and the scan center is (−30, 8, 6). One unit per cell and 32-cell partitions give 6 × 6 partitions. These bounds include the west raid origin at X = −98, the market approach and the outer NPC routes. The physical extent also keeps the gate and lumber paths editable.
+
+Use the Home terrain and its profile for future bakes. The Editor's original 1024 expansion command belongs to the older layout. It changes the surface extent and would stretch the paths. Keep the current terrain asset and resample its three weights in world space if resizing. For control index i use the normalized coordinate i / (resolution − 1) on each axis, matching the project's URP terrain pass. The flat surface uses 33 height samples per side, a 512 control texture and a 256 base map. The original Unity asset references, weather material, layer masks and blocker thresholds are unchanged.
+
+HomeCamera follows the same view angles and distance. Off the playable surface it can draw four grass strips with the Home material, eight triangles in all, without adding grid cells, scene colliders or an extra terrain. The strips are submitted only when a projected corner crosses the terrain boundary. Existing saves keep all valid world points. Monsters, recovering heroes and drops outside the resized grid move to its nearest edge before Home starts. Level maps use their own camera and grid.
+
+### Evidence
+
+Use the local run folder `runs/20261230-home-terrain-crop/`. The temporary authoring and test scripts were removed from Assets after verification.
+
+- `authoring.txt` and `crop.txt` record the first bake and a second bake after reopening the scene. All 36,864 cell centers, heights and walkability values agree with the original subset. All 2,995 blocked cells, 485 other transforms and 14 distinct configured spawn routes were retained. Only the terrain origin changed in the scene file.
+- `comparison.txt` compares the saved assets and the two fixed-camera samples. Terrain and grid assets shrank from 41,288,903 to 2,074,499 bytes. Both 60-frame noon samples averaged 334 batches and 336 draw calls with simulation paused. This measures the visible scene, not combat performance.
+- `play-after-20261230-115113-335/verify.txt` records the 1080 × 1920 Play test, synthetic legacy positions, center, forest, gate, north and four outer corners. Viewport rays were checked against the terrain or the visual margin. Day and night captures were compared at the join. The before and after database hashes match.
+- `crowd-after.txt` records the 16-agent Home replay. Its hash matches `crowd-before.txt`. Scene loading uses the existing Home world lifecycle and the installed PathfinderService. The development sample has no matching terrain conversion tool. No shared package or chapter changes were required.
+
+## Earlier terrain work
+
 Navigation follow-up: the user has now authorized full terrain navigation. HomeGrid/HomeBakeProfile cover1024 x1024 at one-unit cells and Home uses Partitioned search. The central-only stage below is historical. See `../partitioned-navigation/README.md` for current behavior and validation.
 
 Latest change (2026-12-03): the user requested terrain expansion only. HomeTerrain is now **1024 x 1024**, origin **(-542, 0, -506)**, with the same center (-30, 6), height range 32 and 129 x 129 flat heightmap. Buildings and central **256 x 256 one-unit navigation grid are unchanged**. The user-created comparison Terrain (`Assets/New Terrain 1.asset`) remains in the scene but is inactive to avoid overlapping ground. Evidence: `runs/20261203-home-terrain-expand/resize.json`. The following section records the initial 256-unit conversion.

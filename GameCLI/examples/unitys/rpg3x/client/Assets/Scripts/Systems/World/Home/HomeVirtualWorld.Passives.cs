@@ -40,8 +40,7 @@ public abstract partial class PartyVirtualWorld
                     .Where(value => value.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero)
                     .OrderBy(value => value.actorId).FirstOrDefault(value =>
                     {
-                        var distance = F64Vector3D.Distance(GetActorPosition(owner.actorId),
-                            GetTargetPoint(GetActorPosition(owner.actorId), value));
+                        var distance = BodyDistance(owner, value);
 
                         return distance >= definition.skill.minDistance && distance <= definition.skill.maxDistance;
                     });

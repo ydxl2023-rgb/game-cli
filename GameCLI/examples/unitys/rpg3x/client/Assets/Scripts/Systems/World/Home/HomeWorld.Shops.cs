@@ -12,7 +12,8 @@ public sealed partial class HomeWorld
     internal Action<int, long> shopPayment;
     private readonly Dictionary<int, ShopVisit> shops = new Dictionary<int, ShopVisit>();
 
-    private enum VisitPhase
+    /// <summary>Current activity of a visiting customer at a service counter.</summary>
+    internal enum VisitPhase
     {
         Away,
         Arriving,
@@ -73,8 +74,12 @@ public sealed partial class HomeWorld
         var route = presentation.tradeRoute;
         var time = logic.clock.time;
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
-        if (presentation.lumberMill.unlocked)
-            presentation.SetTimberStock(master.GetResourceValue(Config.Excel.RESOURCE_WOOD));
+        // Stocked orders have already been deducted, but remain on the pad until collected.
+        var stock = presentation.lumberMill.unlocked ? master.GetResourceValue(Config.Excel.RESOURCE_WOOD) : 0;
+        if (visit?.stage == CustomerStage.Stocked)
+            stock += visit.units;
+
+        presentation.SetTimberStock(stock);
 
         foreach (var visit in shops.Values)
         {

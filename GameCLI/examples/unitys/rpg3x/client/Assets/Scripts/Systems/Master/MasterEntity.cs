@@ -108,12 +108,12 @@ public sealed class MasterEntity : XEntity
         set
         {
             worldCheckpoint = CopyWorld(value);
-            if (value != null)
+            if (worldCheckpoint != null)
             {
-                foreach (var pair in value.nutrition)
+                foreach (var pair in worldCheckpoint.nutrition)
                 {
                     if (heros.TryGetValue(pair.Key, out var hero))
-                        hero.satiety = pair.Value.units / 60;
+                        hero.nutrition = pair.Value;
                 }
             }
 

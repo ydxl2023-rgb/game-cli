@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Rendering;
 
 /// <summary>
 /// Preserves the source perspective while supporting bounded ground-plane pan and zoom.
@@ -63,9 +64,42 @@ public sealed class HomeCamera : MonoBehaviour
     private Camera view;
 
     /// <summary>
+    /// Walkable ground bounds in world X and Z.
+    /// </summary>
+    private Rect ground;
+
+    /// <summary>
+    /// Home surface providing the same seasonal material beyond the playable area.
+    /// </summary>
+    private Terrain terrain;
+
+    /// <summary>
+    /// Four strips of grass outside the grid, without collision or navigation.
+    /// </summary>
+    private Mesh grass;
+
+    /// <summary>
+    /// Grass layer parameters shared by the four strips.
+    /// </summary>
+    private MaterialPropertyBlock grassLayer;
+
+    /// <summary>
+    /// Ground offsets of the viewport corners at one unit of camera height.
+    /// </summary>
+    private Rect projection;
+
+    /// <summary>
+    /// Last aspect ratio used to project the viewport.
+    /// </summary>
+    private float projectionAspect;
+
+    /// <summary>
     /// Current bounded pan displacement.
     /// </summary>
     private Vector3 pan;
+
+    /// <summary>Transient story framing independent of the player's pan and zoom.</summary>
+    private (Vector3 offset, float start, float seconds) preview;
 
     /// <summary>
     /// Current clamped zoom distance.
@@ -137,6 +171,16 @@ public sealed class HomeCamera : MonoBehaviour
         view = GetComponent<Camera>();
         view.orthographic = false;
         view.fieldOfView = fieldOfView;
+        projectionAspect = 0f;
+        terrain = Terrain.activeTerrain;
+        ground = default;
+        if (terrain && terrain.gameObject.scene == gameObject.scene)
+        {
+            var origin = terrain.transform.position;
+            var size = terrain.terrainData.size;
+            ground = new Rect(origin.x, origin.z, size.x, size.z);
+        }
+
         pan = Vector3.zero;
         distance = Mathf.Clamp(defaultDistance, distanceRange.x, distanceRange.y);
         dragging = false;
@@ -153,8 +197,24 @@ public sealed class HomeCamera : MonoBehaviour
     {
         followTarget = target;
         if (!preserveOrigin)
+        {
+            preview = default;
             followOrigin = target ? target.position : Vector3.zero;
+        }
+
         ApplyView();
+    }
+
+    /// <summary>Ease from the chief to the named site and back while the speaker is visible.</summary>
+    /// <param name="position">Scene bounds center of the facility.</param>
+    /// <param name="seconds">Total duration including the return.</param>
+    public void PreviewSite(Vector3 position, float seconds)
+    {
+        var forward = transform.forward;
+        var center = transform.position + forward * ((groundHeight - transform.position.y) / forward.y);
+        var offset = position - center;
+        offset.y = 0f;
+        preview = (Vector3.ClampMagnitude(offset, panRadius), Time.unscaledTime, seconds);
     }
 
     /// <summary>
@@ -174,6 +234,14 @@ public sealed class HomeCamera : MonoBehaviour
     public void Pan(Vector3 delta)
     {
         delta.y = 0f;
+        if (ground.width > 0f)
+        {
+            var forward = transform.forward;
+            var center = transform.position + forward * ((groundHeight - transform.position.y) / forward.y);
+            delta.x = Mathf.Clamp(center.x + delta.x, ground.xMin, ground.xMax) - center.x;
+            delta.z = Mathf.Clamp(center.z + delta.z, ground.yMin, ground.yMax) - center.z;
+        }
+
         pan = Vector3.ClampMagnitude(pan + delta, panRadius);
         ApplyView();
     }
@@ -240,8 +308,14 @@ public sealed class HomeCamera : MonoBehaviour
     /// </summary>
     private void LateUpdate()
     {
-        if (view && view.enabled && followTarget)
+        if (!view || !view.enabled)
+            return;
+
+        if (followTarget)
             ApplyView();
+
+        if (ground.width > 0f)
+            DrawGrass();
     }
 
     /// <summary>
@@ -254,7 +328,105 @@ public sealed class HomeCamera : MonoBehaviour
         Vector3 projected = new Vector3(sourceFocus.x, 0f, sourceFocus.z);
         projected += new Vector3(-forward.x / forward.y, 0f, -forward.z / forward.y) * sourceFocus.y;
         var displacement = followTarget ? followTarget.position - followOrigin : Vector3.zero;
+        if (preview.seconds > 0f)
+        {
+            float t = (Time.unscaledTime - preview.start) / preview.seconds;
+            if (t >= 1f)
+                preview = default;
+            else
+                displacement += preview.offset * Mathf.SmoothStep(0f, 1f, Mathf.Min(t, 1f - t) * 3f);
+        }
+
         transform.position = projected + worldOffset + pan + displacement - forward * distance;
+    }
+
+    /// <summary>
+    /// Fill the background only when a corner of the view leaves the terrain.
+    /// </summary>
+    private void DrawGrass()
+    {
+        if (projectionAspect != view.aspect)
+            ProjectGround();
+
+        var position = transform.position;
+        float height = position.y - groundHeight;
+        if (position.x + height * projection.xMin >= ground.xMin
+            && position.x + height * projection.xMax <= ground.xMax
+            && position.z + height * projection.yMin >= ground.yMin
+            && position.z + height * projection.yMax <= ground.yMax)
+            return;
+
+        if (!grass)
+            CreateGrass();
+
+        Graphics.DrawMesh(grass, Matrix4x4.identity, terrain.materialTemplate, terrain.gameObject.layer,
+            view, 0, grassLayer, ShadowCastingMode.Off, true);
+    }
+
+    /// <summary>
+    /// Continue the flat grass to the far plane using the terrain's day and weather shading.
+    /// </summary>
+    private void CreateGrass()
+    {
+        float edge = view.farClipPlane;
+        float left = ground.xMin;
+        float right = ground.xMax;
+        float bottom = ground.yMin;
+        float top = ground.yMax;
+        float y = groundHeight;
+        grass = new Mesh { name = "Home Distant Grass" };
+        grass.vertices = new[]
+        {
+            new Vector3(left, y, bottom), new Vector3(left, y, top),
+            new Vector3(right, y, top), new Vector3(right, y, bottom),
+            new Vector3(left - edge, y, bottom - edge), new Vector3(left - edge, y, top + edge),
+            new Vector3(right + edge, y, top + edge), new Vector3(right + edge, y, bottom - edge)
+        };
+        grass.triangles = new[]
+        {
+            4, 5, 1, 4, 1, 0, 5, 6, 2, 5, 2, 1,
+            6, 7, 3, 6, 3, 2, 7, 4, 0, 7, 0, 3
+        };
+        grass.RecalculateNormals();
+
+        var layer = terrain.terrainData.terrainLayers[0];
+        grassLayer = new MaterialPropertyBlock();
+        grassLayer.SetTexture("_Control", terrain.terrainData.GetAlphamapTexture(0));
+        for (int i = 0; i < 4; i++)
+        {
+            grassLayer.SetTexture("_Splat" + i, layer.diffuseTexture);
+            grassLayer.SetVector("_DiffuseRemapScale" + i, layer.diffuseRemapMax);
+            grassLayer.SetVector("_MaskMapRemapScale" + i, layer.maskMapRemapMax);
+            grassLayer.SetFloat("_Smoothness" + i, layer.smoothness);
+        }
+    }
+
+    /// <summary>
+    /// Release the optional background when Home unloads.
+    /// </summary>
+    private void OnDestroy()
+    {
+        if (grass)
+            Destroy(grass);
+    }
+
+    /// <summary>
+    /// Project all four corners because the view is both pitched and rotated.
+    /// </summary>
+    private void ProjectGround()
+    {
+        projectionAspect = view.aspect;
+        var min = Vector2.positiveInfinity;
+        var max = Vector2.negativeInfinity;
+        for (int i = 0; i < 4; i++)
+        {
+            var direction = view.ViewportPointToRay(new Vector3(i % 2, i / 2)).direction;
+            var offset = new Vector2(direction.x, direction.z) / -direction.y;
+            min = Vector2.Min(min, offset);
+            max = Vector2.Max(max, offset);
+        }
+
+        projection = Rect.MinMaxRect(min.x, min.y, max.x, max.y);
     }
 
     /// <summary>

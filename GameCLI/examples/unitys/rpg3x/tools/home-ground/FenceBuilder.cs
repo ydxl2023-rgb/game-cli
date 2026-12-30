@@ -261,8 +261,16 @@ public static partial class FenceBuilder
     /// <summary>Set the gate-side trading area without moving existing village services.</summary>
     private static void ArrangeMarket(Transform geometry)
     {
-        // Match the other walkable planks so a full terrain bake keeps both yard stops open.
-        geometry.Find("Buildings/TimberYard").gameObject.layer = LayerMask.NameToLayer("Grass");
+        // Keep the stockpile solid. Delivery and pickup use opposite sides of the platform.
+        var yard = geometry.Find("Buildings/TimberYard");
+        yard.gameObject.layer = LayerMask.NameToLayer("HomeObstacle");
+        if (!yard.TryGetComponent<BoxCollider>(out var platform))
+            platform = yard.gameObject.AddComponent<BoxCollider>();
+
+        var bounds = yard.GetComponent<MeshFilter>().sharedMesh.bounds;
+        platform.center = bounds.center;
+        platform.size = bounds.size;
+
         foreach (var tuft in geometry.Find("Decorations").GetComponentsInChildren<Transform>())
         {
             if (tuft.name == "grass_1303" || tuft.name == "grass_865")
@@ -361,6 +369,18 @@ public static partial class FenceBuilder
         EditorUtility.SetDirty(data);
     }
 
+    /// <summary>Test the center of a one-unit Home tile in world coordinates.</summary>
+    /// <param name="map">Baked Home grid.</param>
+    /// <param name="x">World X at the west edge of the tile.</param>
+    /// <param name="z">World Z at the south edge of the tile.</param>
+    /// <returns>Whether the tile is inside the grid and walkable.</returns>
+    private static bool IsWalkableAt(GridMap map, int x, int z)
+    {
+        var point = F64Vector3D.FromFloat(x + 0.5f, 0f, z + 0.5f);
+
+        return map.TryWorldToCell(point, out int column, out int row) && map.IsWalkable(column, row);
+    }
+
     /// <summary>Check all configured routes and flood the interior with the market gate sealed.</summary>
     private static void Verify(GridMap map)
     {
@@ -383,7 +403,7 @@ public static partial class FenceBuilder
             while (queue.Count > 0)
             {
                 var (x,z) = queue.Dequeue();
-                if (x < -110 || x > 45 || z < -50 || z > 95 || !map.IsWalkable(x+542,z+506))
+                if (x < -110 || x > 45 || z < -50 || z > 95 || !IsWalkableAt(map, x, z))
                     continue;
 
                 if (mask == 0 && x == 30 && z >= 28 && z <= 37)
@@ -413,7 +433,7 @@ public static partial class FenceBuilder
         {
             if (!service.TryFindPath(F64Vector3D.FromFloat(-23.5f,0,14.5f),
                 F64Vector3D.FromFloat(stop.Item1 + 0.5f,0,stop.Item2 + 0.5f), out var route)
-                || !map.IsWalkable(stop.Item1 + 542, stop.Item2 + 506))
+                || !IsWalkableAt(map, stop.Item1, stop.Item2))
                 throw new InvalidOperationException("Unreachable market stop " + stop);
 
             log.AppendLine("Reachable " + stop + " cells " + route.points.Count);
@@ -423,7 +443,7 @@ public static partial class FenceBuilder
         {
             for (int z = 30; z <= 35; z++)
             {
-                if (!map.IsWalkable(x + 542, z + 506))
+                if (!IsWalkableAt(map, x, z))
                     throw new InvalidOperationException("Lane blocked " + (x,z));
             }
         }

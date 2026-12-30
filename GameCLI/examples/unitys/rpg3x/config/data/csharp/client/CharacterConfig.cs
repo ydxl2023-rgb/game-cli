@@ -139,6 +139,12 @@ namespace Config
         public int DropId { get; private set; }
 
         /// <summary>
+        /// Body radius (Unity units)
+        /// </summary>
+        [JsonProperty]
+        public double BodyRadius { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (Character exists)
@@ -221,6 +227,36 @@ namespace Config
         public const int CHAR_SPEC_10119 = 10119;
         public const int CHAR_SPEC_10120 = 10120;
         public const int CHAR_SPEC_10121 = 10121;
+        public const int CHAR_MONSTER_WOLF = 28024;
+        public const int CHAR_MONSTER_BEAR = 28025;
+        public const int CHAR_MONSTER_BOAR = 28026;
+        public const int CHAR_MONSTER_STAG = 28027;
+        public const int CHAR_MONSTER_FOX = 28028;
+        public const int CHAR_MONSTER_TIGER = 28029;
+        public const int CHAR_MONSTER_LION = 28030;
+        public const int CHAR_MONSTER_HYENA = 28031;
+        public const int CHAR_MONSTER_GORILLA = 28032;
+        public const int CHAR_MONSTER_RAM = 28033;
+        public const int CHAR_MONSTER_SPIDER = 28034;
+        public const int CHAR_MONSTER_SCORPION = 28035;
+        public const int CHAR_MONSTER_BEETLE = 28036;
+        public const int CHAR_MONSTER_WASP = 28037;
+        public const int CHAR_MONSTER_CRAB = 28038;
+        public const int CHAR_MONSTER_BAT = 28039;
+        public const int CHAR_MONSTER_OWL = 28040;
+        public const int CHAR_MONSTER_VULTURE = 28041;
+        public const int CHAR_MONSTER_CROCOLISK = 28042;
+        public const int CHAR_MONSTER_TURTLE = 28043;
+        public const int CHAR_MONSTER_RAPTOR = 28044;
+        public const int CHAR_MONSTER_BASILISK = 28045;
+        public const int CHAR_MONSTER_HYDRA = 28046;
+        public const int CHAR_MONSTER_WIND_SERPENT = 28047;
+        public const int CHAR_MONSTER_HARPY = 28048;
+        public const int CHAR_MONSTER_KOBOLD = 28049;
+        public const int CHAR_MONSTER_GNOLL = 28050;
+        public const int CHAR_MONSTER_OGRE = 28051;
+        public const int CHAR_MONSTER_GRANITE = 28052;
+        public const int CHAR_MONSTER_EMBER = 28053;
         /// <summary>
         /// config CharacterConfig table
         /// </summary>

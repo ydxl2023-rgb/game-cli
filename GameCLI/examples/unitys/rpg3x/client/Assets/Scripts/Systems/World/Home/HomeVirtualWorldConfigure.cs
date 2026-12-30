@@ -11,6 +11,10 @@ public sealed class HomeVirtualWorldConfigure : PartyVirtualWorldConfigure
     /// <summary>Noncombat travel multiplier relative to the chief's normal speed.</summary>
     public f64 travelScale { get; set; } = f64.One;
 
+    /// <summary>Satiety limit in points for the active chief.</summary>
+    public int chiefSatietyMax
+    { get; set; }
+
     /// <summary>Validated nutrition settings shared by the active village.</summary>
     public TownProducts products;
 
@@ -20,8 +24,12 @@ public sealed class HomeVirtualWorldConfigure : PartyVirtualWorldConfigure
     public CampfireRules fireRules;
     public StatisticsPolicy statistics;
 
-    /// <summary>Detached seasonal and story defense multipliers.</summary>
-    public Dictionary<int, (int health, int attack, int size, int target, int casualty, int group)> defenses;
+    /// <summary>Duration of the chief's get-up motion during a protected encounter.</summary>
+    public f64 retryDuration { get; set; }
+
+    /// <summary>Detached seasonal and story defense rules.</summary>
+    public Dictionary<int,
+        (int health, int attack, int size, int target, int casualty, int group, bool retry)> defenses;
 }
 
 /// <summary>Detached combat data shared by village and chapter simulations.</summary>
@@ -172,6 +180,9 @@ public class PartyVirtualWorldConfigure : WorldConfigure
     public Dictionary<int, WorldSkillConfigure> skills
     { get; set; } = new Dictionary<int, WorldSkillConfigure>();
 
+    /// <summary>Player footprint in world units.</summary>
+    public f64 bodyRadius { get; set; }
+
     /// <summary>Maximum planar distance for acquiring and retaining targets.</summary>
     public f64 detectionRadius
     { get; set; }
@@ -202,6 +213,18 @@ public sealed class ThreatSwitchPolicy
 /// <summary>Detached rescue priorities, timing and threat bonuses from the chief's AI row.</summary>
 public sealed class GuardPolicy
 {
+    /// <summary>Configured enemy buff recording a tank's confirmed contact.</summary>
+    public int markBuff { get; set; }
+
+    /// <summary>Refreshed lifetime of an active encounter mark.</summary>
+    public int markSeconds { get; set; }
+
+    /// <summary>Time between ordinary threat pulses in milliseconds.</summary>
+    public int markIntervalMs { get; set; }
+
+    /// <summary>Attack-power multiples added above the highest live rival's threat.</summary>
+    public int markLeadAttack { get; set; }
+
     public int[] skills;
     public int radius;
     public int intervalMs;
