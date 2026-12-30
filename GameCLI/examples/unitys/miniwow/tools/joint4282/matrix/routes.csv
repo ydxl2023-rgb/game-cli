@@ -1,0 +1,29 @@
+ids,storage,action,source,original,client,proof,scope
+30138,英雄138或重复转31138×10,招募结果确认后可部署,60753一次激活，已有英雄转专属片,TaskProxy:UseEffect is HeroActiveEffect,Recruit/RecruitEntity.Rewards:ActivateReward(,mainline-chapters-11-14/independent/c3-media.md,实领实激活
+31127,库存专属碎片,未拥有合成127用10，已有1升2用15,60974给20，可再由重复招募获得,HeroProxy:void UpStar(,Home/HomeVillageEntity.Hero:next.items[hero.ChipID],mainline-chapters-01-10/independent/r3-functional.md|mainline-chapters-01-10/independent/r3-media.md,实领实升星
+70001,库存,打造扣村金、修建、交易,税收、挂机与任务等,ForgeProxy:void ForgeEquipment(,Blacksmith/BlacksmithEntity:next.items[cost.ItemID] -=,mainline-chapters-15-26/independent/R6.md,机制实测，收益节奏另核
+70008,库存,续招、竞技场购券、圣印钥匙、藏品重置,战斗、塔首胜、任务等,PvPArenaProxy:void RequestBuyCount(,Home/HomeVillageEntity.Arena:next.items[rule.CostItemID] -=,arena-system/ROUNDS.md|relic-system/INTEGRATION.md,机制实测，收益节奏另核
+70041,库存,已受理竞技场对战结算一券,每日补至下限、限量购买、任务,PvPArenaProxy:void StartBattle(,Home/HomeVillageEntity.Arena:items[ticket]--,arena-system/ROUNDS.md,竞技场联合复验
+70042,库存,兑换限额内的竞技场商品,竞技场胜负、周期排名及任务,UIPvPArenaShopView:RequestShopData(ShopType.PvP,Home/HomeVillageEntity.Arena:next.items[offer.PriceItemID] -=,arena-system/ROUNDS.md,竞技场联合复验
+70043,库存,圣印装配部位强化,圣印分解、塔首通和任务,StatueProxy:void RequestStatuePartUpGrade(,Home/HomeVillageEntity.Statue:next.items[row.CostItemID] -=,mainline-chapters-15-26/independent/R5.md|statue-system/independent/R3.md,实领实强化
+70047,库存,圣印之塔扫荡,每小时补1至10、购买及首胜和任务,DungeonProxy:void RequestSweep(,Home/HomeVillageEntity.Tower:next.items[rule.KeyItemID] -=,statue-system/independent/R1.md|tower-system/ROUNDS.md,机制实测
+76001 76002 76005 76006 76007 76021 76022 76023 76039 76041,库存,装备打造按配方数量扣除,副本材料池、任务及部分商品，回收不能证明首获,ForgeProxy:void ForgeEquipment(,Blacksmith/BlacksmithEntity:next.items[cost.ItemID] -=,equipment-system/isolated/README.md|mainline-chapters-15-26/independent/R6.md,全配方隔离与代表实耗
+76024,库存,未证实可达消费，分解仅有配置,62102、62104至62106各6，非主线任务另8,ItemProxy:item.Num > 0 && item.Cfg.ShowAble,"Home/HomeVillageEntity:Add(next, reward.Id",mainline-chapters-15-26/independent/R6.md,原作未决，非通章门槛
+77001,库存,医院制药,地区探索、任务及交易行,ConsumableProxy:void CraftConsumable(,Hospital/HospitalEntity:next.items[medicine.materialId],hospital-system/DELIVERY.md,机制实测
+77011,库存,旅店制作食物,地区探索、任务及交易行,ConsumableProxy:void CraftConsumable(,Inn/InnEntity:next.items[food.materialId],inn-system/DELIVERY.md,机制实测
+81001,库存,普通招募单倍或三倍,首胜、竞技场排名、商店及任务,HeroProxy:void RequestCallHero(,Recruit/RecruitEntity.Dynamic:setting.CostItemID,hero-system/completion/DELIVERY.md,机制实测
+83008,库存,随机副本实际战斗,周期恢复、购买、商店及任务,HeroProxy:void GroupMatchRequest(,Home/HomeVillageEntity.Dungeon:next.items[definition.CostItemID] -=,mainline-chapters-15-26/independent/R6.md|random-dungeon-system/DELIVERY.md,机制实测
+83009,库存,搜索刷新随机事件,任务及金币商店413，定时事件刷新不产券,LevelProxy:void RequestAdventureRandomEventRefresh(,Explore/ExploreEntity.Search:next.items[settings.TicketID] =,random-dungeon-system/DELIVERY.md|mainline-chapters-15-26/independent/R6.md,机制实测
+83010,库存,60112吹哨扣1,60106一次性发放,TaskProxy:void TaskReceiveRequest(,Recruit/RecruitEntity:next.items[step.CostItemID] =,continuous-01-14/results/delivery-96.csv#60112,新手专用，原端扣除时点未推定
+190003,库存,藏品共鸣升级与合成190002,竞技场战斗、兑换、抽取池及任务,RelicProxy:void LvUp(,Home/HomeVillageEntity.RelicProgress:Amounts(level.CostIDs,relic-system/ACCEPTANCE-R1.md|relic-system/ACCEPTANCE-R2.md|relic-system/closeout/ACCEPTANCE-C1.md,MW079复用
+190004,库存,藏品付费抽取每抽一卷,竞技场兑换、商店、试炼与任务,RelicProxy:void RelicDrawRequest(,Home/RelicDraw:items[ticketId] = balance - cost,relic-system/INTEGRATION.md|relic-system/closeout/ACCEPTANCE-C1.md,MW079复用
+210301 210311 210321,库存一次性图纸,打造对应装备实例，成交穿戴后才计装配,62102各1，未证明常驻补充,ForgeProxy:void ForgeEquipment(,Blacksmith/BlacksmithEntity:next.items[recipe.PaperID] -=,mainline-chapters-15-26/independent/R6.md,三件实领实用
+310411,库存一次性图纸,打造炎魔外衣实例,63002给1，未证明常驻补充,ForgeProxy:void ForgeEquipment(,Blacksmith/BlacksmithEntity:next.items[recipe.PaperID] -=,mainline-chapters-27-40/evidence/delivery.csv#63002|joint4282/consumer/verified.json#310411,实领实用
+610102,唯一圣印10102,装配影响属性与已装配数量,61507、塔实例池,StatueProxy:void RequestTotemReplace(,Home/HomeVillageEntity.Statue:bool ReplaceTotem(,statue-system/independent/R1.md,实领实装
+620102,唯一圣印20102,装配影响属性与已装配数量,62001、塔实例池,StatueProxy:void RequestTotemReplace(,Home/HomeVillageEntity.Statue:bool ReplaceTotem(,mainline-chapters-15-26/independent/R5.md|mainline-chapters-15-26/independent/R6.md,实领实装
+630102,唯一圣印30102,装配影响属性与已装配数量,62201、塔实例池,StatueProxy:void RequestTotemReplace(,Home/HomeVillageEntity.Statue:bool ReplaceTotem(,mainline-chapters-15-26/independent/R9.md,实领实装
+70005,英雄累计经验,达到累计门槛且建筑满足升一级，经验不扣库存,狩猎成功结算，零值批准用60,HeroData:void GetLevelExp(,Hero/HeroProgress:progress.exp < row.CostValue,hero-system/completion/DELIVERY.md,有实升等级证据
+70044,库存,单枚已装配圣印晋升,活动20和21及据点战个人箱，未证已开放,StatueProxy:void RequestTotemUpGrade(,Home/HomeVillageEntity.Statue:next.items[row.PromotionItemID] -=,statue-system/independent/R3.md|statue-system/config/README.md|mw080/ACCEPTANCE-R1.md,辅助实点晋升，非主线必需，扩展投放未接
+70049,库存额度,集市确认刷新,初建或迁移补1，每86400秒补至1,ShopProxy:void RequestRefreshMaterialShop(,Shop/ShopEntity:next.items[id] = checked(available - 1),shop-market-system/acceptance/FUNCTION03.md|shop-market-system/LEDGER.md,实耗，固定周期
+70070,秘境局内AP,每步扣3，工人、守卫、事件各按分支,普通开局300，泉水事件回补，扫荡另取记录,UIManorDungeonMainView:GlobalTable.Data.MysticRealmCostAp,Home/HomeVillageEntity.MysticMap:run.ap -= cost,manor-mystic-realm/independent/R3.md|manor-mystic-realm/DELIVERY.md,按局实测
+83035,库存,每瓶减少5点疲劳最低0,原付费3105及权益8，未证已开放；跨日疲劳归零不产药水,ManorProxy:void RequestFatigueRecover(,"Home/HomeVillageEntity.Manor:SpendManor(next, setup.FatigueItemID",manor-resource-system/DELIVERY.md|manor-resource-system/CONTRACT.md,隔离消费，非主线必需，扩展投放未接

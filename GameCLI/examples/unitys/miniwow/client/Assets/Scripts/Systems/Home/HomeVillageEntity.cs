@@ -1282,9 +1282,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
             | VillageWrite.Arena | VillageWrite.Tower | VillageWrite.Statue | VillageWrite.Daily);
         foreach (var reward in definition.Rewards)
         {
-            var activation = Config.Excel.recruitResultConfig.Values
-                .SingleOrDefault(result => result.AutoUseItemID > 0 && result.AutoUseItemID == reward.Id);
-            if (activation != null)
+            if (RecruitEntity.TryGetActivation(reward.Id, out var activation))
                 RecruitEntity.ActivateReward(next, activation, reward.Num, definition.ID);
             else if (Config.Excel.towerItemConfig.TryGetValue(reward.Id, out var seal) && seal.DefID > 0)
             {

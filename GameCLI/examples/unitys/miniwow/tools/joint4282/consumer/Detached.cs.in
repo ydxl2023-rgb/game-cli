@@ -1,0 +1,137 @@
+using System;
+using System.IO;
+using System.Reflection;
+using Config;
+using Newtonsoft.Json;
+
+/// <summary>In-memory transaction tests. No checkpoint, user profile or SQL connection.</summary>
+internal static class Detached
+{
+    private const BindingFlags Hidden = BindingFlags.NonPublic | BindingFlags.Static;
+
+    private static void Check(bool condition, string label)
+    {
+        if (!condition)
+            throw new InvalidDataException(label);
+
+        Console.WriteLine("PASS " + label);
+    }
+
+    private static bool SpendManor(HomeVillageSave next, int id, long count)
+    {
+        var method = typeof(HomeVillageEntity).GetMethod("SpendManor", Hidden, null,
+            new[] { typeof(HomeVillageSave), typeof(int), typeof(long) }, null);
+
+        return (bool)method.Invoke(null, new object[] { next, id, count });
+    }
+
+    // Compile the product case verbatim. Test the decision and debit without committing a player profile.
+    private static bool Recover(HomeVillageSave next, int quantity)
+    {
+        var request = new ReqManor { command = ManorCommand.Recover, quantity = quantity };
+        var setup = Excel.manorGlobalConfig[1];
+        var land = next.manor;
+        switch (request.command)
+        {
+            /*INSERT_RECOVER_CASE*/
+            default:
+                throw new InvalidOperationException();
+        }
+
+        return true;
+    }
+
+    private static void CheckFatigue()
+    {
+        var next = new HomeVillageSave();
+        var advance = typeof(HomeVillageEntity).GetMethod("AdvanceManorDay", Hidden);
+        var now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        advance.Invoke(null, new object[] { next.manor, now });
+        next.manor.fatigue = 6;
+        Check(!Recover(next, 1) && next.manor.fatigue == 6, "83035 missing rejected");
+        next.items.Add(83035, 2);
+        Check(!Recover(next, 0) && !Recover(next, 3) && next.items[83035] == 2, "invalid quantities rejected");
+        Check(Recover(next, 1) && next.manor.fatigue == 1 && next.items[83035] == 1, "83035 2->1 fatigue 6->1");
+        var copy = JsonConvert.DeserializeObject<HomeVillageSave>(JsonConvert.SerializeObject(next));
+        Check(Recover(copy, 1) && !Recover(copy, 1) && copy.manor.fatigue == 0 && copy.items[83035] == 0,
+            "after JSON reload 83035 1->0 fatigue 1->0 and empty retry rejected");
+        advance.Invoke(null, new object[] { next.manor, now });
+        Check(next.manor.fatigue == 1 && next.items[83035] == 1, "same day no automatic change");
+        advance.Invoke(null, new object[] { next.manor, now + 86400000L });
+        Check(next.manor.fatigue == 0 && next.items[83035] == 1 && !Recover(next, 1),
+            "following day resets fatigue to zero without consuming a potion");
+    }
+
+    private static void CheckExperience()
+    {
+        var next = new HomeVillageSave { heroId = 125 };
+        next.growth.Add(125, new HeroProgress { level = 1, star = 1 });
+        var grant = typeof(HeroEntity).GetMethod("GrantExperience", Hidden);
+        bool Credit(int id, long amount) =>
+            (bool)grant.Invoke(null, new object[] { next, 125, "unit:" + id, amount });
+        for (int i = 1; i <= 13; i++)
+        {
+            if (!Credit(i, 60))
+                throw new InvalidDataException("Credit rejected");
+        }
+
+        Check(next.growth[125].level == 1 && next.growth[125].exp == 780, "70005 13 x 60 stays level 1");
+        Check(Credit(14, 60) && next.growth[125].level == 2 && next.growth[125].exp == 840,
+            "70005 crosses 800 to level 2 without discarding cumulative XP");
+        next = JsonConvert.DeserializeObject<HomeVillageSave>(JsonConvert.SerializeObject(next));
+        Check(!Credit(14, 60) && !Credit(15, 0) && next.growth[125].exp == 840
+            && next.heroExperienceReceipts.Count == 14 && !next.items.ContainsKey(70005),
+            "reloaded XP rejects replay and zero without inventory credit");
+    }
+
+    private static void CheckRefresh()
+    {
+        var next = new HomeVillageSave();
+        var shop = new ShopEntity();
+        var type = typeof(ShopEntity);
+        var start = DateTime.UtcNow.Ticks;
+        var instance = BindingFlags.NonPublic | BindingFlags.Instance;
+        void Advance(long ticks) => type.GetMethod("Advance", Hidden).Invoke(null, new object[] { next, ticks });
+        void Quote()
+        {
+            type.GetField("selectedPeriod", instance).SetValue(shop, next.shop.generation);
+            type.GetField("selectedCycle", instance).SetValue(shop,
+                type.GetMethod("NextAllowance", Hidden).Invoke(null, new object[] { next.shop }));
+        }
+        ShopPurchaseResult Spend() => (ShopPurchaseResult)type.GetMethod("ApplyRefresh", instance)
+            .Invoke(shop, new object[] { next });
+        Advance(start);
+        Quote();
+        Check(next.items[70049] == 1 && Spend() == ShopPurchaseResult.Success && next.items[70049] == 0,
+            "70049 starts at one and restocks once");
+        Check(Spend() == ShopPurchaseResult.Expired, "same quote is stale");
+        Quote();
+        Check(Spend() == ShopPurchaseResult.NoQuota, "empty allowance rejected");
+        Advance(start + TimeSpan.TicksPerDay - 1);
+        Check(next.items[70049] == 0, "market periods do not replenish before 86400 s");
+        Advance(start + TimeSpan.TicksPerDay);
+        Check(next.items[70049] == 1 && next.shop.quotaCycle == 1, "86400 s replenishes one");
+        Advance(start + TimeSpan.TicksPerDay * 5);
+        Quote();
+        Check(next.items[70049] == 1 && next.shop.quotaCycle == 5 && Spend() == ShopPurchaseResult.Success,
+            "idle cycles cap at one even if unspent");
+        next = JsonConvert.DeserializeObject<HomeVillageSave>(JsonConvert.SerializeObject(next));
+        Advance(start + TimeSpan.TicksPerDay * 5);
+        Check(next.items[70049] == 0 && next.shop.quotaCycle == 5, "same cycle after reload cannot refill");
+    }
+
+    public static void Main(string[] tables)
+    {
+        foreach (var table in tables)
+        {
+            var type = typeof(Excel).Assembly.GetType("Config." + table + "Config");
+            var text = File.ReadAllText("Assets/Data/Jsons/Excels/" + table + "Config.bytes");
+            var data = (IConfigData)JsonConvert.DeserializeObject(text, type);
+            typeof(Excel).GetField(data.GetName()).SetValue(null, data.GetData());
+        }
+
+        CheckFatigue();
+        CheckExperience();
+        CheckRefresh();
+    }
+}

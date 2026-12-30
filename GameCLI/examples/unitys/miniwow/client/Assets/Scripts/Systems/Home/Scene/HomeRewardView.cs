@@ -57,8 +57,7 @@ public sealed class HomeRewardView : MonoBehaviour
     /// <param name="configuration">The successfully claimed task.</param>
     public void PlayTaskRewards(Config.Task configuration)
     {
-        PlayRewards(configuration.Rewards.Where(reward => !Config.Excel.recruitResultConfig.Values
-            .Any(result => result.AutoUseItemID > 0 && result.AutoUseItemID == reward.Id))
+        PlayRewards(configuration.Rewards.Where(reward => !RecruitEntity.TryGetActivation(reward.Id, out _))
             .Select(reward => new HomeReward { itemId = reward.Id, amount = reward.Num }).ToArray());
     }
 

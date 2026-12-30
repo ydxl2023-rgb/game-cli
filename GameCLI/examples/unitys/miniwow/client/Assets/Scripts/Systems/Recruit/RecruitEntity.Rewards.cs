@@ -1,9 +1,29 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 
 /// <summary>Applies original hero grants inside the existing village reward transaction.</summary>
 public sealed partial class RecruitEntity
 {
+    /// <summary>Activation items share the lifetime of their recruitment table.</summary>
+    private static readonly ConditionalWeakTable<IReadOnlyDictionary<int, Config.RecruitResult>,
+        Dictionary<int, Config.RecruitResult>> activations = new ConditionalWeakTable<
+            IReadOnlyDictionary<int, Config.RecruitResult>, Dictionary<int, Config.RecruitResult>>();
+
+    /// <summary>Resolve the same activation rule for inventory and reward presentation.</summary>
+    /// <param name="itemId">Original reward item.</param>
+    /// <param name="result">Recruitment rule for immediate activation.</param>
+    /// <returns>True only for a configured activation item.</returns>
+    public static bool TryGetActivation(int itemId, out Config.RecruitResult result)
+    {
+        var table = Config.Excel.recruitResultConfig;
+        if (!activations.TryGetValue(table, out var index))
+            index = activations.GetValue(table, IndexActivations);
+
+        return index.TryGetValue(itemId, out result);
+    }
+
     /// <summary>Applies a configured AutoUse hero reward inside the caller's aggregate transaction.</summary>
     /// <param name="next">Detached village candidate, including other rewards in the same batch.</param>
     /// <param name="result">Existing recruitment result definition and original activation item.</param>
@@ -101,6 +121,22 @@ public sealed partial class RecruitEntity
         return next.items[hero.ChipID] - before;
     }
 #endif
+
+    /// <summary>Index only positive item IDs and preserve the unique rule requirement.</summary>
+    /// <param name="table">Current recruitment results keyed by hero.</param>
+    /// <returns>Activation rules keyed by reward item.</returns>
+    private static Dictionary<int, Config.RecruitResult> IndexActivations(
+        IReadOnlyDictionary<int, Config.RecruitResult> table)
+    {
+        var index = new Dictionary<int, Config.RecruitResult>();
+        foreach (var rule in table.Values)
+        {
+            if (rule.AutoUseItemID > 0)
+                index.Add(rule.AutoUseItemID, rule);
+        }
+
+        return index;
+    }
 
     /// <summary>Commits ownership and its independent presentation in the same paid-call candidate.</summary>
     /// <param name="saved">Recruitment state in the detached village candidate.</param>
