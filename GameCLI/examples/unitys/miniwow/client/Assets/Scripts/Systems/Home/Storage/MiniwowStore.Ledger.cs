@@ -28,7 +28,9 @@ public static partial class MiniwowStore
     /// <summary>Save a validated candidate, including the receipt for a paid task.</summary>
     /// <param name="previous">Previous active state.</param>
     /// <param name="next">Owned candidate.</param>
-    internal static void SaveVillage(HomeVillageSave previous, HomeVillageSave next)
+    /// <param name="sideWrites">Optional side receipts sharing this exact asset transaction.</param>
+    internal static void SaveVillage(HomeVillageSave previous, HomeVillageSave next,
+        List<SideTaskWrite> sideWrites = null)
     {
         string attempt = next.lastFight?.attemptId;
         int claim = 0;
@@ -37,6 +39,22 @@ public static partial class MiniwowStore
         {
             Freeze(sql, previous, next);
             WriteFields(sql, previous, next);
+            if (sideWrites != null)
+            {
+                foreach (var change in sideWrites)
+                {
+                    var row = change.receipt;
+                    if (change.issue)
+                        sql.Execute("INSERT INTO task VALUES(?,?,?,?,?,?)", row.id, change.ordinal,
+                            row.progress, (int)row.status, row.forgeBaseline, row.forgeCarry);
+                    else if (sql.Execute("UPDATE task SET progress=?,status=?"
+                        + " WHERE id=? AND ordinal=? AND status=? AND progress=?",
+                        row.progress, (int)row.status, row.id, change.ordinal, (int)TaskStatus.Active,
+                        committedTasks.tasks[change.ordinal].progress) != 1)
+                        throw new InvalidDataException("Stale side task progress.");
+                }
+            }
+
             if (previous != null && previous.receipts.Count < next.receipts.Count)
             {
                 foreach (int id in next.receipts)
@@ -52,6 +70,17 @@ public static partial class MiniwowStore
                 }
             }
         });
+
+        if (sideWrites != null)
+        {
+            foreach (var change in sideWrites)
+            {
+                if (change.issue)
+                    committedTasks.tasks.Add(change.receipt);
+                else
+                    committedTasks.tasks[change.ordinal] = change.receipt;
+            }
+        }
 
         if (attempt != null)
             lastAttempt = attempt;

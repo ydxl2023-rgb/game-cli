@@ -249,6 +249,8 @@ public sealed partial class BlacksmithEntity
             if (definition.UpgradeLevels[i] == item.level)
                 item.affixes.Add(Roll(save, definition.UpgradeLib[i]));
 
+        next.ObserveSide(ETaskConditionType.EquipmentEnhancementCount);
+
         return 0;
     }
 

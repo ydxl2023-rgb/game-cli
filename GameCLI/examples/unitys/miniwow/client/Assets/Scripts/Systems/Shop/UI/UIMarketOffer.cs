@@ -13,7 +13,7 @@ public sealed class UIMarketOffer : UIWidget<VMMarketOffer>
     [SerializeField]
     private Image border;
 
-    /// <summary>Button target for the actual free horn only.</summary>
+    /// <summary>Source slot zero in the current tab, including the market's free horn.</summary>
     [SerializeField]
     private TaskGuideTarget guide;
 
@@ -33,7 +33,7 @@ public sealed class UIMarketOffer : UIWidget<VMMarketOffer>
     protected override bool Bind()
     {
         border.sprite = borders[vm.quality];
-        guide.Select(vm.offerId == Config.Excel.shopSettingConfig[60019].FreeHornOfferID);
+        guide.Select(vm.firstGoldSlot || vm.offerId == Config.Excel.shopSettingConfig[60019].FreeHornOfferID);
         vm.BuyClick = OnBuy;
 
         return true;

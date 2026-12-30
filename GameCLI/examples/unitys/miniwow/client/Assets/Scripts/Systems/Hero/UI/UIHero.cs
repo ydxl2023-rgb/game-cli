@@ -606,6 +606,7 @@ public sealed class UIHero : UIWidget<VMHero>
             var row = new VMHeroCard
             {
                 heroId = item.heroId,
+                guideSlot = item.deployed && vm.Deployed.Count == 1,
                 SelectClick = button => OnCard(roster.First(card => card.heroId == item.heroId)),
                 CardVisible = true,
                 EmptySlotVisible = false,
@@ -1244,7 +1245,16 @@ public sealed class UIHero : UIWidget<VMHero>
         vm.StrengthCurrent = "+" + item.level;
         vm.StrengthNext = "+" + (next ? item.level + 1 : item.level);
         if (!vm.StrengthPage)
+        {
             AddEquipmentRow(rows, CommonText.Get(TEXT_FORGE_LEVEL), vm.StrengthCurrent);
+            if (next)
+            {
+                // Warm only the selected piece's costs before opening the enhancement sheet.
+                var resources = UIResourceManager.GetSingleton();
+                foreach (int id in row.NeedItems)
+                    resources.PreloadAsync<Sprite>(blacksmithMaterialConfig[id].FullIconPath);
+            }
+        }
         else if (next)
             FillStrengthCosts(row);
 

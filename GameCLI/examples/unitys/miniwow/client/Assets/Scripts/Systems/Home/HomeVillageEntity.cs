@@ -1616,7 +1616,8 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
 
     /// <summary>Persists costs and outputs together before publishing the new state.</summary>
     /// <param name="next">Fully calculated transaction candidate.</param>
-    private void Commit(HomeVillageSave next)
+    /// <param name="sideWrites">Issuance changes to commit with the trigger rewards.</param>
+    private void Commit(HomeVillageSave next, List<SideTaskWrite> sideWrites = null)
     {
         HeroEntity.InitializeGrowth(next, false);
         HeroEntity.AdvanceEarnedExperience(next);
@@ -1631,7 +1632,11 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
         }
 
         bool taxChanged = !ReferenceEquals(state.tax, next.tax);
-        MiniwowStore.SaveVillage(ReferenceEquals(state, next) ? null : state, next);
+        if (next.sideAmount > 0)
+            sideWrites = PrepareSideProgress(next);
+
+        MiniwowStore.SaveVillage(ReferenceEquals(state, next) ? null : state, next, sideWrites);
+        next.sideAmount = 0;
         state = next;
         if (taxChanged)
             IndexTaxDeliveries();
@@ -1639,6 +1644,8 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
         previewIdle = null;
         buildings.Restore(state.buildings);
         heroes.Restore(state);
+        if (sideWrites != null)
+            PublishSideTasks(sideWrites);
     }
 
 }

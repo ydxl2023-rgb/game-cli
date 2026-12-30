@@ -1,0 +1,138 @@
+{
+  "code": "passed",
+  "stats": {
+    "files": 555,
+    "lines": 113782,
+    "blankLines": 18541,
+    "commentLines": 19919,
+    "members": 12561,
+    "documentedMembers": 12561,
+    "blankLineRate": 0.1629519607670809,
+    "commentLineRate": 0.17506283946494172,
+    "documentedMemberRate": 1
+  },
+  "policy": "0979e1f14c74ead55bda1e76f33f27a12fc348094dd4d95a56c18f6bc1822c0b",
+  "rawIssues": [
+    {
+      "file": "Assets/Scripts/Systems/FirstRecharge/FirstRechargeSystem.cs",
+      "line": 1,
+      "rule": "OXA_CONDITIONAL",
+      "severity": "error",
+      "message": "Inactive conditional code requires checking with the target build symbols."
+    },
+    {
+      "file": "Assets/Scripts/Systems/FirstRecharge/UI/UIFirstRecharge.cs",
+      "line": 1,
+      "rule": "OXA_CONDITIONAL",
+      "severity": "error",
+      "message": "Inactive conditional code requires checking with the target build symbols."
+    },
+    {
+      "file": "Assets/Scripts/Systems/Home/HomeSystem.cs",
+      "line": 1,
+      "rule": "OXA_CONDITIONAL",
+      "severity": "error",
+      "message": "Inactive conditional code requires checking with the target build symbols."
+    },
+    {
+      "file": "Assets/Scripts/Systems/Home/HomeSystem.Gm.cs",
+      "line": 42,
+      "rule": "OXA_CONDITIONAL",
+      "severity": "error",
+      "message": "Inactive conditional code requires checking with the target build symbols."
+    },
+    {
+      "file": "Assets/Scripts/Systems/Home/HomeVillageEntity.FirstRecharge.cs",
+      "line": 1,
+      "rule": "OXA_CONDITIONAL",
+      "severity": "error",
+      "message": "Inactive conditional code requires checking with the target build symbols."
+    },
+    {
+      "file": "Assets/Scripts/Systems/Home/HomeVillageEntity.Gm.cs",
+      "line": 108,
+      "rule": "OXA_CONDITIONAL",
+      "severity": "error",
+      "message": "Inactive conditional code requires checking with the target build symbols."
+    },
+    {
+      "file": "Assets/Scripts/Systems/Home/Storage/MiniwowStore.cs",
+      "line": 1,
+      "rule": "OXA_CONDITIONAL",
+      "severity": "error",
+      "message": "Inactive conditional code requires checking with the target build symbols."
+    },
+    {
+      "file": "Assets/Scripts/Systems/Home/UI/UIHome.cs",
+      "line": 1,
+      "rule": "OXA_CONDITIONAL",
+      "severity": "error",
+      "message": "Inactive conditional code requires checking with the target build symbols."
+    },
+    {
+      "file": "Assets/Scripts/Systems/Home/UI/UIHome.Gm.cs",
+      "line": 1,
+      "rule": "OXA_CONDITIONAL",
+      "severity": "error",
+      "message": "Inactive conditional code requires checking with the target build symbols."
+    },
+    {
+      "file": "Assets/Scripts/Systems/Recruit/RecruitEntity.Rewards.cs",
+      "line": 1,
+      "rule": "OXA_CONDITIONAL",
+      "severity": "error",
+      "message": "Inactive conditional code requires checking with the target build symbols."
+    }
+  ],
+  "profiles": [
+    {
+      "symbols": [],
+      "stats": {
+        "files": 709,
+        "systems": 22
+      },
+      "issues": []
+    },
+    {
+      "symbols": [
+        "UNITY_EDITOR"
+      ],
+      "stats": {
+        "files": 709,
+        "systems": 22
+      },
+      "issues": []
+    },
+    {
+      "symbols": [
+        "DEVELOPMENT_BUILD"
+      ],
+      "stats": {
+        "files": 709,
+        "systems": 22
+      },
+      "issues": []
+    },
+    {
+      "symbols": [
+        "MINIWOW_OFFLINE"
+      ],
+      "stats": {
+        "files": 709,
+        "systems": 22
+      },
+      "issues": []
+    },
+    {
+      "symbols": [
+        "UNITY_EDITOR",
+        "MINIWOW_OFFLINE"
+      ],
+      "stats": {
+        "files": 709,
+        "systems": 22
+      },
+      "issues": []
+    }
+  ]
+}

@@ -7,6 +7,10 @@ public partial class VMMarketOffer : VM
     public int offerId
     { get; set; }
 
+    /// <summary>Whether the card occupies the first displayed gold offer slot.</summary>
+    public bool firstGoldSlot
+    { get; set; }
+
     /// <summary>Quality page of the original item frame.</summary>
     public int quality
     { get; set; }

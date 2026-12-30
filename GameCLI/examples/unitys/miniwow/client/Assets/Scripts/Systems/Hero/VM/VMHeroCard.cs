@@ -7,6 +7,10 @@ public partial class VMHeroCard : VM
     public int heroId
     { get; set; }
 
+    /// <summary>Whether this card occupies the source deploy list's second slot.</summary>
+    public bool guideSlot
+    { get; set; }
+
     /// <summary>Hero select click intention.</summary>
     [Binding]
     ButtonClick selectClick;

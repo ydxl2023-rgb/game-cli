@@ -270,6 +270,7 @@ public sealed partial class HomeVillageEntity
             return false;
 
         next.ObserveDaily(ETaskConditionType.RelicDrawTimes, amount: count);
+        next.ObserveSide(ETaskConditionType.RelicDrawTimes, amount: count);
         ObserveRelicTrial(next);
         if (day != HomeVillageSave.dailyDay)
             return false;

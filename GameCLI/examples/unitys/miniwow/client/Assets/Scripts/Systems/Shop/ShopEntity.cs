@@ -757,6 +757,8 @@ public sealed class ShopEntity : XEntity
                 next.materialTrades.Add(receipt);
                 break;
         }
+
+        next.ObserveSide(Config.ETaskConditionType.ShopTypeBuyCumulativeTimes, offer.ShopType);
     }
 
     /// <summary>Finds Beijing midnight using the existing daily economy offset.</summary>

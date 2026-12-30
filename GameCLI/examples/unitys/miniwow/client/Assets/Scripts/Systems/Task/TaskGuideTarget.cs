@@ -35,6 +35,10 @@ public sealed class TaskGuideTarget : MonoBehaviour
         if (targets.TryGetValue(key, out target))
             return true;
 
+        // Deployment and roster share the selected hero tab in the product's combined page.
+        if (key == "Hero/DeployHeroPage/PageBottomTab/pageList/1")
+            return targets.TryGetValue("Hero/HeroMainPage/pageList/1", out target);
+
         // The source material hint uses buyBtn for the same TradeMarket BuyBtn.
         const string suffix = "/buyBtn";
         if (key.StartsWith("Shop/TradeMarketPage/SellItems/", StringComparison.Ordinal)

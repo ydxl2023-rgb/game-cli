@@ -50,6 +50,8 @@ public sealed partial class TaskSystem : RuntimeSystem
         Subscribe<ReqChapterRewardClose>(OnChapterRewardClose);
         Subscribe<TaskChanged>(OnChapterTaskChanged);
         Subscribe<HomeSessionClosing>(OnHomeClosing);
+        Subscribe<HomeVillageChanged>(OnSideInputsChanged);
+        Subscribe<SideTaskUpdated>(OnSideTaskUpdated);
         Subscribe<TaskDispatchRequested>(OnDispatch);
         Subscribe<TaskChapterRequested>(OnChapter);
         Subscribe<TaskProgressReported>(OnProgress);
@@ -79,6 +81,7 @@ public sealed partial class TaskSystem : RuntimeSystem
     private bool InstallTasks()
     {
         var collection = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+        collection.IndexSideTasks();
         if (collection.chapterId == 0)
             collection.Restore();
 
@@ -150,6 +153,7 @@ public sealed partial class TaskSystem : RuntimeSystem
             try
             {
                 guides.Tick(Time.deltaTime);
+                CheckSideDay();
                 if (guides.nodeId != 0 || rewards == null)
                     continue;
 
@@ -251,19 +255,29 @@ public sealed partial class TaskSystem : RuntimeSystem
     private void OnClaim(TaskClaimRequested message)
     {
         var collection = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+        if (!collection.HasIssued(message.taskId))
+            return;
+
         var task = collection.GetTask(message.taskId);
+        bool side = collection.IsSideTask(message.taskId);
+        if (side && message.fromChapter)
+            return;
+
         TaskClaimResult result = task.Claim(rewards);
 
-        bool issued = result == TaskClaimResult.Claimed && collection.AdvanceCompletedChapter();
+        bool issued = !side && result == TaskClaimResult.Claimed && collection.AdvanceCompletedChapter();
         bool chapterChanged = issued;
 
-        if (result == TaskClaimResult.Claimed)
+        if (!side && result == TaskClaimResult.Claimed)
             issued |= collection.DispatchCapabilities(Config.Excel.taskSettingConfig[TaskConfigurationIds.settings]);
 
         if (issued)
             SaveIssuedTasks(collection);
-        else if (result == TaskClaimResult.Claimed)
+        else if (!side && result == TaskClaimResult.Claimed)
             collection.Save();
+
+        if (!side && result == TaskClaimResult.Claimed && rewards is HomeVillageEntity village)
+            IssueSideTasks(collection, village);
 
         if (chapterChanged)
         {
@@ -298,6 +312,7 @@ public sealed partial class TaskSystem : RuntimeSystem
             if (collection.ActivateForgeTasks(village) || recovered)
                 collection.Save();
 
+            IssueSideTasks(collection, village);
             if (recovered)
                 XPluginUtility.PostEvent(new TaskChanged());
 
@@ -388,9 +403,10 @@ public sealed partial class TaskSystem : RuntimeSystem
     private void OnGuide(TaskGuideRequested message)
     {
         var collection = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
-        var task = collection.GetTask(message.taskId);
-        if (task.status != TaskStatus.Active)
+        if (!collection.IsActive(message.taskId))
             return;
+
+        var task = collection.GetTask(message.taskId);
 
         pendingJourneyEvent = 0;
         if (guides.Start(task.configuration.GuideID, task: task.configuration))

@@ -101,6 +101,9 @@ public sealed class UIMarketShop : UIWidget<VMMarketShop>
         var cards = shop.GetOffers(show.ID, inventory).Select(id =>
             Project(Config.Excel.shopGoodsConfig[id], shop.Remaining(id, inventory),
                 shop.IsUnlocked(id, inventory, tasks), market, inventory)).ToArray();
+        if (!market && cards.Length > 0)
+            cards[0].firstGoldSlot = true;
+
         if (tab == show.ID)
         {
             page.Display(cards);

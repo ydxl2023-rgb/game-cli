@@ -825,6 +825,25 @@ public sealed class UIRelicDraw : UIWidget<VMRelicDraw>
         screen.texture = source.texture;
         screen.color = Color.white;
         source.Play();
+        StartCoroutine(CheckPlayback(movieRequest));
+    }
+
+    /// <summary>Release a prepared decoder that stopped without a completion or error callback.</summary>
+    /// <param name="request">The pending operation that owns this clip.</param>
+    /// <returns>One clip duration of grace before checking for a silent stop.</returns>
+    private IEnumerator CheckPlayback(ReqManorRelicDraw request)
+    {
+        yield return new WaitForSecondsRealtime((float)player.clip.length);
+        while (ReferenceEquals(request, movieRequest) && player.isPlaying)
+            yield return null;
+
+        // Give the decoder its end-of-frame completion event before treating a stop as failure.
+        yield return null;
+        if (request != null && ReferenceEquals(request, movieRequest) && !player.isPlaying)
+        {
+            StopMovie();
+            Warn(Excel.TEXT_RELIC_DRAW_VIDEO);
+        }
     }
 
     /// <summary>Post one confirmed request after successful playback.</summary>

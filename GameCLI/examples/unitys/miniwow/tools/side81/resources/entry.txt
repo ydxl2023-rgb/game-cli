@@ -1,0 +1,41 @@
+    /// <summary>Observe a request only from the isolated editor owner.</summary>
+    [InitializeOnLoadMethod]
+    private static void Register()
+    {
+        EditorApplication.update += Poll;
+    }
+
+    /// <summary>Take exactly one request after script reload while the editor is stopped.</summary>
+    private static void Poll()
+    {
+        const string request = "Library/GameCLI/Side81/bundle.request";
+        if (!File.Exists(request) || EditorApplication.isCompiling || EditorApplication.isUpdating
+            || EditorApplication.isPlayingOrWillChangePlaymode || BuildPipeline.isBuildingPlayer)
+            return;
+
+        string[] parts = File.ReadAllLines(request);
+        if (parts.Length != 3 || parts[0] != System.Diagnostics.Process.GetCurrentProcess().Id.ToString()
+            || !System.Text.RegularExpressions.Regex.IsMatch(parts[1], "^[a-zA-Z0-9_-]+$")
+            || !Guid.TryParseExact(parts[2], "N", out _))
+            return;
+
+        string area = Path.GetFullPath("Library/GameCLI/Side81");
+        string dir = Path.Combine(area, "bundle-check-" + parts[2]);
+        RequireFolder(dir);
+        File.Move(request, Path.Combine(dir, "started.txt"));
+        EditorApplication.update -= Poll;
+        try
+        {
+            string expected = Path.Combine(area, "isolated-closeout-" + parts[1]);
+            RequireFolder(expected);
+            if (!string.Equals(expected, Environment.GetEnvironmentVariable("MINIWOW_SAVE_DIR"),
+                StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("Incorrect save sandbox.");
+
+            Run(dir);
+        }
+        catch (Exception error)
+        {
+            File.WriteAllText(Path.Combine(dir, "error.txt"), error.ToString());
+        }
+    }

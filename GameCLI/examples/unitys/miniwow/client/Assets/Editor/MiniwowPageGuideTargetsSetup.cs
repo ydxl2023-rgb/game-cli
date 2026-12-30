@@ -8,7 +8,7 @@ using UnityEngine.UI;
 
 /// <summary>Attaches original task fingers only to the existing matching gameplay buttons.</summary>
 [InitializeOnLoad]
-public static class MiniwowPageGuideTargetsSetup
+public static partial class MiniwowPageGuideTargetsSetup
 {
     /// <summary>Explicit stopped-Editor native authoring request.</summary>
     private const string request = "Library/GameCLI/MW076/page-targets.request";
@@ -37,7 +37,11 @@ public static class MiniwowPageGuideTargetsSetup
             MiniwowAndroidBuildSetup.RequireIdentity();
             bool preview = (bool)input["dryRun"];
             var pages = new JArray();
-            if (input.Value<bool>("statueOnly"))
+            if (input.Value<bool>("sideEffects"))
+                SideEffects(preview, pages);
+            else if (input.Value<bool>("sideTasks"))
+                SideTargets(preview, pages);
+            else if (input.Value<bool>("statueOnly"))
                 Edit("Statue/UIStatue", preview, pages, MiniwowArenaSetup.StatuePromotionTargets);
             else if (input.Value<bool>("activityTargets"))
                 ActivityTargets(preview, pages);

@@ -8,7 +8,7 @@ using Oathx.Entity;
 
 /// <summary>Owns issued task instances and preserves each chapter's authored task order.</summary>
 [Initialize(InstallType.Startup, true)]
-public sealed class TaskCollectionEntity : XEntity
+public sealed partial class TaskCollectionEntity : XEntity
 {
     /// <summary>All issued tasks, including claimed tasks retained for duplicate-claim protection.</summary>
     private readonly Dictionary<int, TaskEntity> tasks = new Dictionary<int, TaskEntity>();
@@ -205,12 +205,12 @@ public sealed class TaskCollectionEntity : XEntity
         chapterId = id;
     }
 
-    /// <summary>Issues an explicitly selected side task without affecting chapter ordering.</summary>
+    /// <summary>Issues an explicitly selected capability without affecting chapter ordering.</summary>
     /// <param name="id">Task configuration ID.</param>
     /// <returns>Whether a new instance was issued.</returns>
     public bool Dispatch(int id)
     {
-        if (tasks.ContainsKey(id))
+        if (tasks.ContainsKey(id) || IsSideTask(id))
             return false;
 
         AddTask(id, new TaskEntity(Excel.taskConfig[id], this));
@@ -279,7 +279,8 @@ public sealed class TaskCollectionEntity : XEntity
 
         foreach (var task in tasks.Values)
         {
-            if (task.status == TaskStatus.Completed && !chapterTasks.Contains(task.configuration.ID))
+            if (task.status == TaskStatus.Completed && !chapterTasks.Contains(task.configuration.ID)
+                && !IsSideTask(task.configuration.ID))
                 return task;
         }
 
@@ -380,7 +381,8 @@ public sealed class TaskCollectionEntity : XEntity
     /// <param name="task">Task crossing the active boundary.</param>
     internal void RefreshActivity(TaskEntity task)
     {
-        if (!tasks.TryGetValue(task.configuration.ID, out var current) || !ReferenceEquals(current, task))
+        if (IsSideTask(task.configuration.ID) || !tasks.TryGetValue(task.configuration.ID, out var current)
+            || !ReferenceEquals(current, task))
             return;
 
         if (task.status != TaskStatus.Active)
@@ -411,6 +413,9 @@ public sealed class TaskCollectionEntity : XEntity
         var restored = new Dictionary<int, TaskEntity>();
         foreach (var receipt in saved.tasks)
         {
+            if (IsSideTask(receipt.id))
+                sideOrder.Insert(0, (receipt.id, restored.Count));
+
             var task = new TaskEntity(Excel.taskConfig[receipt.id], this);
             task.Restore(receipt.progress, receipt.status, receipt.forgeBaseline, receipt.forgeCarry);
             restored.Add(receipt.id, task);
@@ -479,7 +484,7 @@ public sealed class TaskCollectionEntity : XEntity
     /// <param name="task">Published task.</param>
     private void IndexActive(TaskEntity task)
     {
-        if (task.status != TaskStatus.Active)
+        if (task.status != TaskStatus.Active || IsSideTask(task.configuration.ID))
             return;
 
         var condition = task.configuration.TaskConditionType;
@@ -497,6 +502,7 @@ public sealed class TaskCollectionEntity : XEntity
     private void ClearTasks()
     {
         tasks.Clear();
+        sideOrder.Clear();
         active.Clear();
         conditions.Clear();
     }

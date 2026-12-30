@@ -99,6 +99,10 @@ public sealed partial class UIHome : UIWidget<VMHome>
     /// <summary>Identity of the task bound during the last HUD refresh.</summary>
     private int displayedTask;
 
+    /// <summary>Independent source side-task plate inside the camp controls.</summary>
+    [SerializeField]
+    private UIHomeSideTask sideTask;
+
     /// <summary>Daily function notification in the existing Home entry.</summary>
     [SerializeField]
     private GameObject dailyDot;
@@ -242,6 +246,9 @@ public sealed partial class UIHome : UIWidget<VMHome>
         UnbindGm();
 #endif
         settlementButton.onClick.RemoveListener(OnSettlementClick);
+        if (sideTask && sideTask.vm)
+            sideTask.Unref(sideTask.vm);
+
         rewards.Clear();
 
         base.Unref(model);
@@ -305,6 +312,7 @@ public sealed partial class UIHome : UIWidget<VMHome>
         foreach (GameObject item in openingHidden)
             item.SetActive(recruited);
 
+        sideTask.Invalidate(tasks.GetTrackedSideTask());
         var task = tasks.GetTrackedTask();
         bool finished = task == null && Config.Excel.taskChapterConfig.TryGetValue(tasks.chapterId, out var chapter)
             && chapter.NextChapterID == 0 && chapter.TaskIDs.Count > 0 && chapter.TaskIDs.All(tasks.IsClaimed);
@@ -562,6 +570,9 @@ public sealed partial class UIHome : UIWidget<VMHome>
     /// <returns>Whether fixed button intentions were bound.</returns>
     protected override bool Bind()
     {
+        if (!sideTask || !sideTask.Ref(new VMHomeSideTask()))
+            return false;
+
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         BindGm();
 #endif

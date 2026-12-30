@@ -241,6 +241,23 @@ public sealed partial class HomeSystem : RuntimeSystem
         if (request.route == HomeShortcut.Task)
         {
             var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+            if (!tasks)
+                return;
+
+            var side = tasks.GetTrackedSideTask();
+            if (side != null && side.configuration.ID == request.taskId)
+            {
+                if (side.status != request.taskStatus)
+                    return;
+
+                if (side.status == TaskStatus.Completed)
+                    XPluginUtility.FireEvent(new TaskClaimRequested { taskId = request.taskId });
+                else if (side.status == TaskStatus.Active && side.configuration.GuideID != 0)
+                    XPluginUtility.FireEvent(new TaskGuideRequested { taskId = request.taskId });
+
+                return;
+            }
+
             var task = tasks.GetTrackedTask();
             if (task == null || task.configuration.ID != request.taskId || task.status != request.taskStatus)
                 return;
