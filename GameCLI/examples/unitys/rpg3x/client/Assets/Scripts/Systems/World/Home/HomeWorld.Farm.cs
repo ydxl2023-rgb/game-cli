@@ -129,7 +129,7 @@ public sealed partial class HomeWorld
         {
             CancelTaskRoute();
             StopMove();
-            BeginWater(wellStop, chiefGround, presentation.WellCenter(farmRules.wellId));
+            BeginWater(wellStop, chiefGround, presentation.FacilityCenter(farmRules.wellId));
 
             return;
         }

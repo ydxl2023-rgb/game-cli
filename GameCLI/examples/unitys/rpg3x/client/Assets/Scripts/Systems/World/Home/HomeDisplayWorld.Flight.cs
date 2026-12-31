@@ -11,36 +11,44 @@ public sealed partial class HomeDisplayWorld
     private VisitorFlight flight;
     private readonly Dictionary<int, TaskAction> stationRoutes = new Dictionary<int, TaskAction>();
     private VisitorFlight hireFlight;
-    private ActorShape hireRider;
+
+    /// <summary>Paid hires awaiting the common station shuttle, in receipt order.</summary>
+    internal readonly Queue<int> pendingHires = new Queue<int>();
 
     /// <summary>Share station flight settings with story visitors, keeping their lifecycle independent.</summary>
     internal bool TryLandHire(TaskParameters contract, out Vector3 point)
     {
-        var station = Config.Excel.facilityConfig[contract.facilityId];
-        point = new Vector3(station.X, station.Y, station.Z);
+        point = default;
         if (hireFlight == null)
         {
-            if (!stationRoutes.TryGetValue(station.ID, out var route))
-                return true;
+            if (!stationRoutes.TryGetValue(contract.facilityId, out var route))
+                route = stationRoutes.Values.First();
 
-            if (!TryGetView(actorId, out var chief))
-                return false;
+            if (!string.IsNullOrEmpty(contract.workerRole))
+            {
+                var worker = WorkerPassenger(contract);
+                var mount = Object.Instantiate(taskTemplates[route.prefab], root.transform);
+                hireFlight = new VisitorFlight(this, route, mount.transform, null, null, worker);
+            }
+            else
+            {
+                if (!TryGetView(actorId, out var chief))
+                    return false;
 
-            hireRider = ShapePool.GetSingleton().Rent(GetMonsterTemplate(contract.heroConfigId), root.transform);
-            hireRider.SetPosition(point);
-            hireRider.transform.gameObject.SetActive(true);
+                var station = Config.Excel.facilityConfig[contract.facilityId];
+                var hero = ShapePool.GetSingleton().Rent(GetMonsterTemplate(contract.heroConfigId), root.transform);
+                hero.SetPosition(new Vector3(station.X, station.Y, station.Z));
+                hero.transform.gameObject.SetActive(true);
 
-            var mount = Object.Instantiate(taskTemplates[route.prefab], root.transform);
-            hireFlight = new VisitorFlight(this, route, mount.transform, hireRider, chief);
+                var mount = Object.Instantiate(taskTemplates[route.prefab], root.transform);
+                hireFlight = new VisitorFlight(this, route, mount.transform, hero, chief);
+            }
         }
 
         if (!hireFlight.landed || hireFlight.released)
             return false;
 
-        point = hireRider.transform.position;
-        hireFlight.released = true;
-        ShapePool.GetSingleton().Release(hireRider);
-        hireRider = null;
+        point = hireFlight.ReleaseHire();
 
         return true;
     }
@@ -78,6 +86,40 @@ public sealed partial class HomeDisplayWorld
         flight = null;
     }
 
+    /// <summary>Seat the workplace model without moving its scene anchor or its delivery props.</summary>
+    /// <param name="contract">Committed employment terms.</param>
+    /// <returns>A temporary passenger for this trip.</returns>
+    private Transform WorkerPassenger(TaskParameters contract)
+    {
+        Transform source;
+        Vector3 point;
+        if (contract.workerRole == "LumberMill")
+        {
+            source = lumberMill.worker;
+            point = new Vector3(unloadingPoint.X.Float, 0f, unloadingPoint.Z.Float);
+        }
+        else if (contract.workerRole == "GoldMine")
+        {
+            source = goldMine.workerView;
+            var mine = goldMine.minePoint;
+            patientGrid.TryWorldToCell(mine, out int x, out int z);
+            var cell = patientGrid.GetCenter(x, z);
+            point = new Vector3(cell.X.Float, 0f, cell.Z.Float);
+        }
+        else
+        {
+            source = facilityNpcs[contract.facilityId].transform;
+            point = source.position;
+        }
+
+        var passenger = Object.Instantiate(source, root.transform);
+        passenger.localScale = source.lossyScale;
+        passenger.position = point;
+        passenger.gameObject.SetActive(true);
+
+        return passenger;
+    }
+
     /// <summary>Prefer the side leading back to the visitor's post, clear of the chief.</summary>
     private Vector3 LandingPoint(Vector3 chief, Vector3 post, float radius)
     {
@@ -111,6 +153,9 @@ public sealed partial class HomeDisplayWorld
         private readonly Transform[] wings;
         private readonly Transform chief;
         private readonly ActorShape rider;
+
+        /// <summary>Visible passenger, including workers without a combat shape.</summary>
+        private readonly Transform passenger;
         private readonly Vector3 start;
         private readonly Vector3 saddle;
         private readonly Vector3 post;
@@ -122,65 +167,43 @@ public sealed partial class HomeDisplayWorld
 
         public bool landed { get; private set; }
 
-        public VisitorFlight(HomeDisplayWorld display, TaskAction route, Transform mount, ActorShape rider, Transform chief)
+        /// <summary>Prepare one passenger on a station route.</summary>
+        /// <param name="display">Village presentation.</param>
+        /// <param name="route">Configured flight and dismount settings.</param>
+        /// <param name="mount">Gryphon instance.</param>
+        /// <param name="rider">Hero or story visitor.</param>
+        /// <param name="chief">Moving destination for a hero flight.</param>
+        /// <param name="worker">Workplace passenger placed at the fixed landing point.</param>
+        public VisitorFlight(HomeDisplayWorld display, TaskAction route, Transform mount, ActorShape rider,
+            Transform chief, Transform worker = null)
         {
             this.display = display;
             this.route = route;
             this.mount = mount;
             this.rider = rider;
+            passenger = worker ? worker : rider.transform;
             this.chief = chief;
             wings = new[] { mount.Find("WingA"), mount.Find("WingB") };
 
             var station = Config.Excel.facilityConfig[route.stationId];
             start = new Vector3(station.X, station.Y + route.height, station.Z)
                 - Quaternion.Euler(0f, station.Yaw, 0f) * Vector3.forward * route.behind;
-            post = rider.transform.position;
-            trackedChief = route.target == "Master" ? chief.position : display.ActionTarget(route);
-            landing = target = display.LandingPoint(trackedChief, post, route.landingRadius);
+            post = passenger.position;
+            if (worker)
+            {
+                trackedChief = post;
+                landing = target = post;
+            }
+            else
+            {
+                trackedChief = route.target == "Master" ? chief.position : display.ActionTarget(route);
+                landing = target = display.LandingPoint(trackedChief, post, route.landingRadius);
+            }
             approach = Vector3.ProjectOnPlane(landing - start, Vector3.up).normalized;
             if (approach == Vector3.zero)
                 approach = mount.forward;
             saddle = SeatRider();
             Update(0f);
-        }
-
-        /// <summary>Pose the visitor instance around the saddle without editing shared clips.</summary>
-        private Vector3 SeatRider()
-        {
-            var actor = rider.transform;
-            actor.GetComponentInChildren<Animator>().Update(0f);
-            rider.EnableAnimator(false);
-            rider.ShowFootShadow(false);
-            var bones = actor.GetComponentsInChildren<Transform>();
-            Transform Bone(string name) => bones.First(bone => bone.name == name);
-
-            void Aim(string from, string to, Vector3 direction)
-            {
-                var joint = Bone(from);
-                var current = Bone(to).position - joint.position;
-                joint.rotation = Quaternion.FromToRotation(current, actor.TransformDirection(direction)) * joint.rotation;
-            }
-
-            foreach (var side in new[] { "_l", "_r" })
-            {
-                float sign = side == "_l" ? -1f : 1f;
-                Aim("thigh" + side, "calf" + side, new Vector3(sign, -0.56f, 0.85f));
-                Aim("calf" + side, "foot" + side, new Vector3(sign * 0.2f, -1f, -0.28f));
-                Aim("upperarm" + side, "lowerarm" + side, new Vector3(sign * 0.32f, -1f, 0.68f));
-                Aim("lowerarm" + side, "hand" + side, new Vector3(-sign * route.jumpHeight, -0.2f, 1f));
-            }
-
-            return new Vector3(0f, 1.15f, -0.21f) - Quaternion.Inverse(actor.rotation) * (Bone("pelvis").position - actor.position);
-        }
-
-        /// <summary>Detach without issuing a delivery.</summary>
-        internal void Cancel()
-        {
-            rider.transform.position = post;
-            rider.EnableAnimator(true);
-            rider.ShowFootShadow(true);
-            rider.Play(ActorAnimationNames.idle);
-            Object.Destroy(mount.gameObject);
         }
 
         /// <summary>Follow a moving chief until final descent, then keep the feet planted.</summary>
@@ -205,7 +228,8 @@ public sealed partial class HomeDisplayWorld
                 return true;
             }
 
-            if (route.target == "Master" && descent < 1f && (chief.position - trackedChief).sqrMagnitude > 0.36f)
+            if (chief && route.target == "Master" && descent < 1f
+                && (chief.position - trackedChief).sqrMagnitude > 0.36f)
             {
                 trackedChief = chief.position;
                 target = display.LandingPoint(trackedChief, post, route.landingRadius);
@@ -261,18 +285,86 @@ public sealed partial class HomeDisplayWorld
             if (!landed)
             {
                 var seat = position + rotation * saddle;
-                rider.transform.SetPositionAndRotation(Vector3.Lerp(seat, landing, jump)
+                passenger.SetPositionAndRotation(Vector3.Lerp(seat, landing, jump)
                     + Vector3.up * (Mathf.Sin(jump * Mathf.PI) * route.jumpHeight), rotation);
                 if (jump >= 1f)
                 {
                     landed = true;
-                    rider.EnableAnimator(true);
-                    rider.ShowFootShadow(true);
-                    rider.Play(ActorAnimationNames.idle);
+                    if (rider != null)
+                    {
+                        rider.EnableAnimator(true);
+                        rider.ShowFootShadow(true);
+                        rider.Play(ActorAnimationNames.idle);
+                    }
                 }
             }
 
             return false;
+        }
+
+        /// <summary>Hand off a landed hire and allow the gryphon to leave without a passenger.</summary>
+        /// <returns>World point for the permanent actor.</returns>
+        internal Vector3 ReleaseHire()
+        {
+            released = true;
+            if (rider == null)
+                Object.Destroy(passenger.gameObject);
+            else
+                ShapePool.GetSingleton().Release(rider);
+
+            return landing;
+        }
+
+        /// <summary>Detach without issuing a delivery.</summary>
+        internal void Cancel()
+        {
+            rider.transform.position = post;
+            rider.EnableAnimator(true);
+            rider.ShowFootShadow(true);
+            rider.Play(ActorAnimationNames.idle);
+            Object.Destroy(mount.gameObject);
+        }
+
+        /// <summary>Pose the visitor instance around the saddle without editing shared clips.</summary>
+        private Vector3 SeatRider()
+        {
+            var animator = passenger.GetComponentInChildren<Animator>();
+            animator.Update(0f);
+            if (rider != null)
+            {
+                rider.EnableAnimator(false);
+                rider.ShowFootShadow(false);
+            }
+            else
+                animator.enabled = false;
+
+            var bones = passenger.GetComponentsInChildren<Transform>();
+            Transform Bone(string name) => bones.First(bone => bone.name == name);
+            var hips = bones.First(bone => bone.name == "pelvis" || bone.name == "Hips");
+            bool workerRig = hips.name == "Hips";
+
+            void Aim(Transform end, Vector3 direction)
+            {
+                var joint = end.parent;
+                var current = end.position - joint.position;
+                var rotation = Quaternion.FromToRotation(current, passenger.TransformDirection(direction));
+                joint.rotation = rotation * joint.rotation;
+            }
+
+            foreach (var side in new[] { "_l", "_r" })
+            {
+                float sign = side == "_l" ? -1f : 1f;
+                var foot = Bone(workerRig ? "Foot" + side.ToUpperInvariant() : "foot" + side);
+                var hand = Bone(workerRig ? "Hand" + side.ToUpperInvariant() : "hand" + side);
+                Aim(foot.parent, new Vector3(sign, -0.56f, 0.85f));
+                Aim(foot, new Vector3(sign * 0.2f, -1f, -0.28f));
+                Aim(hand.parent, new Vector3(sign * 0.32f, -1f, 0.68f));
+                Aim(hand, new Vector3(-sign * route.jumpHeight, -0.2f, 1f));
+            }
+
+            var offset = Quaternion.Inverse(passenger.rotation) * (hips.position - passenger.position);
+
+            return new Vector3(0f, 1.15f, -0.21f) - offset;
         }
     }
 }

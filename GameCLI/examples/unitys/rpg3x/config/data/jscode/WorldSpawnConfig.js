@@ -17,6 +17,8 @@ propWorldSpawnConfig = {
 	[10]:{ID:10,NumID:10,CharacterIds:[28016,28019],Count:4,CampId:2,X:-7,Z:19,Spacing:1.5,Points:"[[-7,19]]",TargetBuildingId:99998},
 	[11]:{ID:11,NumID:11,CharacterIds:[28016,28014,28017,28019],Count:4,CampId:2,X:-16,Z:17,Spacing:1.5,Points:"[[-16,17]]",TargetBuildingId:99993},
 	[12]:{ID:12,NumID:12,CharacterIds:[28018,28016,28017,28019,28014],Count:5,CampId:2,X:-1,Z:20,Spacing:1.5,Points:"[[-1,20]]",TargetBuildingId:99998},
-	[13]:{ID:13,NumID:13,CharacterIds:[28015,28016,28014,28017,28019],Count:5,CampId:2,X:-18,Z:26,Spacing:1.5,Points:"[[-18,26]]",TargetBuildingId:99993}
+	[13]:{ID:13,NumID:13,CharacterIds:[28015,28016,28014,28017,28019],Count:5,CampId:2,X:-18,Z:26,Spacing:1.5,Points:"[[-18,26]]",TargetBuildingId:99993},
+	[14]:{ID:14,NumID:14,CharacterIds:[28013,28014,28015,28017,28018,28019],Count:4,CampId:2,X:-16,Z:10,Spacing:2,Points:"[[-14,65],[22,58],[30,15],[20,-30],[-14,-38],[-52,-30],[-98,15],[-68,58]]",TargetBuildingId:0},
+	[15]:{ID:15,NumID:15,CharacterIds:[28016],Count:1,CampId:2,X:-16,Z:17,Spacing:2,Points:"[[-16,17]]",TargetBuildingId:99998}
 
 }

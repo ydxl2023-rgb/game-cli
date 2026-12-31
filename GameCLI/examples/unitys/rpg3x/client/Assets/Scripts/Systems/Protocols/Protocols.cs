@@ -839,7 +839,10 @@ public enum MailAction
     LeaveVillage,
     ShopPayment,
     RequestSalary,
-    PaySalary
+    PaySalary,
+
+    /// <summary>Transfer outstanding timber receipts to the chief at the mill.</summary>
+    CollectMillGold
 }
 
 /// <summary>Committed checkpoints for a single visiting buyer.</summary>
@@ -871,6 +874,9 @@ public sealed class VillageOrder
 
     /// <summary>Payment destination chosen at pickup.</summary>
     public bool counter { get; set; }
+
+    /// <summary>Unclaimed timber receipts, retained between customer visits.</summary>
+    public long millGold { get; set; }
 
     /// <summary>Next visit in village minutes.</summary>
     public long nextVisit { get; set; }
@@ -955,8 +961,20 @@ public sealed class VillageMailData
 /// <summary>Mailbox and resource snapshot from a single transaction.</summary>
 public sealed class VillageMailResponse
 {
+    /// <summary>Committed sales and expenses for the current calendar day.</summary>
+    public TownAccounts accounts { get; set; }
+
+    /// <summary>Coins actually transferred from the mill in this transaction.</summary>
+    public long collectedMillGold { get; set; }
+
+    /// <summary>Letters taken from the physical mailbox by this request.</summary>
+    public long collectedCount { get; set; }
+
     /// <summary>Personal balances by recruit, independent of village currency.</summary>
     public Dictionary<int, long> wallets { get; set; } = new Dictionary<int, long>();
+
+    /// <summary>Earliest salary collection day for each working hero.</summary>
+    public Dictionary<int, long> payDays { get; set; } = new Dictionary<int, long>();
 
     /// <summary>Game minute when each shop can serve its next customer.</summary>
     public List<TaskResource> openings { get; set; } = new List<TaskResource>();
@@ -1070,6 +1088,21 @@ public sealed class CampfireData
 /// <summary>Task progress persisted independently from its presentation.</summary>
 public sealed class TaskData
 {
+    /// <summary>Only the missing part is due for a previously rewarded expedition.</summary>
+    public bool cargoOnly { get; set; }
+
+    /// <summary>Uncollected construction cargo persisted at the end of an encounter.</summary>
+    public string cargoVisit { get; set; }
+
+    /// <summary>Route seed in which the pending drop was placed.</summary>
+    public int cargoSeed { get; set; }
+
+    /// <summary>Drop position along the level X axis in fixed point.</summary>
+    public long cargoXRaw { get; set; }
+
+    /// <summary>Drop position along the level Z axis in fixed point.</summary>
+    public long cargoZRaw { get; set; }
+
     /// <summary>Configuration identity.</summary>
     public int taskId
     { get; set; }
@@ -1127,6 +1160,12 @@ public sealed class ReqTaskReceive
 /// <summary>Committed task progress and resource balances without replacing hero entities.</summary>
 public sealed class TaskResponse
 {
+    /// <summary>The prior version already paid for this mission's regular rewards.</summary>
+    public bool cargoOnly { get; set; }
+
+    /// <summary>Committed sales and expenses for the current calendar day.</summary>
+    public TownAccounts accounts { get; set; }
+
     /// <summary>Committed monster drops grouped by inventory ID for this room.</summary>
     public Dictionary<int, int> levelLoot { get; set; }
 
@@ -1248,6 +1287,9 @@ public sealed class ReqSaveWorld
 /// <summary>Acknowledgment identifying the committed world.</summary>
 public sealed class SaveWorldResponse
 {
+    /// <summary>Committed sales and expenses for the current calendar day.</summary>
+    public TownAccounts accounts { get; set; }
+
     /// <summary>The kitchen can send mail before the director offers the task.</summary>
     public bool kitchenRequest { get; set; }
 
@@ -1301,8 +1343,11 @@ public sealed class SaveWorldResponse
 /// <summary>Fixed-point satiety in sixtieths and one active meal bonus.</summary>
 public sealed class HeroNutrition
 {
-    /// <summary>One hundred points in simulation units.</summary>
-    public const int capacity = 6000;
+    /// <summary>Maximum in sixtieths. Saves without this field used a fixed hundred points.</summary>
+    public int capacity = 6000;
+
+    /// <summary>Fractional cost carried across minute boundaries and reloads.</summary>
+    public int remainder;
 
     /// <summary>Remaining satiety in sixtieths of a point.</summary>
     public int units;
@@ -1334,6 +1379,62 @@ public sealed class HeroNutrition
     /// <summary>Absolute end minute of the meal bonus.</summary>
     public long expires;
 
+    /// <summary>Preserve the occupied fraction on promotion and on the first load of legacy saves.</summary>
+    /// <param name="points">New maximum in whole points.</param>
+    /// <returns>Whether the saved limit changed.</returns>
+    public bool AdjustCapacity(int points)
+    {
+        int limit = points * 60;
+        if (capacity == limit)
+            return false;
+
+        units = (int)(((long)units * limit + capacity / 2) / capacity);
+        capacity = limit;
+
+        return true;
+    }
+
+    /// <summary>Spend the configured percentage per hour without rounding away partial minutes.</summary>
+    /// <param name="minutes">Elapsed village minutes.</param>
+    /// <param name="rate">Hourly percentage including combat cost.</param>
+    public void Consume(long minutes, int rate)
+    {
+        long cost = minutes * rate * (capacity / 60) + remainder;
+        units = (int)Math.Max(0L, units - cost / 100);
+        remainder = units == 0 ? 0 : (int)(cost % 100);
+    }
+
+    /// <summary>Restore the configured minimum on recruitment or revival.</summary>
+    /// <param name="percent">Minimum percentage of the current capacity.</param>
+    public void Restore(int percent)
+    {
+        units = Math.Max(units, (capacity * percent + 99) / 100);
+        starving = false;
+    }
+
+    /// <summary>Read a percentage for presentation only.</summary>
+    /// <returns>Whole percentage remaining.</returns>
+    public int Percent()
+    {
+        return (int)(units * 100L / capacity);
+    }
+
+    /// <summary>Compare before rounding for the exclusive meal threshold.</summary>
+    /// <param name="percent">Configured threshold.</param>
+    /// <returns>Whether the current amount is strictly below it.</returns>
+    public bool Below(int percent)
+    {
+        return units * 100L < (long)capacity * percent;
+    }
+
+    /// <summary>Include the threshold when starting hunger.</summary>
+    /// <param name="percent">Configured threshold.</param>
+    /// <returns>Whether the current amount has reached the low threshold.</returns>
+    public bool AtMost(int percent)
+    {
+        return units * 100L <= (long)capacity * percent;
+    }
+
     /// <summary>Record the latest dish and cap the resulting satiety.</summary>
     /// <param name="food">Meal or ingredient category.</param>
     public void Eat(TownProduct food)
@@ -1354,6 +1455,9 @@ public sealed class HeroNutrition
 /// <summary>Committed hospital sales.</summary>
 public sealed class ClinicSale
 {
+    /// <summary>Actual payment after emergency assistance, indexed by roster identity.</summary>
+    public Dictionary<int, long> fees { get; set; } = new Dictionary<int, long>();
+
     /// <summary>Product actually issued to each visitor.</summary>
     public Dictionary<int, int> servings { get; set; } = new Dictionary<int, int>();
 
@@ -1604,7 +1708,10 @@ public enum TaskOperation
     LevelGather = 15,
 
     /// <summary>Hire a station companion outside the story queue.</summary>
-    HireHero = 16
+    HireHero = 16,
+
+    /// <summary>Save a cleared construction encounter before its part has been picked up.</summary>
+    LevelCargo = 17
 }
 
 /// <summary>Pending production order.</summary>
@@ -1887,4 +1994,20 @@ public sealed class RevivalResult
     public HeroDeath death;
     public string error;
     public List<TaskResource> spent = new List<TaskResource>();
+}
+
+/// <summary>Daily trading totals indexed by the configured facility identity.</summary>
+public sealed class TownAccounts
+{
+    /// <summary>Absolute village day, including the initial season offset.</summary>
+    public long day { get; set; }
+
+    /// <summary>Gold spent at counters and paid to heroes.</summary>
+    public long expenses { get; set; }
+
+    /// <summary>Payments by visiting customers and heroes.</summary>
+    public Dictionary<int, long> income { get; set; } = new();
+
+    /// <summary>Number of delivered units by workplace.</summary>
+    public Dictionary<int, long> units { get; set; } = new();
 }

@@ -14,7 +14,7 @@ using UnityEngine;
 internal static class WarbandImport
 {
     /// <summary>Imported package root.</summary>
-    private const string root = "Assets/Data/Monster";
+    private const string root = "Assets/Data/Monsters";
 
     /// <summary>Explicit one-shot trigger outside the asset database.</summary>
     private const string request = "Library/WarbandImport.request";
@@ -45,9 +45,6 @@ internal static class WarbandImport
         var rows = new StringBuilder("id\tname\theight\tattackDuration\tattackClip\n");
         try
         {
-            if (!AssetDatabase.IsValidFolder(root + "/Battle"))
-                AssetDatabase.CreateFolder(root, "Battle");
-
             var original = AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(
                 "Assets/Data/Art/Controller/ACHero.controller");
             for (int i = 0; i < names.Length; i++)
@@ -71,8 +68,8 @@ internal static class WarbandImport
     /// <param name="rows">Import measurements.</param>
     private static void Import(string name, int id, RuntimeAnimatorController original, StringBuilder rows)
     {
-        string path = root + "/Battle/" + name;
-        var model = PrefabUtility.LoadPrefabContents(root + "/Prefabs/" + name + " Standard.prefab");
+        string path = root + "/" + name + "/" + name;
+        var model = PrefabUtility.LoadPrefabContents(root + "/" + name + "/Prefabs/" + name + " Standard.prefab");
         try
         {
             model.name = name;
@@ -113,24 +110,17 @@ internal static class WarbandImport
     private static AnimatorOverrideController CreateController(string name, RuntimeAnimatorController original,
         out AnimationClip attack)
     {
-        string folder = name switch
-        {
-            "Bandwagon" => "Band Wagon",
-            "HeadHunter" => "Head Hunter",
-            "HogRider" => "Hog Rider",
-            _ => name
-        };
         string motion = name == "Drake" ? "Fly" : name == "Bandwagon" ? "Move" : "Run";
         string action = name == "HeadHunter" ? "Attack01_routine" : name == "Minion" ? "Work_Routine" : "Attack01";
-        var idle = Clip(folder, "Idle");
-        var run = Clip(folder, motion);
-        var walk = motion == "Run" ? Clip(folder, "Walk") : run;
-        var death = Clip(folder, "Die");
-        var hit = Clip(folder, "GetHit");
-        var victory = Clip(folder, "Victory");
-        attack = Clip(folder, action);
+        var idle = Clip(name, "Idle");
+        var run = Clip(name, motion);
+        var walk = motion == "Run" ? Clip(name, "Walk") : run;
+        var death = Clip(name, "Die");
+        var hit = Clip(name, "GetHit");
+        var victory = Clip(name, "Victory");
+        attack = Clip(name, action);
 
-        string path = root + "/Battle/" + name + ".OverrideController";
+        string path = root + "/" + name + "/" + name + ".OverrideController";
         var controller = AssetDatabase.LoadAssetAtPath<AnimatorOverrideController>(path);
         if (!controller)
         {
@@ -175,7 +165,7 @@ internal static class WarbandImport
     /// <returns>Animation asset.</returns>
     private static AnimationClip Clip(string folder, string motion)
     {
-        string path = root + "/Animations/" + folder + "/" + motion + ".fbx";
+        string path = root + "/" + folder + "/Animations/Default/" + motion + ".fbx";
         var clip = AssetDatabase.LoadAllAssetsAtPath(path).OfType<AnimationClip>()
             .FirstOrDefault(value => !value.name.StartsWith("__preview__", StringComparison.Ordinal));
         if (!clip)

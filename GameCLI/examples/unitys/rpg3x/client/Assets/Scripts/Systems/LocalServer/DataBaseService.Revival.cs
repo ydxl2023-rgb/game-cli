@@ -99,10 +99,7 @@ public sealed partial class DataBaseService
             entry.revived = true;
             world.fallenHeroes.Remove(entry.heroId);
             if (world.nutrition.TryGetValue(entry.heroId, out var state) && rule.Satiety > 0)
-            {
-                state.units = Math.Max(state.units, rule.Satiety * 60);
-                state.starving = false;
-            }
+                state.Restore(rule.Satiety);
         }
 
         return receipt;

@@ -119,7 +119,6 @@ public abstract partial class PartyVirtualWorld
         int priority = 0;
         int school = 0;
         IActor chosen = null;
-        var origin = GetActorPosition(unit.actorId);
         foreach (var enemy in unit.enemies)
         {
             if (!monsters.ContainsKey(enemy.actorId) || Stat(enemy, UnitProperty.Hp) <= f64.Zero
@@ -144,7 +143,7 @@ public abstract partial class PartyVirtualWorld
                 continue;
 
             var remaining = TimeToImpact(cast);
-            var distance = F64Vector3D.Distance(origin, GetActorPosition(enemy.actorId));
+            var distance = BodyDistance(unit, enemy);
             var speed = Stat(unit, UnitProperty.Speed);
             if (state[26012] > 0 && unit.TryGetSkill(sprint, out var run)
                 && (run.remainingCooldown == f64.Zero || Aura(unit, 26012) != null))
@@ -162,7 +161,7 @@ public abstract partial class PartyVirtualWorld
             return;
 
         state.reserveEnergy = true;
-        if (F64Vector3D.Distance(origin, GetActorPosition(chosen.actorId)) > interrupt.maxDistance)
+        if (BodyDistance(unit, chosen) > interrupt.maxDistance)
         {
             state.interruptTarget = chosen.actorId;
             if (RogueAction(unit, state, sprint))

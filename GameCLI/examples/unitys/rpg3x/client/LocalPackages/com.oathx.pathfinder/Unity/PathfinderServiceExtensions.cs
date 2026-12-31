@@ -41,11 +41,12 @@ namespace Oathx.Pathfinder
         /// <param name="id">Unique identifier.</param>
         /// <param name="position">World position, snapped to the baked cell center.</param>
         /// <param name="speed">Positive finite world units per second.</param>
-        public static void AddAgent(this PathfinderService service, int id, Vector3 position, float speed)
+        /// <param name="radius">Horizontal body radius in world units.</param>
+        public static void AddAgent(this PathfinderService service, int id, Vector3 position, float speed, float radius = 0f)
         {
-            if (!TryConvert(position, out var point) || !Valid(speed) || speed <= 0f)
-                throw new ArgumentOutOfRangeException(nameof(position), "Position or speed is not representable.");
-            service.AddAgent(id, point, f64.FromFloat(speed));
+            if (!TryConvert(position, out var point) || !Valid(speed) || speed <= 0f || !Valid(radius) || radius < 0f)
+                throw new ArgumentOutOfRangeException(nameof(position), "Position, speed or radius is invalid.");
+            service.AddAgent(id, point, f64.FromFloat(speed), f64.FromFloat(radius));
         }
 
         /// <summary>Try to register using Unity coordinates without changing state on rejection.</summary>
@@ -53,13 +54,14 @@ namespace Oathx.Pathfinder
         /// <param name="id">Unique identifier.</param>
         /// <param name="position">World position.</param>
         /// <param name="speed">Positive finite world units per second.</param>
+        /// <param name="radius">Horizontal body radius in world units.</param>
         /// <returns>True when registration succeeded.</returns>
-        public static bool TryAddAgent(this PathfinderService service, int id, Vector3 position, float speed)
+        public static bool TryAddAgent(this PathfinderService service, int id, Vector3 position, float speed, float radius = 0f)
         {
-            if (!TryConvert(position, out var point) || !Valid(speed) || speed <= 0f)
+            if (!TryConvert(position, out var point) || !Valid(speed) || speed <= 0f || !Valid(radius) || radius < 0f)
                 return false;
 
-            return service.TryAddAgent(id, point, f64.FromFloat(speed));
+            return service.TryAddAgent(id, point, f64.FromFloat(speed), f64.FromFloat(radius));
         }
 
         /// <summary>Set a destination using a Unity world position.</summary>

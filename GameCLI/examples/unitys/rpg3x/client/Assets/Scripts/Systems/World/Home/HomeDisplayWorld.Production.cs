@@ -12,7 +12,7 @@ public sealed partial class HomeDisplayWorld
     private readonly Dictionary<int, Text> recipeLabels = new Dictionary<int, Text>();
 
     /// <summary>Committed material flights waiting for the counter to close.</summary>
-    private readonly Queue<(int facility, int item, long count)> deliveries = new();
+    private readonly Queue<(int facility, int item, long count, bool site)> deliveries = new();
 
     /// <summary>Remaining icon flights for the current ingredient.</summary>
     private long deliveryRemaining;
@@ -20,22 +20,50 @@ public sealed partial class HomeDisplayWorld
     /// <summary>Spacing between ingredient icons in the same delivery.</summary>
     private float deliveryDelay;
 
-    internal void QueueDelivery(int facilityId, int resource, long count)
-    {
-        if (count > 0)
-            deliveries.Enqueue((facilityId, resource, count));
-    }
-
     /// <summary>Active catalog and its visit controls.</summary>
     private UIProductCounter counter;
     private UIHire hiring;
 
     internal UIRevive revival;
 
+    /// <summary>Workshop for the current NPC visit.</summary>
+    internal UIWorkshop workshop { get; private set; }
+
+    /// <summary>Read-only report opened from the task bar.</summary>
+    internal UITownStock stock { get; private set; }
+
     /// <summary>Container for the visit controls.</summary>
     private GameObject visit;
 
+    /// <summary>Play confirmed deliveries after the active counter closes.</summary>
+    /// <param name="facilityId">Recipient facility.</param>
+    /// <param name="resource">Delivered resource.</param>
+    /// <param name="count">Number of items handed over.</param>
+    /// <param name="site">Deliver to the site before its NPC appears.</param>
+    internal void QueueDelivery(int facilityId, int resource, long count, bool site = false)
+    {
+        if (count > 0)
+            deliveries.Enqueue((facilityId, resource, count, site));
+    }
+
+    /// <summary>Open the stock list without starting an NPC transaction.</summary>
+    /// <param name="master">Current village balances.</param>
+    /// <param name="page">Initial report tab.</param>
+    /// <returns>Whether an available HUD accepted the visit.</returns>
+    internal bool OpenTownStock(MasterEntity master, UITownStock.Page page)
+    {
+        if (visit || !UISystem.GetSingleton().TryGetWidget<UIHome>(out var hud))
+            return false;
+
+        visit = hud.CreateNpcVisit("TownStock", CommonText.Get(Config.Excel.VILLAGE_TITLE), HideRecipes);
+        FrameRateDisplay.settlementVisible = true;
+        stock = new UITownStock(hud, visit, master, tradeRoute.businesses, page, HideRecipes);
+
+        return true;
+    }
+
     /// <summary>Send the purchased goods above the counter to the hero menu.</summary>
+    /// <param name="resource">Purchased resource.</param>
     internal void ShowPurchase(int resource)
     {
         var icon = pickupHud.heroMenuIcon;
@@ -44,6 +72,8 @@ public sealed partial class HomeDisplayWorld
     }
 
     /// <summary>Only a standing kitchen can emit cooking smoke.</summary>
+    /// <param name="facilityId">Kitchen facility.</param>
+    /// <param name="active">Whether production is running.</param>
     internal void SetCooking(int facilityId, bool active)
     {
         if (facilityRepairs.TryGetValue(facilityId, out var repair))
@@ -73,6 +103,15 @@ public sealed partial class HomeDisplayWorld
         if (facility.ID == rules.shop || rules.Menu(facility.ID).Length > 0)
         {
             counter = new UIProductCounter(hud, visit, facility.ID, close, trade);
+
+            return;
+        }
+
+        if (Config.Excel.workshopConfig.TryGetValue(facility.ID, out var catalog))
+        {
+            var business = tradeRoute.businesses.First(shop => shop.facilityId == facility.ID);
+            FrameRateDisplay.settlementVisible = true;
+            workshop = new UIWorkshop(hud, visit, catalog, business, close);
 
             return;
         }
@@ -150,9 +189,16 @@ public sealed partial class HomeDisplayWorld
     /// <summary>Release all controls for this visit.</summary>
     public void HideRecipes()
     {
-        if ((counter != null || revival != null || hiring != null) && UISystem.GetSingleton().TryGetWidget<UIWorldTime>(out var clock))
+        if ((counter != null || revival != null || hiring != null || stock != null || workshop != null)
+            && UISystem.GetSingleton().TryGetWidget<UIWorldTime>(out var clock))
             clock.SetVisible(true);
 
+        if (stock != null || workshop != null)
+            FrameRateDisplay.settlementVisible = false;
+
+        workshop?.Close();
+        workshop = null;
+        stock = null;
         revival = null;
         hiring = null;
         counter = null;

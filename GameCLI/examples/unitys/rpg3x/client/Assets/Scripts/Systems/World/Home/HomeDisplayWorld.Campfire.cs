@@ -352,6 +352,7 @@ public sealed partial class HomeDisplayWorld
     internal void PrepareCampfire(UIHome hud, CampfireRules rules, Action press)
     {
         pickupHud = hud;
+        hud.LoadParts(rules);
         hearthRules = rules;
         fireView = sceneBindings.gameObject.scene.GetRootGameObjects()
             .SelectMany(item => item.GetComponentsInChildren<CampfireView>(true)).Single();
@@ -494,11 +495,17 @@ public sealed partial class HomeDisplayWorld
 
     /// <summary>Deliver materials to the visible site, including noncombat facilities.</summary>
     /// <param name="id">Facility being restored.</param>
-    internal void DeliverFacilityWood(int id)
+    /// <param name="bill">First construction costs, independent of later damage repairs.</param>
+    internal void DeliverConstruction(int id, TaskParameters bill)
     {
-        var bounds = facilityBounds[id];
-        if (TryGetView(actorId, out var view))
-            FlyItem(view.position + Vector3.up, bounds.center, false, Config.Excel.RESOURCE_WOOD);
+        if (bill.repairWood > 0 || !bill.activity || bill.costs.Any(cost => cost.id == Config.Excel.RESOURCE_WOOD))
+            QueueDelivery(id, Config.Excel.RESOURCE_WOOD, 1, true);
+
+        foreach (var cost in bill.costs)
+        {
+            if (pickupHud.Delivery(cost.id) != null && cost.id != Config.Excel.RESOURCE_WOOD)
+                QueueDelivery(id, cost.id, 1, true);
+        }
     }
 
     /// <summary>Animate a paid repair from the chief to the construction site.</summary>
@@ -667,7 +674,7 @@ public sealed partial class HomeDisplayWorld
     /// <summary>Reserve an independent arc for each customer.</summary>
     private ItemFlight LaunchItem(Vector3 start, Vector3 end, bool follow, int resource, bool toMenu = false)
     {
-        var flight = flights.Find(item => !item.active);
+        var flight = flights.Find(item => !item.active && item != mailboxFlight);
         if (flight == null)
         {
             flight = new ItemFlight(pickupHud);
@@ -697,7 +704,17 @@ public sealed partial class HomeDisplayWorld
                 if (deliveryRemaining == 0)
                     deliveryRemaining = delivery.count;
 
-                DeliverToNpc(delivery.facility, delivery.item);
+                if (delivery.site)
+                {
+                    if (TryGetView(actorId, out var view)
+                        && facilityBounds.TryGetValue(delivery.facility, out var bounds))
+                        FlyItem(view.position + Vector3.up, bounds.center, false, delivery.item);
+                }
+                else
+                {
+                    DeliverToNpc(delivery.facility, delivery.item);
+                }
+
                 deliveryRemaining--;
                 if (deliveryRemaining == 0)
                     deliveries.Dequeue();
@@ -707,12 +724,7 @@ public sealed partial class HomeDisplayWorld
         }
 
         UpdateLoot(deltaTime, chief);
-        if (saleTime > 0f)
-        {
-            saleTime -= deltaTime;
-            salesCoin.transform.rotation = npcCamera.transform.rotation;
-            salesCoin.enabled = saleTime > 0f && saleTime <= 5f - flightTime;
-        }
+        UpdateSaleGold(deltaTime);
 
         if (log && log.activeSelf)
         {

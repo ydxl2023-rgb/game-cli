@@ -387,6 +387,36 @@ namespace Config
         public const int LG_NAME_WARBAND_DRAKE_ADULT = 61010;
         public const int LG_NAME_WARBAND_DRAKE_ANCIENT = 61011;
         public const int LG_NAME_WARRIOR_INTERVENE = 49003;
+        public const int LG_NAME_MONSTER_WOLF = 61012;
+        public const int LG_NAME_MONSTER_BEAR = 61013;
+        public const int LG_NAME_MONSTER_BOAR = 61014;
+        public const int LG_NAME_MONSTER_STAG = 61015;
+        public const int LG_NAME_MONSTER_FOX = 61016;
+        public const int LG_NAME_MONSTER_TIGER = 61017;
+        public const int LG_NAME_MONSTER_LION = 61018;
+        public const int LG_NAME_MONSTER_HYENA = 61019;
+        public const int LG_NAME_MONSTER_GORILLA = 61020;
+        public const int LG_NAME_MONSTER_RAM = 61021;
+        public const int LG_NAME_MONSTER_SPIDER = 61022;
+        public const int LG_NAME_MONSTER_SCORPION = 61023;
+        public const int LG_NAME_MONSTER_BEETLE = 61024;
+        public const int LG_NAME_MONSTER_WASP = 61025;
+        public const int LG_NAME_MONSTER_CRAB = 61026;
+        public const int LG_NAME_MONSTER_BAT = 61027;
+        public const int LG_NAME_MONSTER_OWL = 61028;
+        public const int LG_NAME_MONSTER_VULTURE = 61029;
+        public const int LG_NAME_MONSTER_CROCOLISK = 61030;
+        public const int LG_NAME_MONSTER_TURTLE = 61031;
+        public const int LG_NAME_MONSTER_RAPTOR = 61032;
+        public const int LG_NAME_MONSTER_BASILISK = 61033;
+        public const int LG_NAME_MONSTER_HYDRA = 61034;
+        public const int LG_NAME_MONSTER_WIND_SERPENT = 61035;
+        public const int LG_NAME_MONSTER_HARPY = 61036;
+        public const int LG_NAME_MONSTER_KOBOLD = 61037;
+        public const int LG_NAME_MONSTER_GNOLL = 61038;
+        public const int LG_NAME_MONSTER_OGRE = 61039;
+        public const int LG_NAME_MONSTER_GRANITE = 61040;
+        public const int LG_NAME_MONSTER_EMBER = 61041;
         /// <summary>
         /// config LegacyLanguageConfig table
         /// </summary>

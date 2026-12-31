@@ -168,6 +168,7 @@ public sealed class CampfireRules
         switch (condition)
         {
             case "StockOrder":
+            case "UnlockFacility":
                 return (int)rule.costs.Where(cost => cost.id == resource).Sum(cost => cost.number);
             case "IgniteCampfire":
                 return igniteCost;

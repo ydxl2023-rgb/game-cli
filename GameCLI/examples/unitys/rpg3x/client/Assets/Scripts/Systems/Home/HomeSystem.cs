@@ -26,8 +26,14 @@ public sealed partial class HomeSystem : RuntimeSystem
     /// <summary>Forward the server checkpoint before enabling the next camp.</summary>
     internal bool ReceiveLevelClear(TaskResponse result)
     {
-        if (result != null)
-            XEntityManager.GetSingleton().QueryEntity<MasterEntity>().UpdateChapter(result.chapter);
+        if (result?.chapter != null)
+        {
+            var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+            if (!master)
+                return false;
+
+            master.UpdateChapter(result.chapter);
+        }
 
         return world != null && world.ReceiveLevelClear(result);
     }
@@ -82,7 +88,6 @@ public sealed partial class HomeSystem : RuntimeSystem
     {
         UnsubscribeAll();
         startingMailTask = 0;
-        storyLetter = default;
         mail = null;
         UninstallHome();
     }
@@ -158,7 +163,12 @@ public sealed partial class HomeSystem : RuntimeSystem
     /// <summary>Supply a waiting patient after the sale is confirmed.</summary>
     private bool OnMedicineSold(HomeMedicineSold receipt)
     {
-        return world != null && world.SupplyPatients(receipt.sale);
+        if (world == null)
+            return false;
+
+        SendMail(MailAction.Sync);
+
+        return world.SupplyPatients(receipt.sale);
     }
 
     /// <summary>Forward the receipt to the simulation at its next completed frame.</summary>
@@ -219,6 +229,7 @@ public sealed partial class HomeSystem : RuntimeSystem
                 widget.cast = world.RequestSkillSlot;
                 widget.openMail = world.OpenMail;
                 widget.openExpedition = world.OpenExpedition;
+                widget.openVillage = () => world.ShowTownReport(master, UITownStock.Page.Overview);
                 InstallMail(widget, master);
                 world.InstallCampfire(widget);
                 widget.Invalidate(master);
@@ -416,7 +427,7 @@ public sealed partial class HomeSystem : RuntimeSystem
 
         if (task == null || Config.Excel.taskConfig[task.taskId].Condition == "ServeCustomers"
             && TaskParameters.Definition(task.taskId).senderRecruitId == 0)
-            return world.ShowTownReport(master);
+            return world.ShowTownReport(master, UITownStock.Page.Inventory);
 
         XPluginUtility.FireEvent(new TaskActionRequested());
 

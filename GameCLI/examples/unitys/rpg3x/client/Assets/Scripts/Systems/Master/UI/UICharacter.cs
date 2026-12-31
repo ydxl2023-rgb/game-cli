@@ -244,7 +244,7 @@ public sealed class UICharacter : UIWidget<VMCharacter>
         int key = Config.Excel.characterConfig[entity.configurationId].Attr + entity.level;
         string progress = Config.Excel.attrConfig.ContainsKey(key + 1)
             ? $"经验  {entity.experience} / {Config.Excel.attrConfig[key].MaxExp}" : "已达满级";
-        vm.Status = $"{progress}　饱食度 {entity.satiety}/100";
+        vm.Status = $"{progress}　饱食度 {entity.satiety}/{entity.satietyMax}";
     }
 }
 

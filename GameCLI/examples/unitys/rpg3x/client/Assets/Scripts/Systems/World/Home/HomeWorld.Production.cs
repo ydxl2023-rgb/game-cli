@@ -49,8 +49,12 @@ public sealed partial class HomeWorld
         var position = logic.position;
         int busyClinic = care != null && (carePhase == CarePhase.Inside || presentation.payingClinic)
             ? care.facilityId : 0;
-        int selected = presentation.UpdateNpcPrompt(new UnityEngine.Vector2(position.X.Float, position.Z.Float),
-            !menuVisible && departure == null && logic.actor.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero, busyClinic);
+        var chief = new UnityEngine.Vector2(position.X.Float, position.Z.Float);
+        bool available = !menuVisible && departure == null && logic.actor.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero;
+        if (presentation.FinishMailPickup(chief) && available && OpenMail())
+            return;
+
+        int selected = presentation.UpdateNpcPrompt(chief, available, busyClinic);
         if (selected != 0)
         {
             pendingFacility = 0;
@@ -195,10 +199,91 @@ public sealed partial class HomeWorld
         return recipe.Condition == "ProduceItem" && recipe.Rewards[0].Id == mealOffer.materialId;
     }
 
+    /// <summary>Sample the party only between completed battle batches. Tab clicks consume this copy.</summary>
+    /// <param name="report">Visible village window.</param>
+    /// <param name="master">Authenticated roster and balances.</param>
+    private void RefreshTownReport(UITownStock report, MasterEntity master)
+    {
+        report.party.Clear();
+        foreach (var member in master.GetUnlockHeros())
+        {
+            int id = member.heroId;
+            bool chief = id == master.mainHeroId;
+            bool dining = false;
+            long coins = chief ? master.GetResourceValue(TownProducts.current.gold)
+                : logic.ReportWallet(id, mealOffer.startingGold, out dining);
+
+            IActor actor = logic.actor;
+            bool present = chief || logic.TryGetDefender(id, out actor);
+            int life = -1;
+            int status = Config.Excel.VILLAGE_ARRIVE;
+            if (present)
+            {
+                var hp = actor.GetPropertyValue((int)UnitProperty.Hp);
+                var max = actor.GetPropertyValue((int)UnitProperty.MaxHp);
+                life = UnityEngine.Mathf.Clamp(UnityEngine.Mathf.CeilToInt(100 * hp.Float / max.Float), 0, 100);
+                if (actor.isReviving)
+                    status = Config.Excel.VILLAGE_REVIVE;
+                else if (life == 0)
+                    status = Config.Excel.VILLAGE_FALLEN;
+                else if (chief ? logic.chiefInRange : logic.NeedsWeapon(actor))
+                    status = Config.Excel.VILLAGE_FIGHT;
+                else if (logic.EatingDish(id) != 0)
+                    status = Config.Excel.VILLAGE_EAT;
+                else if (member.injured)
+                    status = Config.Excel.VILLAGE_CURE;
+                else if (dining)
+                    status = coins < mealOffer.mealFee ? Config.Excel.VILLAGE_PAY : Config.Excel.VILLAGE_MEAL;
+                else if (partnerCutting && partnerHero == id)
+                    status = Config.Excel.VILLAGE_CUT;
+                else
+                    status = chief ? Config.Excel.VILLAGE_WAIT : Config.Excel.VILLAGE_PATROL;
+            }
+            else if (logic.WasDeployed(id)
+                || master.casualties?.Any(death => death.heroId == id && !death.revived) == true)
+            {
+                status = Config.Excel.VILLAGE_FALLEN;
+                life = 0;
+            }
+            else if (member.injured)
+                status = Config.Excel.VILLAGE_CURE;
+
+            int percent = logic.ReportSatiety(id, member.satietyPercent);
+            report.party.Add((member, life, status, coins, percent));
+        }
+
+        var time = logic.clock.time;
+        report.operation.Clear();
+        foreach (int id in master.GetUnlockedFacilities())
+        {
+            var site = Config.Excel.facilityConfig[id];
+            int state = 0;
+            if (logic.IsRebuilding(site.BuildingId))
+                state = Config.Excel.VILLAGE_REPAIR;
+            else if (logic.NeedsRebuild(site.BuildingId))
+                state = Config.Excel.VILLAGE_RUIN;
+            else if (time.phase == WorldDayPhase.Night && site.NpcCharacterId != 0
+                && !DirectorSystem.WorksAtNight(site))
+                state = Config.Excel.VILLAGE_REST;
+            else if (courier != null && courier.facilityId == id)
+                state = Config.Excel.VILLAGE_AWAY;
+            else if (shops.TryGetValue(id, out var visit) && visit.phase == VisitPhase.Serving)
+                state = Config.Excel.VILLAGE_BUSY;
+
+            report.operation[id] = state;
+        }
+
+        int fuel = hearth == null ? 0 : fireRules.Remaining(hearth, time.totalMinutes);
+        report.Refresh(time, logic.NeedsRebuild(fireRules.buildingId), fuel, fireRules);
+    }
+
     /// <summary>Close on departure and update only changed counters.</summary>
     private void UpdateProduction()
     {
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+        if (presentation.stock != null && presentation.stock.refreshDue)
+            RefreshTownReport(presentation.stock, master);
+
         if (master.kitchenRequest)
             kitchenLetterPending = true;
 
@@ -224,6 +309,15 @@ public sealed partial class HomeWorld
             || logic.actor.GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero)
         {
             CloseProduction();
+
+            return;
+        }
+
+        if (presentation.workshop != null)
+        {
+            shops.TryGetValue(productionSite, out var customer);
+            presentation.workshop.Refresh(master, customer?.phase, logic.clock.time.totalMinutes / 1440,
+                courier?.facilityId == productionSite);
 
             return;
         }

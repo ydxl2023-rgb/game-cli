@@ -1,6 +1,6 @@
 # Mini Legion Warband HP
 
-购买模型源工程为 `G:/Cq/egg/My project`。从 Assets/Mini Legion Warband HP/Prefabs 选取 Standard 版本和依赖，保留 GUID 与内部目录结构，复制到 client/Assets/Data/Monster。没有复制演示场景、压缩包或额外染色版本。
+购买模型源工程为 `G:/Cq/egg/My project`。从 Assets/Mini Legion Warband HP/Prefabs 选取 Standard 版本和依赖，保留 GUID。客户端统一使用 `client/Assets/Data/Monsters/<角色名>/`，主模型、战斗 Prefab、OverrideController 放在角色根目录，原动画放 `Animations/Default`，原始 Standard 外观预制放 `Prefabs`。共用材质和贴图保留一份，放 `Monsters/Shared/Materials` 和 `Monsters/Shared/Texture`。没有复制演示场景、压缩包或额外染色版本。
 
 ## 角色登记
 
@@ -19,7 +19,9 @@
 
 ## 装配与验证
 
-tools/warband/WarbandImport.cs 临时导入 Assets/Editor，编辑模式创建 Library/WarbandImport.request。工具生成 Battle 下的独立预制和 ACHero 动画覆盖控制器，模型子节点按 1.7 高度归一化，外层由角色表 Scale 调整。Attack1 取 Attack01，猎头者取 Attack01_routine，苦工暂用 Work_Routine。SkillTimelines/catalog.json 使用实测片长，首版按 45% 时间设置逻辑命中点，未逐动作校准。数值和技能仅作首版映射，定时入侵使用 propWorldSpawn 第 2 组。
+tools/warband/WarbandImport.cs 临时导入 Assets/Editor，编辑模式创建 Library/WarbandImport.request。工具生成各角色根目录下的独立预制和 ACHero 动画覆盖控制器，模型子节点按 1.7 高度归一化，外层由角色表 Scale 调整。Attack1 取 Attack01，猎头者取 Attack01_routine，苦工暂用 Work_Routine。SkillTimelines/catalog.json 使用实测片长，首版按 45% 时间设置逻辑命中点，未逐动作校准。数值和技能仅作首版映射，定时入侵使用 propWorldSpawn 第 2 组。
+
+2026-12-29 目录整理：8 个角色、107 个资源通过 AssetDatabase 迁移，文件 GUID、子资源标识和资源文件内容不变。propCharacter 源 Excel 中的 22 处路径重新导出，时间轴引用和制作工具同步更新，旧单数目录已删除。报告见 `runs/20261229-monsters-layout`。历史 runs 保留当时路径，不作为当前资源地址。
 
 tools/warband/WarbandProbe.cs 在 App 场景通过 Library/WarbandProbe.request 的 setup 和播放后的 verify 验证。ActorShapeFactory.LoadAsync 加载后调用 WorldEventConfiguration.BuildCombatant，检查材质、身高、攻击顶点变化与死亡状态。结果在 runs/20261214-warband/result.txt。未做 Player 构建。
 

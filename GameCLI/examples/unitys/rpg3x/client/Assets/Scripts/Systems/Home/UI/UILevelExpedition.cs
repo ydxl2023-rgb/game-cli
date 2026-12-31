@@ -41,7 +41,8 @@ internal sealed class UILevelExpedition
         var rule = TaskParameters.Definition(mission);
         int chapter = rule.levelChapter;
         int cleared = route.Cleared(master);
-        bool active = master.tasks.GetCurrentTask()?.taskId == mission;
+        var task = master.tasks.GetCurrentTask();
+        bool active = task?.taskId == mission;
         int current = active ? rule.levelNumber : route.Resume(master);
         var selected = heroes.Take(rule.partySize).Select(hero => hero.heroId).ToList();
         var companions = new List<Image>();
@@ -144,10 +145,38 @@ internal sealed class UILevelExpedition
         if (heroes.Length == 0)
             Label("Solo", "暂无随行英雄，村长可单人试炼", 0, 1345, 840, 32);
 
+        bool building = active && rule.buildFor > 0 && !rule.hideBuildCosts;
         Label("Objective", active ? CommonText.GetConfigured(Config.Excel.taskConfig[mission].Description)
-            : "点击地图上的地名，直接进入该关", 0, 1485, 856, 32, true);
+            : "点击地图上的地名，直接进入该关", 0, building ? 1460 : 1485, 856, 32, true);
+        if (building)
+        {
+            var site = Config.Excel.facilityConfig[rule.buildFor];
+            var bill = TaskParameters.Definition(site.UnlockTask);
+            var costs = bill.costs.Select(cost => CommonText.Get(Config.Excel.TEXT_BUILDING_COST,
+                CommonText.Get(cost.id), cost.number)).ToList();
+            if (bill.repairWood > 0)
+                costs.Add(CommonText.Get(Config.Excel.TEXT_BUILDING_COST, CommonText.Get(Config.Excel.RESOURCE_WOOD),
+                    bill.repairWood));
+
+            string name = CommonText.GetConfigured(site.Name);
+            var line = CommonText.Get(Config.Excel.TEXT_BUILDING_BILL, name, string.Join("   ", costs));
+            Fit(Label("BuildCosts", line, 0, 1503, 850, 27));
+        }
+
         if (active)
-            Label("Reward", "任务奖励    " + Rewards(mission, shops), 0, 1540, 850, 29).color = green;
+        {
+            string reward = task.cargoOnly ? rule.monsterCargo : Rewards(mission, shops);
+            if (rule.nextExpedition > 0)
+            {
+                var next = TaskParameters.Definition(rule.nextExpedition);
+                reward += "    →    " + CommonText.Get(Config.Excel.TEXT_BUILDING_NEXT,
+                    next.levelNumber, next.monsterCargo);
+            }
+
+            var preview = Label("Reward", "任务奖励    " + reward, 0, 1540, 850, 29);
+            preview.color = green;
+            Fit(preview);
+        }
 
         RefreshParty();
 
@@ -164,7 +193,8 @@ internal sealed class UILevelExpedition
             for (int i = 0; i < nodes.Count; i++)
             {
                 bool save = selected.Count >= rule.minimumParty && route.CanSave(i + 1, mission, master);
-                nodes[i].color = i < cleared ? green : save ? new Color32(161, 82, 23, 255)
+                bool objective = active && current == i + 1 && rule.buildFor > 0;
+                nodes[i].color = i < cleared && !objective ? green : save ? new Color32(161, 82, 23, 255)
                     : new Color32(33, 52, 48, 255);
             }
         }
@@ -188,6 +218,7 @@ internal sealed class UILevelExpedition
         title.gameObject.SetActive(false);
         bool trial = receipt == null;
         bool final = next == null;
+        var settled = receipt?.taskId > 0 ? TaskParameters.Definition(receipt.taskId) : null;
         var drops = receipt?.levelLoot == null ? new Dictionary<int, int>() : new Dictionary<int, int>(receipt.levelLoot);
         foreach (var pair in gathered)
         {
@@ -209,7 +240,12 @@ internal sealed class UILevelExpedition
         items.AddRange(drops.OrderBy(pair => pair.Key).Select(pair => (pair.Key, pair.Value)));
         const int columns = 6;
         int lines = (items.Count + columns - 1) / columns;
+        bool pursuit = !final && settled?.nextExpedition > 0 && master.tasks.foregroundId == settled.nextExpedition;
+        bool progress = !string.IsNullOrEmpty(settled?.cargoProgress);
         float table = trial ? 430 : 466 + lines * 140;
+        if (progress)
+            table += 52;
+
         float height = table + 310 + report.rows.Count * 82;
         frame.sizeDelta = new Vector2(950, height);
         var area = ((RectTransform)panel.transform.parent).rect;
@@ -237,11 +273,22 @@ internal sealed class UILevelExpedition
         {
             Label("Loot", items.Count == 0 ? "本关没有新增掉落" : "本关获得", 0, 335, 780, 35, true);
             if (items.Count > 0)
-                ShowRewards(items, columns);
+                ShowRewards(items, columns, settled);
 
             string note = receipt.levelOverflow > 0 ? "背包已满，放不下的装备已折算为金币" : "";
             if (!string.IsNullOrEmpty(cargo))
-                note = "返村领取任务奖励    " + cargo;
+                note = settled == null ? "返村领取任务奖励    " + cargo
+                    : CommonText.Get(Config.Excel.LEVEL_CARGO_SETTLED, cargo);
+
+            if (progress)
+            {
+                var caption = settled.cargoProgress;
+                if (pursuit)
+                    caption += "    →    " + CommonText.Get(Config.Excel.TEXT_BUILDING_NEXT,
+                        next.number, next.roomName);
+
+                Fit(Label("Progress", caption, 0, table - 109, 850, 36, true));
+            }
 
             var captionText = Label("Receipt", note, 0, table - 57, 850, 31, true);
             captionText.color = green;
@@ -268,10 +315,15 @@ internal sealed class UILevelExpedition
         }
 
         float bottom = height - 130;
-        string forward = final ? "返回村庄" : "前往下一关";
-        var back = ActionButton("Leave", final ? "留在此地" : "返回村庄", -198, bottom, 312, final ? proceed : leave);
+        bool returnFirst = final || settled != null && !pursuit;
+        string primary = pursuit ? CommonText.Get(Config.Excel.LEVEL_CARGO_FOLLOW) : final ? "留在此地" : "前往下一关";
+        string secondary = "返回村庄";
+        if (returnFirst)
+            (primary, secondary) = (secondary, primary);
+
+        var back = ActionButton("Leave", secondary, -198, bottom, 312, returnFirst ? proceed : leave);
         back.image.sprite = hud.mailTemplate.secondarySprite;
-        ActionButton("Proceed", forward, 178, bottom, 352, final ? leave : proceed);
+        ActionButton("Proceed", primary, 178, bottom, 352, returnFirst ? leave : proceed);
     }
 
     private static void Fit(Text text)
@@ -296,7 +348,10 @@ internal sealed class UILevelExpedition
     }
 
     /// <summary>Use the bag slot's built-in quantity label for every reward.</summary>
-    private void ShowRewards(List<(int id, int count)> items, int columns)
+    /// <param name="items">All committed rewards grouped by inventory key.</param>
+    /// <param name="columns">Maximum number of slots per line.</param>
+    /// <param name="settled">Construction contract for a resource without an inventory item.</param>
+    private void ShowRewards(List<(int id, int count)> items, int columns, TaskParameters settled)
     {
         UIResourceManager.GetSingleton().LoadAsync<GameObject>("Assets/Data/Widgets/Character/ItemSlot.prefab", asset =>
         {
@@ -322,7 +377,12 @@ internal sealed class UILevelExpedition
                 var product = TownProducts.current.BagProduct(id);
                 var delivery = hud.Delivery(product?.id ?? id);
                 slot.vm.IconVisible = true;
-                if (delivery != null)
+                if (settled?.materialId == id && !string.IsNullOrEmpty(settled.cargoIcon))
+                {
+                    slot.vm.Icon = settled.cargoIcon;
+                    slot.vm.Edge = colors[0];
+                }
+                else if (delivery != null)
                 {
                     slot.transform.Find("Icon").GetComponent<Image>().overrideSprite = delivery.icon;
                     slot.vm.Edge = colors[0];
@@ -346,10 +406,13 @@ internal sealed class UILevelExpedition
     /// <summary>Preview and receipt use the same configured cargo and currency.</summary>
     internal static string Rewards(int id, TownBusiness[] shops)
     {
+        var task = TaskParameters.Definition(id);
+
         return string.Join("    ", Config.Excel.taskConfig[id].Rewards.Select(item =>
         {
             var shop = Array.Find(shops, entry => entry.materialId == item.Id);
-            string name = item.Id == 70001 ? "金币" : shop?.materialName ?? "物资";
+            string name = item.Id == task.materialId && !string.IsNullOrEmpty(task.monsterCargo)
+                ? task.monsterCargo : item.Id == 70001 ? "金币" : shop?.materialName ?? "物资";
 
             return $"{name} × {item.Num}";
         }));

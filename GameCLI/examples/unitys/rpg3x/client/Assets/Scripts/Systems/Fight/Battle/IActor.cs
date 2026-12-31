@@ -18,11 +18,18 @@ namespace Oathx.Battle
         /// <summary>Whether the current motion permits skill input.</summary>
         bool attackWindowOpen { get; }
 
-        /// <summary>Whether the full hit timeline is still playing, independent of the attack window.</summary>
+        /// <summary>Whether a hit or get-up motion is still playing.</summary>
         bool isReacting { get; }
+
+        /// <summary>Delay autonomous movement while the actor gets back up.</summary>
+        bool isReviving { get; }
 
         /// <summary>Begin a reaction and dispatch its first frame immediately.</summary>
         bool PlayHit(SkillTimeline timeline);
+
+        /// <summary>Close the attack window for the full get-up motion.</summary>
+        /// <param name="duration">Equipped get-up motion length in seconds.</param>
+        void PlayRebirth(f64 duration);
 
         /// <summary>Discard pending motion markers when returning to Idle or Fight.</summary>
         void ReturnToLocomotion();

@@ -10,17 +10,27 @@ using UnityEngine;
 /// <summary>Deploy healthy recruits from the authoritative roster.</summary>
 public sealed partial class HomeWorld
 {
-    private readonly Queue<int> arrivals = new Queue<int>();
-
-    /// <summary>Deploy only at a completed simulation boundary after dismounting.</summary>
+    /// <summary>Start a shift or deploy a defender only after the passenger dismounts.</summary>
     private void UpdateArrival()
     {
+        var arrivals = presentation.pendingHires;
         if (arrivals.Count == 0)
             return;
 
         var contract = TaskParameters.Definition(arrivals.Peek());
-        if (presentation.TryLandHire(contract, out var point))
-            RefreshDefenders(arrivals.Dequeue(), point);
+        if (!presentation.TryLandHire(contract, out var point))
+            return;
+
+        int taskId = arrivals.Dequeue();
+        if (string.IsNullOrEmpty(contract.workerRole))
+            RefreshDefenders(taskId, point);
+        else
+        {
+            var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+            RefreshWorkers(master, taskId);
+            if (contract.workerRole == "Cashier")
+                presentation.RefreshFacilities(false);
+        }
     }
 
     /// <summary>Forward mail arrivals without reading mutable battle state.</summary>
@@ -40,7 +50,7 @@ public sealed partial class HomeWorld
 
         var pending = response.letters.Where(letter => letter.type == VillageMailType.Salary
             && letter.stage != MailStage.Receipt).Select(letter => -(int)letter.id).ToHashSet();
-        battleThread.SendInput(() => world.SetWallets(response.wallets, pending));
+        battleThread.SendInput(() => world.SetWallets(response.wallets, pending, response.payDays));
     }
 
     private sealed class Civilian
@@ -120,7 +130,7 @@ public sealed partial class HomeWorld
 
     private void UpdateStance(Civilian person)
     {
-        if (!logic.TryGetDefender(person.heroId, out var unit)
+        if (!logic.TryGetDefender(person.heroId, out var unit) || unit.isReviving
             || !presentation.TryGetShape(unit.actorId, out var shape))
             return;
 
@@ -221,7 +231,9 @@ public sealed partial class HomeWorld
                 int id = patient.actorId;
                 int dose = sale.servings[heroId];
                 world.ConsumeProduct(heroId, System.Array.Find(TownProducts.current.medicines, item => item.id == dose));
-                runner.Dispatch(() => presentation.ShowPurchase(id, offer.facilityId, offer.materialId, sale.income.id, true));
+                int currency = sale.fees[heroId] > 0 ? sale.income.id : 0;
+                runner.Dispatch(() =>
+                    presentation.ShowPurchase(id, offer.facilityId, offer.materialId, currency, true));
             }
         });
 
@@ -269,9 +281,12 @@ public sealed partial class HomeWorld
     {
         var world = inputWorld;
         var runner = battleThread;
+        int id = result.death.heroId == hero.heroId ? setting.actorId : civilians[result.death.heroId].actorId;
+        var duration = presentation.TryGetShape(id, out var shape) ? ToFixed(shape.rebirthDuration) : f64.Zero;
+
         runner.SendInput(() =>
         {
-            bool restored = world.ApplyRevival(result);
+            bool restored = world.ApplyRevival(result, duration);
             runner.Dispatch(() => ShowTaskFeedback(restored ? "复活成功" : result.error ?? "请重新选择英雄"));
         });
 
@@ -291,7 +306,7 @@ public sealed partial class HomeWorld
         {
             if (!recruit.unlocked || recruit.injured || recruit.recruitTaskId <= 0
                 || recruit.heroId == master.mainHeroId || logic.WasDeployed(recruit.heroId)
-                || arrivals.Contains(recruit.recruitTaskId))
+                || presentation.pendingHires.Contains(recruit.recruitTaskId))
                 continue;
 
             var task = TaskParameters.Read(recruit.recruitTaskId);
@@ -307,6 +322,7 @@ public sealed partial class HomeWorld
 
             var shape = presentation.GetMonsterTemplate(recruit.configurationId);
             var candidate = WorldEventConfiguration.BuildCombatant(recruit, shape);
+            candidate.satietyMax = recruit.satietyMax;
 
             F64Vector3D? firstPost = null;
             if (joinedTask == recruit.recruitTaskId && task.patrolX.HasValue && task.patrolZ.HasValue)
@@ -324,9 +340,9 @@ public sealed partial class HomeWorld
                     unarmed = presentation.unarmedControllers[TalentRules.Appearance(recruit.configurationId)]
                 };
 
+                logic.MemberId(recruit.heroId, out civilians[recruit.heroId].actorId);
                 if (logic.TryGetDefender(recruit.heroId, out var ally))
                 {
-                    civilians[recruit.heroId].actorId = ally.actorId;
                     if (joining || firstPost.HasValue)
                     {
                         presentation.joiningActor = ally.actorId;

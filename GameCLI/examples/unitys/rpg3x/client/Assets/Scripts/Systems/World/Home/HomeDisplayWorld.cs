@@ -210,6 +210,9 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
     /// </summary>
     protected override void OnShutdown()
     {
+        if (stock != null)
+            HideRecipes();
+
         foreach (var speech in speeches)
         {
             if (speech.panel)
@@ -251,7 +254,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
         clinicExits.Clear();
         stationRoutes.Clear();
         hireFlight = null;
-        hireRider = null;
+        pendingHires.Clear();
         taskTemplates.Clear();
         ClearActionEffect();
         flight = null;

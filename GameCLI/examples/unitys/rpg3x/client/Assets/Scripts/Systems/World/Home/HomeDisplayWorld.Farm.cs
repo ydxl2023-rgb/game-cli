@@ -36,7 +36,10 @@ public sealed partial class HomeDisplayWorld
         }
     }
 
-    internal Vector3 WellCenter(int id)
+    /// <summary>Resolve a visible building using the scene bounds, independent of its interaction point.</summary>
+    /// <param name="id">Configured site.</param>
+    /// <returns>Current facility center.</returns>
+    internal Vector3 FacilityCenter(int id)
     {
         return facilityBounds[id].center;
     }

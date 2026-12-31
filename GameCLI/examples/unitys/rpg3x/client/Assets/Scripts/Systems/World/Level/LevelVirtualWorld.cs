@@ -159,13 +159,27 @@ public abstract partial class PartyVirtualWorld
         monsterControls[id].ResetEncounter();
     }
 
-    protected IActor SpawnOpponent(int type, F64Vector3D point, int side)
+    protected IActor SpawnOpponent(LevelMonster unit, int side)
     {
-        if (!TrySummonActor(type, side, point, out var enemy))
+        int type = unit.characterId;
+        var radius = MonsterTemplate(type).bodyRadius * f64.Ratio(unit.scalePercent, 100);
+        var point = LevelVirtualWorld.Point(unit.point);
+        if (!TryReserveMonsterSpawn(int.MinValue, point, out var stand, bodyRadius: radius))
+            throw new InvalidOperationException($"No free footprint for level unit {type}.");
+
+        navigation.RemoveAgent(int.MinValue);
+        if (!TrySummonActor(type, side, stand, out var enemy))
             throw new InvalidOperationException($"Unable to place level unit {type}.");
 
         monsters.Add(enemy.actorId, type);
-        InstallMonsterAI(enemy, type);
+        InstallMonsterAI(enemy, type, unit.scalePercent);
+        if (point != stand && navigation.TryWorldToCell(stand, out var cell))
+        {
+            unit.point = new MapPoint(cell.x, cell.z);
+            if (unit.patrol.Count > 0)
+                unit.patrol[unit.patrol.Count - 1] = unit.point;
+        }
+
         monsterControls[enemy.actorId].hasEnteredVillage = true;
         return enemy;
     }
@@ -174,9 +188,15 @@ public abstract partial class PartyVirtualWorld
 /// <summary>Fixed-step camp activation, patrols and party orders.</summary>
 public sealed class LevelVirtualWorld : PartyVirtualWorld
 {
-    private readonly Dictionary<int, (LevelCamp camp, LevelMonster unit)> opponents = new Dictionary<int, (LevelCamp, LevelMonster)>();
+    /// <summary>Published chapter boss rank shared by combat and objective drops.</summary>
+    private const int bossRank = 4;
+
+    /// <summary>Spawn and patrol data indexed by the active enemy.</summary>
+    private readonly Dictionary<int, (LevelCamp camp, LevelMonster unit)> opponents = new();
+
     private readonly HashSet<LevelCamp> alert = new HashSet<LevelCamp>();
     private readonly Dictionary<int, int> paths = new Dictionary<int, int>();
+
     /// <summary>Fixed tick when a scout may leave its current waypoint.</summary>
     private readonly Dictionary<int, long> watchUntil = new Dictionary<int, long>();
     private readonly HashSet<LevelCamp> returning = new HashSet<LevelCamp>();
@@ -190,6 +210,10 @@ public sealed class LevelVirtualWorld : PartyVirtualWorld
 
     /// <summary>Keep a final live position even if the actor is removed during the killing tick.</summary>
     internal F64Vector3D lastDefeat { get; private set; }
+
+    /// <summary>Death position retained while the party finishes the remaining guards.</summary>
+    internal F64Vector3D? bossDefeat { get; private set; }
+
     internal readonly List<(int ordinal, F64Vector3D point)> deaths = new List<(int, F64Vector3D)>();
     private readonly Dictionary<int, int> spawnOrder = new Dictionary<int, int>();
     private readonly Dictionary<int, F64Vector3D> livingPosts = new Dictionary<int, F64Vector3D>();
@@ -229,6 +253,7 @@ public sealed class LevelVirtualWorld : PartyVirtualWorld
     {
         advancePending = false;
         advancing = false;
+        bossDefeat = null;
         opponents.Clear();
         livingPosts.Clear();
         deaths.Clear();
@@ -250,14 +275,14 @@ public sealed class LevelVirtualWorld : PartyVirtualWorld
         {
             foreach (var unit in camp.monsters)
             {
-                var enemy = SpawnOpponent(unit.characterId, Point(unit.point), data.spawnGroups[0].campId);
+                var enemy = SpawnOpponent(unit, data.spawnGroups[0].campId);
                 var hp = enemy.GetPropertyValue((int)UnitProperty.MaxHp)
                     * f64.Ratio(data.enemyHealthPercent, 100)
                     * f64.Ratio(data.level.difficultyPercent * (100 + unit.rank * 50), 10000);
                 var attack = enemy.GetPropertyValue((int)UnitProperty.Attack)
                     * f64.Ratio(data.enemyAttackPercent, 100)
                     * f64.Ratio(data.level.difficultyPercent + unit.rank * 10, 100);
-                if (unit.rank == 4)
+                if (unit.rank == bossRank)
                     MarkBoss(enemy.actorId);
 
                 enemy.SetPropertyBaseValue((int)UnitProperty.Level, f64.FromInt(data.level.monsterLevel));
@@ -296,6 +321,9 @@ public sealed class LevelVirtualWorld : PartyVirtualWorld
             }
             else if (livingPosts.Remove(id, out var point))
             {
+                if (opponents[id].unit.rank == bossRank)
+                    bossDefeat = TryFindActor(id, out _) ? GetActorPosition(id) : point;
+
                 lastDefeat = point;
                 deaths.Add((spawnOrder[id], point));
             }

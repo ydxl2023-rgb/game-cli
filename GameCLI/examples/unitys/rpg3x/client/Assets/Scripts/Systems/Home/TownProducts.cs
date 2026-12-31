@@ -21,13 +21,13 @@ public sealed class TownProducts
     /// <summary>Wild crop available independently of shop opening hours.</summary>
     public TownProduct forage;
 
-    /// <summary>Starting satiety points.</summary>
+    /// <summary>Starting percentage of the hero satiety limit.</summary>
     public int initial;
 
-    /// <summary>Points spent per game hour.</summary>
+    /// <summary>Percentage of the current satiety limit spent per game hour.</summary>
     public int perHour;
 
-    /// <summary>Additional hourly cost while engaged.</summary>
+    /// <summary>Additional percentage spent per game hour in combat.</summary>
     public int extraCombat;
 
     /// <summary>Threshold for eating outside regular hours.</summary>

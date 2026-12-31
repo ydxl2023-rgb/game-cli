@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using Oathx.Battle.Maths;
+
 namespace Oathx.Pathfinder
 {
     /// <summary>Owner-counted dynamic blocking overlay.</summary>
@@ -99,6 +101,42 @@ namespace Oathx.Pathfinder
         {
             lock (syncRoot)
                 return !map.IsWalkable(x, z) || counts[z * map.width + x] > 0;
+        }
+
+        /// <summary>Test a horizontal disc against blocked cells, including the map boundary.</summary>
+        internal bool Fits(int x, int z, f64 radius)
+        {
+            if (radius + radius <= map.cellSize)
+                return true;
+
+            return Fits(map.GetCenter(x, z), x, z, radius);
+        }
+
+        /// <summary>Check an off-center steering position against nearby square obstacles.</summary>
+        internal bool Fits(F64Vector3D point, int x, int z, f64 radius)
+        {
+            var size = map.cellSize;
+            var half = size * f64.Ratio(1, 2);
+            var offset = point - map.GetCenter(x, z);
+            int steps = f64.CeilToInt(radius / size);
+            lock (syncRoot)
+            {
+                for (int dz = -steps; dz <= steps; dz++)
+                {
+                    for (int dx = -steps; dx <= steps; dx++)
+                    {
+                        if (map.IsWalkable(x + dx, z + dz) && counts[(z + dz) * map.width + x + dx] == 0)
+                            continue;
+
+                        var gapX = f64.Max(f64.Zero, f64.Abs(size * f64.FromInt(dx) - offset.X) - half);
+                        var gapZ = f64.Max(f64.Zero, f64.Abs(size * f64.FromInt(dz) - offset.Z) - half);
+                        if (gapX * gapX + gapZ * gapZ < radius * radius)
+                            return false;
+                    }
+                }
+            }
+
+            return true;
         }
 
         /// <summary>Check a complete neighboring edge.</summary>

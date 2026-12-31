@@ -1,0 +1,136 @@
+{
+  "description": "英雄与建筑成长试算。只供离线验证，未覆盖正式表。",
+  "capacity": {
+    "base": 100,
+    "perLevel": 2
+  },
+  "salaryRaise": 1,
+  "gearPermilleByLevel": [
+    [
+      1,
+      0
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      4,
+      100
+    ],
+    [
+      10,
+      250
+    ],
+    [
+      30,
+      300
+    ],
+    [
+      60,
+      350
+    ],
+    [
+      100,
+      400
+    ]
+  ],
+  "specializationPermille": {},
+  "menus": [
+    {
+      "from": 1,
+      "inn": 1,
+      "product": 77111,
+      "fee": 1
+    },
+    {
+      "from": 10,
+      "inn": 1,
+      "product": 81103,
+      "fee": 3
+    },
+    {
+      "from": 20,
+      "inn": 1,
+      "product": 81104,
+      "fee": 5
+    },
+    {
+      "from": 35,
+      "inn": 1,
+      "product": 81107,
+      "fee": 8
+    },
+    {
+      "from": 55,
+      "inn": 2,
+      "name": "猎人焖锅",
+      "satiety": 85,
+      "fee": 12,
+      "processing": 4,
+      "ingredients": {
+        "81003": 2,
+        "81006": 3,
+        "81007": 1,
+        "81008": 2
+      },
+      "yield": 3
+    },
+    {
+      "from": 80,
+      "inn": 3,
+      "name": "远征盛宴",
+      "satiety": 105,
+      "fee": 17,
+      "processing": 8,
+      "ingredients": {
+        "78105": 3,
+        "81006": 3,
+        "81007": 2,
+        "81008": 3,
+        "81012": 1
+      },
+      "yield": 4
+    }
+  ],
+  "sample": {
+    "days": 14,
+    "combatHours": [
+      9,
+      10,
+      17,
+      18
+    ],
+    "levels": [
+      1,
+      5,
+      10,
+      20,
+      35,
+      55,
+      60,
+      80,
+      100
+    ],
+    "heroConfigId": 10004,
+    "equipmentLevel": 10,
+    "weapon": 2000381,
+    "attack": 20,
+    "order": {
+      "material": 78102,
+      "number": 8,
+      "stock": 3,
+      "fee": 12,
+      "processing": 4
+    },
+    "teams": [
+      2,
+      5
+    ],
+    "compareLevels": [
+      60,
+      100
+    ]
+  }
+}
+

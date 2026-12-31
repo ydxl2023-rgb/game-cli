@@ -9,6 +9,9 @@ public sealed partial class HomeDisplayWorld
     /// <summary>Office inbox owned by the Home HUD.</summary>
     internal UIMail inbox;
 
+    /// <summary>Only the envelope collected at the mailbox can open the inbox on arrival.</summary>
+    private ItemFlight mailboxFlight;
+
     /// <summary>Only one collection request may be in flight.</summary>
     internal bool collectingMail;
 
@@ -36,6 +39,7 @@ public sealed partial class HomeDisplayWorld
     /// <summary>Display the office independently of NPC production.</summary>
     internal void OpenOffice()
     {
+        mailboxFlight = null;
         inbox.Show(worldTime);
     }
 
@@ -71,8 +75,26 @@ public sealed partial class HomeDisplayWorld
     /// <summary>Animate only a confirmed pickup from the local server.</summary>
     internal void ReceiveLetters()
     {
+        collectingMail = false;
         if (TryGetView(actorId, out var view))
-            FlyItem(sceneBindings.mailAnchor - Vector3.up * 0.95f, view.position, true);
+            mailboxFlight = LaunchItem(sceneBindings.mailAnchor - Vector3.up * 0.95f, view.position, true, 0);
+    }
+
+    /// <summary>Consume the pickup once, cancelling it if the chief leaves the box.</summary>
+    /// <param name="chief">Chief position at the current simulation step.</param>
+    /// <returns>Whether the envelope reached the chief at the mailbox.</returns>
+    internal bool FinishMailPickup(Vector2 chief)
+    {
+        if (mailboxFlight == null)
+            return false;
+
+        bool nearby = sceneBindings.MailDistanceSquared(chief) <= 6.25f;
+        if (nearby && mailboxFlight.active)
+            return false;
+
+        mailboxFlight = null;
+
+        return nearby;
     }
 
     /// <summary>Dismiss the inbox without changing village services.</summary>
@@ -81,6 +103,7 @@ public sealed partial class HomeDisplayWorld
         if (inbox)
             inbox.Close();
 
+        mailboxFlight = null;
         inbox = null;
     }
 

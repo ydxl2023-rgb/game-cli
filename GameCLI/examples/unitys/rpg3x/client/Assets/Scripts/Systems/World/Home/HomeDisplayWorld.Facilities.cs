@@ -133,7 +133,8 @@ public sealed partial class HomeDisplayWorld
         foreach (var pair in facilityNpcs)
         {
             bool unlocked = pair.Key == cashier.ID
-                ? cashierHire != 0 && master.tasks.GetStatus(cashierHire) == TaskStatus.Claimed
+                ? cashierHire != 0 && !pendingHires.Contains(cashierHire)
+                    && master.tasks.GetStatus(cashierHire) == TaskStatus.Claimed
                 : master.IsFacilityUnlocked(pair.Key);
             if (unlocked && facilityRepairs.TryGetValue(pair.Key, out var repair))
             {
@@ -165,6 +166,18 @@ public sealed partial class HomeDisplayWorld
         }
 
         RefreshWindowLights();
+    }
+
+    /// <summary>Start the shared appearance burst at a prepared character.</summary>
+    /// <param name="target">NPC or monster whose position has been applied.</param>
+    private void PlayArrival(GameObject target)
+    {
+        var effect = EffectPool.GetSingleton().Rent(npcArrivalTemplate, root.transform);
+        var arrival = effect.GetComponent<NpcArrivalView>();
+        effect.SetActive(true);
+        arrival.Begin(target);
+        arrival.SetPaused(state != DisplayWorldState.Running);
+        npcArrivals.Add(arrival);
     }
 
     /// <summary>Standalone NPCs have no destructible workplace.</summary>
@@ -374,8 +387,10 @@ public sealed partial class HomeDisplayWorld
             var task = master.tasks.GetCurrentTask();
             if (task != null && master.tasks.GetStatus(task.taskId) == TaskStatus.Active)
             {
-                foreach (var cost in TaskParameters.Read(task.taskId).costs)
-                    repairLabel.text += "\n" + CommonText.Get(cost.id) + " " + cost.number;
+                var terms = TaskParameters.Definition(task.taskId);
+                var missing = terms.costs.Find(cost => master.GetResourceValue(cost.id) < cost.number);
+                if (missing != null)
+                    repairLabel.text += "\n" + missing.Shortage(master);
             }
         }
     }
@@ -414,13 +429,16 @@ public sealed partial class HomeDisplayWorld
         var seller = merchant.transform;
         if (pickupHud.Delivery(itemId) == null)
         {
-            FlyItem(buyer.position + Vector3.up, seller.position + Vector3.up, false, currencyId, clinicFee);
+            if (currencyId > 0)
+                FlyItem(buyer.position + Vector3.up, seller.position + Vector3.up, false, currencyId, clinicFee);
 
             return;
         }
 
         var flight = LaunchItem(seller.position + Vector3.up, buyer.position + Vector3.up, false, itemId);
-        flight.ReturnFee(buyer, seller, currencyId);
+        if (currencyId > 0)
+            flight.ReturnFee(buyer, seller, currencyId);
+
         if (clinicFee)
             payment = flight;
     }
@@ -844,18 +862,6 @@ public sealed partial class HomeDisplayWorld
         }
     }
 
-    /// <summary>Start the shared appearance burst at a prepared character.</summary>
-    /// <param name="target">NPC or monster whose position has been applied.</param>
-    private void PlayArrival(GameObject target)
-    {
-        var effect = EffectPool.GetSingleton().Rent(npcArrivalTemplate, root.transform);
-        var arrival = effect.GetComponent<NpcArrivalView>();
-        effect.SetActive(true);
-        arrival.Begin(target);
-        arrival.SetPaused(state != DisplayWorldState.Running);
-        npcArrivals.Add(arrival);
-    }
-
     /// <summary>Reveal NPCs and release finished arrival effects.</summary>
     /// <param name="deltaTime">Running presentation duration.</param>
     private void UpdateNpcArrivals(float deltaTime)
@@ -903,12 +909,11 @@ public sealed partial class HomeDisplayWorld
     {
         if (UISystem.GetSingleton().TryGetWidget<UIHome>(out var hud))
         {
-            if (mineFacility != null && goldMine.workerView.gameObject.activeSelf
-                && !npcNames.ContainsKey(mineFacility.ID))
-            {
-                npcNames.Add(mineFacility.ID, new NpcNameView(npcNameTemplate, hud.transform,
-                    goldMine.workerView, npcCamera, CommonText.GetConfigured(mineFacility.NpcName)));
-            }
+            if (mineFacility != null)
+                BindWorkerName(hud, mineFacility, goldMine.workerView);
+
+            if (millFacility != null)
+                BindWorkerName(hud, millFacility, lumberMill.worker);
 
             foreach (var pair in facilityNpcs)
             {
@@ -922,4 +927,16 @@ public sealed partial class HomeDisplayWorld
         }
     }
 
+    /// <summary>Keep a single caption attached to each hired worker across shifts.</summary>
+    /// <param name="hud">Owner of projected captions.</param>
+    /// <param name="facility">Employer and configured occupation name.</param>
+    /// <param name="worker">Moving worker root.</param>
+    private void BindWorkerName(UIHome hud, Config.Facility facility, Transform worker)
+    {
+        if (worker.gameObject.activeInHierarchy && !npcNames.ContainsKey(facility.ID))
+        {
+            npcNames.Add(facility.ID, new NpcNameView(npcNameTemplate, hud.transform, worker, npcCamera,
+                CommonText.GetConfigured(facility.NpcName)));
+        }
+    }
 }

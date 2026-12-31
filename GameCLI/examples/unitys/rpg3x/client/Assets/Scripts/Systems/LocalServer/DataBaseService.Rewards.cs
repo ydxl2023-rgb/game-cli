@@ -110,6 +110,9 @@ public sealed partial class DataBaseService
 
             session.Execute("UPDATE server_hero SET level=?,experience=? WHERE id=?",
                 hero.level, hero.experience, hero.heroId);
+            if (checkpoint.nutrition.TryGetValue(hero.heroId, out var food))
+                food.AdjustCapacity(HeroGrowth.Get(hero.configurationId, hero.level).Capacity);
+
             result.heroes.Add(new HeroProgress
             {
                 heroId = hero.heroId,
@@ -184,12 +187,18 @@ public sealed partial class DataBaseService
     }
 
     /// <summary>Settle one equipment pool per room and outing in the checkpoint transaction.</summary>
-    private static void GrantLevelDrops(ISqlSession session, ReqTaskInteract request, LevelMap stage, TaskResponse result)
+    /// <param name="session">Room reward transaction.</param>
+    /// <param name="request">Unique outing and selected party.</param>
+    /// <param name="stage">Completed map area.</param>
+    /// <param name="result">Items and balances to report.</param>
+    /// <param name="replacement">Record the visit without paying the earlier room rewards again.</param>
+    private static void GrantLevelDrops(ISqlSession session, ReqTaskInteract request, LevelMap stage,
+        TaskResponse result, bool replacement)
     {
         session.Execute("CREATE TABLE IF NOT EXISTS level_rewards(visit TEXT, chapter INTEGER, room INTEGER,"
             + "PRIMARY KEY(visit,chapter,room))");
         if (session.Execute("INSERT OR IGNORE INTO level_rewards VALUES(?,?,?)",
-            request.expeditionId, stage.chapter, stage.number) == 0)
+            request.expeditionId, stage.chapter, stage.number) == 0 || replacement)
             return;
 
         var pool = stage.encounter;

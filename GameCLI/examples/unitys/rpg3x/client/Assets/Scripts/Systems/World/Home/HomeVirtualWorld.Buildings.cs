@@ -288,6 +288,19 @@ public abstract partial class PartyVirtualWorld
         }
     }
 
+    /// <summary>Only offer attack points where the approaching body fits.</summary>
+    private void CollectAttackPositions(IActor source, BuildingActor target, f64 minimum, f64 maximum)
+    {
+        var radius = navigation.GetBodyRadius(source.actorId);
+        CollectBuildingPositions(target, minimum + radius, maximum + radius);
+        for (int i = entryCandidates.Count - 1; i >= 0; i--)
+        {
+            if (!navigation.TryWorldToCell(entryCandidates[i], out var cell)
+                || !navigation.CanStand(source.actorId, cell.x, cell.z, radius))
+                entryCandidates.RemoveAt(i);
+        }
+    }
+
     /// <summary>Choose a walkable perimeter cell reachable from the attacker.</summary>
     /// <param name="source">Attacker.</param>
     /// <param name="target">Static target.</param>
@@ -300,7 +313,7 @@ public abstract partial class PartyVirtualWorld
     {
         destination = default;
         var origin = GetActorPosition(source.actorId);
-        CollectBuildingPositions(target, minimumRange, maximumRange);
+        CollectAttackPositions(source, target, minimumRange, maximumRange);
 
         if (target == GetInvasionTarget(source))
         {

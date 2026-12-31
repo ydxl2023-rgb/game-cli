@@ -56,6 +56,9 @@ namespace Oathx.Battle.Render
 
         /// <summary>Original terminal animation state.</summary>
         public const string deadState = "Dead";
+
+        /// <summary>Original one-shot return from death.</summary>
+        public const string rebirth = "Rebirth";
     }
 
     /// <summary>
@@ -262,6 +265,9 @@ namespace Oathx.Battle.Render
         /// <summary>Duration of the weapon-specific override before runtime clipping.</summary>
         public float equipDuration { get; private set; }
 
+        /// <summary>Length of the equipped hero's original get-up motion.</summary>
+        public float rebirthDuration { get; private set; }
+
         /// <summary>Install preloaded skill resources and remove legacy animation callbacks.</summary>
         /// <param name="definitions">Exported event presentation data.</param>
         /// <param name="resources">Preloaded shared resources owned by the caller.</param>
@@ -283,6 +289,9 @@ namespace Oathx.Battle.Render
                 var source = overrides[i].Value ? overrides[i].Value : overrides[i].Key;
                 if (source.name == ActorAnimationNames.equipChange)
                     equipDuration = source.length;
+
+                if (overrides[i].Key.name == ActorAnimationNames.rebirth)
+                    rebirthDuration = source.length;
 
                 if (overrides[i].Key.name == "Hit")
                 {
@@ -379,6 +388,19 @@ namespace Oathx.Battle.Render
             animationExecution = executionId;
             animator.speed = speed;
             Play(state);
+        }
+
+        /// <summary>Release only the rush pose. SkillEnd still owns the effects.</summary>
+        public void FinishCharge(long executionId)
+        {
+            if (animationExecution != executionId)
+                return;
+
+            animationExecution = 0;
+            SetLocomotion(0f);
+            animator.speed = 1f;
+            SetAnimationBool(ActorAnimationNames.fight, true);
+            Play(ActorAnimationNames.fightState);
         }
 
         /// <summary>Consume presentation events without evaluating hits.</summary>
@@ -543,7 +565,11 @@ namespace Oathx.Battle.Render
             {
                 reactionRemaining -= deltaTime;
                 if (reactionRemaining <= 0f)
+                {
                     animator.speed = 1f;
+                    if (IsAnimatorState(ActorAnimationNames.rebirth) && !animator.GetBool(ActorAnimationNames.fight))
+                        animator.CrossFadeInFixedTime(ActorAnimationNames.idle, 0.08f);
+                }
             }
 
             dissolve?.Update(deltaTime);
@@ -832,13 +858,16 @@ namespace Oathx.Battle.Render
         public void Revive()
         {
             bool armed = animator.GetBool(ActorAnimationNames.fight);
+            bool wasControlled = controlled;
             Recycle();
-            ResetAnimator(armed);
+            controlled = wasControlled;
+            ResetAnimator(armed, rebirthDuration > 0f);
         }
 
         /// <summary>Enter a clean resting state with the current equipment.</summary>
         /// <param name="armed">Whether the actor holds a drawn weapon.</param>
-        private void ResetAnimator(bool armed)
+        /// <param name="reviving">Start in the get-up state instead of the pooled spawn pose.</param>
+        private void ResetAnimator(bool armed, bool reviving = false)
         {
             reactionRemaining = 0f;
             model.SetActive(true);
@@ -848,7 +877,14 @@ namespace Oathx.Battle.Render
             SetLocomotion(0f);
             SetAnimationBool(ActorAnimationNames.dead, false);
             SetAnimationBool(ActorAnimationNames.fight, armed);
-            Play(armed ? ActorAnimationNames.fightState : ActorAnimationNames.idle);
+            if (reviving)
+            {
+                reactionRemaining = rebirthDuration;
+                Play(ActorAnimationNames.rebirth);
+            }
+            else
+                Play(armed ? ActorAnimationNames.fightState : ActorAnimationNames.idle);
+
             animator.Update(0f);
             if (footShadow)
                 footShadow.rotation = Quaternion.identity;

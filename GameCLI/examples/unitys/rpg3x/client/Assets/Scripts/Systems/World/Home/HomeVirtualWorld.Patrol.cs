@@ -13,6 +13,18 @@ public abstract partial class PartyVirtualWorld
     /// <summary>Actor assigned to the current customer objective.</summary>
     private int invitedDiner;
 
+    /// <summary>Only the simulation writes arrivals. The main thread posts them through the mail RPC.</summary>
+    internal readonly System.Collections.Concurrent.ConcurrentQueue<int> salaryPosts = new();
+
+    /// <summary>Spendable coins from the most recent server snapshot.</summary>
+    private Dictionary<int, long> wallets = new();
+
+    /// <summary>Heroes whose pay requests are awaiting a decision.</summary>
+    private HashSet<int> waitingForPay = new();
+
+    /// <summary>First eligible payday for each hero, as acknowledged by the town.</summary>
+    private Dictionary<int, long> payDays = new();
+
     /// <summary>Apply the active service objective at a completed frame boundary.</summary>
     internal void SetDiningService(bool open, int recruitId)
     {
@@ -20,17 +32,36 @@ public abstract partial class PartyVirtualWorld
         recruitedActors.TryGetValue(recruitId, out invitedDiner);
     }
 
-    /// <summary>Only the simulation writes arrivals. The main thread posts them through the mail RPC.</summary>
-    internal readonly System.Collections.Concurrent.ConcurrentQueue<int> salaryPosts = new();
+    /// <summary>Read satiety without creating food state for undeployed recruits.</summary>
+    /// <param name="id">Roster identity.</param>
+    /// <param name="saved">Last saved percentage.</param>
+    /// <returns>Current satiety percentage.</returns>
+    internal int ReportSatiety(int id, int saved)
+    {
+        return nutrition.TryGetValue(id, out var state) ? state.Percent() : saved;
+    }
 
-    private Dictionary<int, long> wallets = new();
-    private HashSet<int> waitingForPay = new();
+    /// <summary>Read the last settled wallet and current meal route between simulation steps.</summary>
+    /// <param name="id">Persistent hero identity.</param>
+    /// <param name="initial">Initial purse before the first sale.</param>
+    /// <param name="dining">Whether this defender is going to the inn.</param>
+    /// <returns>Available coins.</returns>
+    internal long ReportWallet(int id, long initial, out bool dining)
+    {
+        dining = TryGetDefender(id, out var unit) && monsterControls[unit.actorId].goingToMeal;
+
+        return wallets.TryGetValue(id, out long coins) ? coins : initial;
+    }
 
     /// <summary>Apply a detached server snapshot at a frame boundary.</summary>
-    internal void SetWallets(Dictionary<int, long> balances, HashSet<int> pending)
+    /// <param name="balances">Spendable gold for each recruit.</param>
+    /// <param name="pending">Heroes with an unanswered pay request.</param>
+    /// <param name="dates">First day eligible for the next request by hero.</param>
+    internal void SetWallets(Dictionary<int, long> balances, HashSet<int> pending, Dictionary<int, long> dates)
     {
         wallets = balances;
         waitingForPay = pending;
+        payDays = dates;
     }
 
     /// <summary>Leave the shared formation on the next patrol step without interrupting combat.</summary>
@@ -174,6 +205,9 @@ public abstract partial class PartyVirtualWorld
 
     private sealed partial class MonsterControl
     {
+        /// <summary>Whether the current route belongs to the forward scout.</summary>
+        private bool scouting;
+
         /// <summary>Persistent hero identity for nutrition.</summary>
         public int rosterId;
 
@@ -184,7 +218,7 @@ public abstract partial class PartyVirtualWorld
         private long diningUntil;
 
         /// <summary>Whether the active route belongs to a meal instead of a patrol.</summary>
-        private bool goingToMeal;
+        public bool goingToMeal;
 
         /// <summary>Only the idle guard branch requests a place in the next navigation step.</summary>
         public bool patrolRequested;
@@ -469,9 +503,6 @@ public abstract partial class PartyVirtualWorld
             return scouting;
         }
 
-        /// <summary>Whether the current route belongs to the forward scout.</summary>
-        private bool scouting;
-
         /// <summary>Rejoin the leader before selecting another skill or resuming patrol.</summary>
         private bool Regroup(f64 deltaTime)
         {
@@ -723,9 +754,11 @@ public abstract partial class PartyVirtualWorld
 
             long coins = world.wallets.TryGetValue(rosterId, out long balance) ? balance : rules.startingGold;
             bool unpaid = coins < rules.mealFee;
-            bool posting = unpaid && !world.waitingForPay.Contains(rosterId);
-            bool hungry = !unpaid && (world.diningOpen || invited)
-                && rules.NeedsMeal(world.Nutrition(rosterId, now))
+            bool needsFood = rules.NeedsMeal(world.nutrition[rosterId]);
+            bool posting = (unpaid || world.diningOpen && needsFood)
+                && !world.waitingForPay.Contains(rosterId)
+                && world.payDays.TryGetValue(rosterId, out long payDay) && now / 1440 >= payDay;
+            bool hungry = !unpaid && (world.diningOpen || invited) && needsFood
                 && (lastMeal < 0 || now - lastMeal >= world.kitchen.retry);
 
             if (world.currentTick < diningUntil || world.EatingDish(rosterId) != 0)

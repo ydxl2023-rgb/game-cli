@@ -5,6 +5,37 @@ using Oathx.Sql;
 /// <summary>Settle a sale and reserve the next opening in one village transaction.</summary>
 public sealed partial class DataBaseService
 {
+    /// <summary>Book only confirmed business payments inside their original transaction.</summary>
+    /// <param name="session">Active local transaction.</param>
+    /// <param name="day">Absolute game date.</param>
+    /// <param name="site">Facility or zero for payroll.</param>
+    /// <param name="units">Units sold to visitors.</param>
+    /// <param name="gold">Signed gold movement excluding rewards and loot.</param>
+    private static void RecordTrade(ISqlSession session, long day, int site, long units, long gold)
+    {
+        session.Execute("INSERT INTO town_accounts VALUES(?,?,?,?,?) ON CONFLICT(day,site) DO UPDATE SET"
+            + " units=units+excluded.units,income=income+excluded.income,expenses=expenses+excluded.expenses",
+            day, site, units, System.Math.Max(0, gold), System.Math.Max(0, -gold));
+    }
+
+    /// <summary>Read a detached report without counting inventory transfers as sales.</summary>
+    /// <param name="session">Active local transaction.</param>
+    /// <param name="day">Absolute game date.</param>
+    /// <returns>Totals for the current game day.</returns>
+    private static TownAccounts ReadAccounts(ISqlSession session, long day)
+    {
+        var result = new TownAccounts { day = day };
+        foreach (var row in session.Query("SELECT * FROM town_accounts WHERE day=?", day))
+        {
+            int site = Int(row, "site");
+            result.units[site] = row.GetInt64("units");
+            result.income[site] = row.GetInt64("income");
+            result.expenses += row.GetInt64("expenses");
+        }
+
+        return result;
+    }
+
     /// <summary>Settle each hero once per slot without consuming reserved expedition supplies.</summary>
     private TaskResource ServeMeals(ISqlSession session, HomeWorldCheckpoint checkpoint, SaveWorldResponse receipt,
         out List<int> diners, out bool soldOut)
@@ -68,14 +99,38 @@ public sealed partial class DataBaseService
         return balance;
     }
 
+    /// <summary>Charge the available coins and cover the rest as emergency care.</summary>
+    /// <param name="session">Active sale transaction.</param>
+    /// <param name="hero">Patient roster identity.</param>
+    /// <param name="fee">Configured treatment fee.</param>
+    /// <returns>Actual revenue credited to the village.</returns>
+    private long ChargeMedicine(ISqlSession session, int hero, int fee)
+    {
+        OpenWallet(session, hero);
+        long balance = (long)session.Scalar("SELECT COALESCE(MAX(coins),0) FROM hero_wallet WHERE hero_id=?", hero);
+        long payment = System.Math.Min(balance, fee);
+        if (payment > 0)
+            session.Execute("UPDATE hero_wallet SET coins=coins-? WHERE hero_id=?", payment, hero);
+
+        return payment;
+    }
+
     /// <summary>Open a recruit wallet on first use and debit only a confirmed serving.</summary>
     private bool SpendMealFee(ISqlSession session, int hero)
     {
-        session.Execute("INSERT OR IGNORE INTO hero_wallet SELECT id,? FROM server_hero"
-            + " WHERE id=? AND unlocked=1 AND recruit_task_id>0", mealSupply.startingGold, hero);
+        OpenWallet(session, hero);
 
         return session.Execute("UPDATE hero_wallet SET coins=coins-? WHERE hero_id=? AND coins>=?",
             mealSupply.mealFee, hero, mealSupply.mealFee) == 1;
+    }
+
+    /// <summary>Initialize an employed hero's purse only once.</summary>
+    /// <param name="session">Active shop transaction.</param>
+    /// <param name="hero">Roster identity.</param>
+    private void OpenWallet(ISqlSession session, int hero)
+    {
+        session.Execute("INSERT OR IGNORE INTO hero_wallet SELECT id,? FROM server_hero"
+            + " WHERE id=? AND unlocked=1 AND recruit_task_id>0", mealSupply.startingGold, hero);
     }
 
     /// <summary>Only the specified hero buying the specified product can complete a directed sale.</summary>
@@ -155,6 +210,7 @@ public sealed partial class DataBaseService
                 if (supplied)
                 {
                     gold = AddResource(session, 70001, shop.price);
+                    RecordTrade(session, request.villageMinute / 1440, id, 1, shop.price);
                     next = request.villageMinute + shop.intervalMinutes;
                     session.Execute("INSERT OR REPLACE INTO town_shop VALUES(?,?)", id, next);
                     session.Execute("UPDATE master_player SET revision=revision+1 WHERE pid=1");

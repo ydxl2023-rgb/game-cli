@@ -40,7 +40,7 @@ public sealed partial class HomeWorld
             if (point != BushPoint(i))
                 continue;
 
-            if (logic.chiefSatiety >= HeroNutrition.capacity && !NeedRevivalFood())
+            if (logic.chiefSatiety >= logic.chiefCapacity && !NeedRevivalFood())
                 return ShowTaskFeedback("已经吃饱了");
 
             if (logic.chiefInRange)
@@ -89,7 +89,7 @@ public sealed partial class HomeWorld
 
         bool offer = canHarvest;
         bool night = logic.clock.time.phase == WorldDayPhase.Night;
-        bool hungry = night && logic.chiefSatiety < rules.hungry * 60;
+        bool hungry = night && logic.chiefSatiety * 100L < logic.chiefCapacity * (long)rules.hungry;
         int closest = -1;
         float distance = float.MaxValue;
         for (int i = 0; i < crop.sites.Length; i++)

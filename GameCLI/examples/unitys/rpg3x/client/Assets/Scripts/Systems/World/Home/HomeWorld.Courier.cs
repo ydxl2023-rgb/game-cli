@@ -22,12 +22,6 @@ public sealed partial class HomeWorld
             courier = new NpcCourier(letter, presentation);
     }
 
-    /// <summary>Delay the inbox until a personal handoff finishes.</summary>
-    internal bool directDelivery
-    {
-        get { return courier != null && courier.direct; }
-    }
-
     /// <summary>Walk one grid route, then retrace only the traversed section.</summary>
     private sealed class NpcCourier
     {
